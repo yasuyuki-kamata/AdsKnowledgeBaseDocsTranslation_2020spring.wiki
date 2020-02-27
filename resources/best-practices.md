@@ -1,108 +1,104 @@
-/*
-Title: Best practices guide    
-Sort: 7 
-*/
+# ベストプラクティスガイド
 
+## 概要
+Unity Ads の導入は簡単ですが、収益化を最大化するには効果的な実装戦略が必要となります。こういった戦略を検討する際に重要なのは、まず Unity Ads が収益を生み出す仕組みを理解したうえで、適宜ゲーム内の広告のデザインやプレースメントを決定することにあります。このガイドでは、**リワード型広告**を使用して Unity Ads の実装を最適化するための効果的な戦略やヒントを紹介します。
 
-## Overview
-Incorporating Unity Ads is simple, but maximizing monetization requires an effective implementation strategy. When considering this, it is important to first understand how Unity Ads generates revenue, then determine the design and placement of ads in your game accordingly. In this guide, we share effective strategies and tips for optimizing your Unity Ads implementation using **Rewarded Ads**. 
+**注**：本ガイドの最後にある詳細な[ケーススタディ](#case-studies-and-references)をぜひお読みください。
 
-**Note**: Be sure to check out the in-depth [case studies](#case-studies-and-references) at the bottom of the guide!
-
-## Understanding how ads generate revenue
-Every time your game requests an ad, Unity Ads holds an open auction for advertisers to bid on your impression. The highest bidder provides an ad. Advertisers can bid on different impression types to provide a diverse source of revenue streams. The following types are listed in escalating order of expected earning potential:
+## 広告が収益を生み出す仕組みを理解する
+ゲームが広告のリクエストをするたびに、広告主がインプレッションに対して入札するための公開オークションがUnity Ads により開かれます。入札額が最も高い入札者により広告が提供されます。広告主はさまざまなインプレッションタイプに入札できるため、多様な収入源が配備されています。以下に、期待される収益が小さいものから大きい順に列挙します。
  
-1. Ad start (the player triggers an ad)
-2. Completed view (the player watches an ad to the end)
-3. Click (the player clicks the ad, leading to an external product link)
-4. Install (the player clicks out to the external product page and installs the product)   
+1.広告開始（プレイヤーが広告をトリガーする）
+2.完全視聴（プレイヤーが広告を最後まで視聴する）
+3.クリック（プレイヤーが広告をクリックすると、外部の製品リンクに移動する）
+4.インストール（プレイヤーがクリックすると、外部の製品ページに移動し、その製品がインストールされる）
  
-Your **eCPM** (effective cost per 1000 impressions), represents your overall blended revenue across these streams. The key to maximizing your eCPM is designing your ads to consistently generate the highest quality impressions. 
+**eCPM**（インプレッション 1000 回あたりの実効コスト）は、このような収入源全体の収益の合計を表します。eCPM を最大化するには、最高品質のインプレッションを絶えず生み出す広告をデザインすることが鍵となります。
 
-For an in-depth look at Unity Ads metrics, KPI, and terminology, see documentation on [Monetization statistics](https://unityads.unity3d.com/help/resources/statistics).  
+Unity Ads のメトリック、KPI、用語の詳細については、「[収益化の統計](https://unityads.unity3d.com/help/resources/statistics)」ドキュメントを参照してください。
 
-## Rewarded Ads
-Rewarded Ads provide in-game rewards to players in exchange for watching ads. 
+## リワード型広告
+リワード型広告では、プレイヤーは広告の視聴と引き換えにゲーム内報酬を得られます。
 
-### Why use Rewarded Ads?
-When done right, the incentive to voluntarily watch ads makes Rewarded Ads an extremely effective form of marketing as it helps create a positive player experience. Rewarded Ads monetize better, typically yielding higher quality impressions. They can also drive help engagement and retention. As a byproduct, they increase the likelihood of players investing further through in-app purchases.
+### リワード型広告を使用する理由
+リワード型広告は、自発的に広告を視聴するようインセンティブが適切に実装されると、ポジティブなプレイヤー体験を作り出すことができるため、非常に効果的なマーケティング形態となります。リワード型広告により、通常はより質の高いインプレッションが生み出され、収益化が向上します。また、エンゲージメントを促進し、リテンションを向上させることもできます。副次的な効果として、プレイヤーがアプリ内課金を通じてさらに投資する可能性も高まります。
 
-### Implementing Rewarded Ads effectively
-Like any other game mechanic, remember that effective ads implementation requires carefully considered game design. Think of the following tips as recommendations; the best approach will ultimately depend on the specifics of your game and incorporate input from marketing, production, and game design disciplines within your team. To learn more about design-driven monetization, watch [this presentation](https://youtu.be/s1AhKkP9nCc) from Unite ‘16.   
+### リワード型広告の効果的な実装
+その他のゲームの仕組みと同様に、効果的な広告の実装には、よく練られたゲームデザインが必須となることに留意してください。以下のヒントはあくまで推奨事項とお考えください。最善のアプローチは最終的なゲームの仕様によって異なります。チーム内のマーケティング、制作、ゲームデザインの各分野からの意見も取り入れてみましょう。デザインが軸になる収益化の詳細については、Unite ‘16 の[こちらのプレゼンテーション](https://youtu.be/s1AhKkP9nCc)をご視聴ください。
 
-#### Let the player choose
-Allow players to opt in to watching ads, so they can choose between skipping them or receiving a reward. When players voluntarily watch an ad, they are more likely to pay attention and show interest in the advertised product. This is turn increases the quality of your impressions.
+#### プレイヤーに選択させる
+プレイヤーが広告の視聴を選択できるようにし、広告をスキップするか報酬を受け取るかを選べるようにします。プレイヤーは、自発的に広告を視聴した場合に宣伝される製品に注目したり、興味を示したりする可能性が高くなります。これは、インプレッションの質の向上につながります。
 
-![Example of rewarded ads implementation with opt-in, courtesy of Rovio.](https://github.com/Applifier/unity-ads/wiki/resources/Rovio1.png)
+![視聴を選択できるリワード型広告の実装（提供：Rovio）](https://github.com/Applifier/unity-ads/wiki/resources/Rovio1.png)
 
-#### Identify the right incentive
-Encouraging players to voluntarily watch an ad requires a compelling incentive. Successful implementations tend to offer in-game currency, power-ups, additional lives, or consumable items such as potions that help players recover and flourish in the game. 
+#### 適切なインセンティブの特定
+自発的に広告を視聴するようプレイヤーに促すには、魅力的なインセンティブが欠かせません。成功する実装では、プレイヤーがゲーム内で回復して活躍するのに役立つゲーム内通貨、パワーアップ、追加のライフ、ポーションなどの消費型アイテムを提供する傾向があります。
 
-![Example of implementing rewarded ads to provide unlock keys, courtesy of Zynga.](https://github.com/Applifier/unity-ads/wiki/resources/Zynga1.png)
+![アンロックキーを提供するリワード型広告の実装例（提供：Zynga）](https://github.com/Applifier/unity-ads/wiki/resources/Zynga1.png)
 
-#### Identify the right placement
-Take the above tip a step further, by choosing the right incentive at the right time and place. When considering your ad [Placements](https://unityads.unity3d.com/help/monetization/placements), think about stress points in your game that might be a good opportunity for an injection of resources. Consider the following examples to spur the creative process:
+#### 適切なプレースメントの特定
+上のヒントをさらに一歩進めて、適切なタイミングと場所で適切なインセンティブを選択します。広告の[プレースメント](https://unityads.unity3d.com/help/monetization/placements)を検討する際は、リソースの投入にふさわしい機会となりそうなゲームのストレスポイントについて考えます。このクリエイティブなプロセスに拍車をかけるために、以下の例を考えてみましょう。
 
-* Implement a special shop type that allows the player to purchase unique items in exchange for watching an ad. <br><br> ![Example of implementing rewarded ads as a specialty merchant, courtesy of Next Games.](https://github.com/Applifier/unity-ads/wiki/resources/NextGames.png)<br>
-* Augment retention mechanics by boosting their rewards in exchange for watching an ad. For example, double the rewards from a daily login bonus, or offer extra daily attempts to win in-game prizes. <br><br> ![Example of implementing rewarded ads to boost daily login bonuses, courtesy of Futureplay.](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay1.png) <br><br> ![Example of implementing rewarded ads to provide extra chances at prizes, courtesy of Zynga.](https://github.com/Applifier/unity-ads/wiki/resources/Zynga2.png)<br>
-* Create a fun mini-game available to players that choose to watch an ad. <br><br> ![Example of implementing rewarded ads as a mini-game, courtesy of Futureplay.](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay2.png)<br>
-* Allow players to continue playing if they run out of lives, in exchange for watching an ad. <br><br> ![Example of implementing rewarded ads to provide extra lives, courtesy of Rovio.](https://github.com/Applifier/unity-ads/wiki/resources/Rovio2.png)<br>
-* When starting a new game session, promote engagement by presenting a chance to receive 30 minutes of double points or earned currency in exchange for watching an ad. <br><br> ![Example of implementing rewarded ads to boost earned currency for a period, courtesy of Futureplay.](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay3.png)<br>
-* Offer a power-up or boost if the player is about to lose, in exchange for watching an ad. <br><br> ![Example of implementing rewarded ads to stave off losing, courtesy of Twimler.](https://github.com/Applifier/unity-ads/wiki/resources/Twimler.png)<br>
-* Get creative! Offer players earned currency when they don’t have enough to purchase an item at a shop; place a character or shop right before a challenging boss fight that offers to completely heal and regenerate the player character’s resources; offer a unique consumable boost to help push players who continue to fail a mission over the top. 
+* プレイヤーが広告の視聴と引き換えに特別なアイテムを購入できる特別な種類の店を実装します。<br><br> ![リワード型広告を特別な店として実装している例（提供：Next Games）](https://github.com/Applifier/unity-ads/wiki/resources/NextGames.png)<br>
+* 広告の視聴と引き換えにゲーム内報酬を増やすことで、リテンションメカニクスを強化します。たとえば、毎日のログインボーナスによる報酬を倍にしたり、ゲーム内の賞品を獲得できる追加のチャンスを毎日提供したりします。<br><br> ![毎日のログインボーナスを増やすリワード型広告の実装例（提供：Futureplay）](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay1.png)<br><br> ![賞品獲得の追加チャンスを提供するリワード型広告の実装例（提供：Zynga）](https://github.com/Applifier/unity-ads/wiki/resources/Zynga2.png)<br>
+* 広告の視聴を選択したプレイヤーがプレイできる楽しいミニゲームを作成します。<br><br> ![リワード型広告をミニゲームとして実装する例（提供：Futureplay）](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay2.png)<br>
+* 広告を視聴する代わりに、プレイヤーがライフをすべて失ってもプレイを続行できるようにします。<br><br> ![追加のライフを提供するリワード型広告の実装例（提供：Rovio）](https://github.com/Applifier/unity-ads/wiki/resources/Rovio2.png)<br>
+* 新しいゲームセッションの開始時に、広告視聴の引き換えに 30 分間ポイントまたは獲得通貨 2 倍といったチャンスを提示することで、エンゲージメントを促進します。<br><br> ![一定期間獲得通貨を増やすリワード型広告の実装例（提供：Futureplay）](https://github.com/Applifier/unity-ads/wiki/resources/Futureplay3.png)<br>
+* プレイヤーが負けそうな場合に広告視聴と引き換えにパワーアップアイテムまたはブーストを提供します。<br><br> ![負けを回避するリワード型広告の実装例（提供：Twimler）](https://github.com/Applifier/unity-ads/wiki/resources/Twimler.png)<br>
+* 創造力を働かせましょう！店でアイテムを購入するのに持っている通貨が足りないプレイヤーには追加で通貨を提供したり、ボス戦に挑む直前にプレイヤーキャラクターのリソースを完全に回復させて、再生するためのアイテムを提供するキャラクターや店を配置してみたり、ミッションに何度も続けて失敗するプレイヤーにはユニークな消費型のブーストアイテムを提供してみましょう。
 
-As you can see, many of these examples drive retention and engagement in addition to boosting the quality of impressions.
+ご覧のとおり、上記の例の多くはインプレッションの質を高めることに加えて、リテンションとエンゲージメントを促進しています。
 
-#### Pair Rewarded Ads with in-app purchasing
-Because Rewarded Ads are effective retention mechanics, they complement in-app purchasing systems quite well. Rewarded Ads often generate engagement through reward and investment, which encourages further investment through other monetization channels. Strive for a diverse monetization approach that provides opportunities for both. For example, consider running Rewarded Ads that grant small amounts of premium currency, offsetting the cost of paid content. Players with a little premium currency may buy more to supplement a purchase they’re eyeballing, rather than let their currency go to waste. For more insight, read [How to get the most out of currency sales](https://blogs.unity3d.com/2016/12/07/just-in-time-for-the-holidays-how-to-get-the-most-out-of-currency-sales/).
+#### リワード型広告とアプリ内課金を組み合わせる
+リワード型広告は効果的なリテンションメカニクスです。これは、アプリ内課金システムを補完するのに非常に優れています。リワード型広告はほとんどの場合が報酬を使い、投資することでエンゲージメントを生み出しています。つまり、このエンゲージメントにより他の収益化チャネルを通じた投資がさらに促されるのです。リワード型広告とアプリ内課金を併せて機会が提供できる多様な収益化アプローチを目指しましょう。たとえば、プレミアム通貨を少額付与するリワード型広告を実行して、有料コンテンツのコストを相殺することを考えてみましょう。手に入れたプレミアム通貨は少量でも、プレイヤーはこれを無駄にするのではなく、欲しいアイテムの購入を補うためにさらにプレミアム通貨を購入するかもしれません。さらに理解を深めるには、[通貨販売を最大限に利用する方法](https://blogs.unity3d.com/2016/12/07/just-in-time-for-the-holidays-how-to-get-the-most-out-of-currency-sales/)に関するブログ記事をお読みください。
 
-Remember, it’s important that your ads integration encourages in-app purchases instead of competing with them and cannibalizing revenue (see section below).
+留意していただきたい点として、広告の組み込みはアプリ内課金と競合して収益を取り合うのではなく、アプリ内課金を促進することが重要となります（下のセクションを参照）。
 
-#### Don’t lose sight of your game’s economy
-Ad rewards should complement in-app purchase items rather than compete with them. As a general rule, Rewarded Ads should provide small benefits that drive engagement & retention, while in-app purchases should provide larger benefits that feel worth the financial investment. When possible, try to avoid offering purchasable items as ad rewards. 
+#### ゲーム内経済を見失わない
+広告報酬はアプリ内課金アイテムと競合するのではなく、これらのアイテムを補完すべきです。原則として、リワード型広告ではエンゲージメントとリテンションを促進する小さな利益を提供するのに対し、アプリ内課金では経済的な投資をするのにふさわしいと感じられるより大きな利益を提供します。可能であれば、購入可能なアイテムを広告報酬として提供することは避けるようにしてください。
 
-Aside from not wanting to cannibalize in-app purchase revenue, remember that Rewarded Ads infuse the game economy with more digital goods. This can impact game balance and diminish the value of other rewards if not done responsibly. Game designers typically craft their in-game economies meticulously, so double-check that your implementation isn’t harmful in that regard and always design incentives in keeping with their expected values within the economy.  
+アプリ内課金の収益を奪わないことは別として、リワード型広告はゲーム内経済により多くのデジタルアイテムを投入するということを忘れないでください。これはゲームのバランスに影響することがあります。リスクを課する責務の下で行わないと、他の報酬の価値を損なう可能性があります。ゲームデザイナーは通常、ゲーム内経済を細心の注意を払って作り上げます。このため、広告の実装がその件について悪影響を及ぼさないかをよく確認し、インセンティブは常にゲーム内経済で期待される価値に合うようにデザインしてください。
 
-Examples:
-- If a special sword sells in the IAP store for $4.99, but players can get it in exchange for watching an ad, they will never have a reason to buy it. Offering small amounts of premium currency that can be applied towards purchasing the sword is a better approach.
-- If the reward for watching an ad is on par with the reward for winning an extremely challenging battle, the experience of succeeding feels cheapened and can hurt engagement. 
-- If a health potion costs 100 Gold, but players can get health potions free at any time for watching an ad, that can devalue health potions and potentially even Gold itself. 
+例:
+- アプリ内課金（IAP）ストアで特別な剣を $4.99 で販売しているのに、広告視聴の対価としてプレイヤーがその剣を入手できるとしたら、プレイヤーがその剣を購入することはないでしょう。その剣の購入に充てることが可能なプレミアム通貨を少額提供する方が効果的なアプローチです。
+- 広告視聴の報酬が、非常に厳しい戦闘に勝利したことに対する報酬と同等である場合、成功体験は安くっぽく感じられ、エンゲージメントが損なわれる可能性があります。
+- 体力回復ポーションの購入には 100 Gold が必要にもかかわらず、プレイヤーが広告を見ていつでも無料でこのポーションを入手できる場合、体力回復ポーションの価値が下がるだけでなく、Gold そのものの価値まで下がる可能性があります。
 
-#### Take advantage of ad filters
-Unity Ads has robust tools for filtering the ad content you show. No one understands your game’s demographics better than you; targeting them with content that is relevant to their interests enhances the likelihood of interacting with that content and creating higher quality impressions. The [Ads Monetization Dashboard](https://operate.dashboard.unity3d.com) allows you to exclude content based on genre, age rating, and theme. For more information, see documentation on [ad content filters](https://unityads.unity3d.com/help/resources/dashboard-guide#ad-filters).
+#### 広告フィルターの利用
+Unity Ads では、表示する広告コンテンツをフィルタリングするための実効性の高いツールが備わっています。ゲームの購買層を一番理解しているのはあなたです。プレイヤーの興味に関連するコンテンツを提供することで、プレイヤーがそのコンテンツにインタラクションし、より質の高いインプレッションを作成できる可能性が高まります。[広告収益化のダッシュボード](https://operate.dashboard.unity3d.com)では、ジャンル、年齢制限、テーマに基づいてコンテンツを除外することができます。詳細については、[広告コンテンツフィルター](https://unityads.unity3d.com/help/resources/dashboard-guide#ad-filters)に関するドキュメントを参照してください。
 
-#### Preserve the user experience
-Design your ads to fit your game, with as little disruption to the user experience as possible. For example, if you choose to implement interstitial ads, use them strategically and strive to place them at natural pauses or breaks in gameplay, such as a load or level change. 
+#### ユーザー体験を維持する
+できるだけユーザー体験を妨げることのない、ゲームに適した広告をデザインしましょう。たとえば、インタースティシャル広告を実装することにした場合、これらを戦略的に使用します。ロード中やゲームステージの遷移時、つまりゲームプレイのタイミングのいい中断時や休憩時に配置するようにします。
 
-In general, focus on well-designed ad placements and incentives rather than sheer volume. A great ads implementation becomes part of the game experience, making it more enticing for players to engage. Done right, it can be a positive experience that players look forward to repeating on top of the reward incentive. At the end of the day, your ads monetization success depends on this engagement, as building traffic and DAU in turn boosts impressions.  
+一般に、広告プレースメントやインセンティブについては量が多いことより、適切にデザインされているかどうかに着目してください。優れた広告実装はゲーム体験の一部となり、プレイヤーのエンゲージメントをより高めます。広告は、うまく実装すれば報酬インセンティブに加えて、さらにユーザーがもう一度視聴するのが楽しみになるようなポジティブな体験にもなってくれます。今度はトラフィックと DAU の確立がインプレッションを増やすため、一日の終わりに広告の収益化が成功しているかどうかは、このエンゲージメントにかかっています。
 
-## Case studies and references
-Uken paired rewarded ads with IAP to improve baseline engagement, retention, and overall revenue with no cannibalization of in-app purchases.
-- [Read the case study](https://unity3d.com/mobile-games-monetization--case-stories/uken)
+## ケーススタディとリファレンス
+Uken はリワード型広告と IAP を組み合わせ、アプリ内課金のカニバリゼーションを発生させずに、ベースラインのエンゲージメント、リテンション、全体の収益を向上しました。
+- [ケーススタディを読む](https://unity3d.com/mobile-games-monetization--case-stories/uken)
 
-Pixonic used rewarded ads to lift revenue without cannibalizing from paying players.
-- [Read the case study](https://venturebeat.com/2018/04/29/how-to-add-video-ads-to-a-game-and-make-people-ask-for-more/)
+Pixonic はリワード型広告を使用して、課金プレイヤーを減らすことなく収益を向上しました。
+- [ケーススタディを読む](https://venturebeat.com/2018/04/29/how-to-add-video-ads-to-a-game-and-make-people-ask-for-more/)
 
-Space Ape used Unity as its exclusive ad supplier to help balance IAP with rewarded videos in a way that makes players happy. The result was improved DAU, user LTV, and ad revenue.
-- [Read the case study](https://drive.google.com/open?id=1gY6Mv83SHgD0i4MOwgFC5K7B8sVjKC9M)
+Space Ape は Unity を唯一の広告サプレイヤーとして採用し、プレイヤーが満足できるよう IAP と動画リワード広告のバランスを取るのに役立てました。この結果、DAU、ユーザー LTV、広告収益が向上しました。
+- [ケーススタディを読む](https://drive.google.com/open?id=1gY6Mv83SHgD0i4MOwgFC5K7B8sVjKC9M)
 
-Next Games used rewarded ads to increase player LTV. 
-- [Read the Next Games case study](http://response.unity3d.com/ads-case-study-next-games)
-- [Watch the Unite Europe 2016 talk](https://www.youtube.com/watch?v=Hl3HJdfJ8vs)
+Next Games はリワード型広告を使用してプレイヤー LTV を向上させました。
+- [Next Games のケーススタディを読む](http://response.unity3d.com/ads-case-study-next-games)
+- [Unite Europe 2016 トークを見る](https://www.youtube.com/watch?v=Hl3HJdfJ8vs)
 
-A hobbyist developing games in his spare time used Unity Ads to help grow to 10 million-plus downloads.
-- [Read the Twimler case study](http://response.unity3d.com/mobile-case-study-twimler)
+空き時間に趣味でゲームを開発していた人が、Unity Ads を使用してダウンロードを 1000 万回以上に増やすことができました。
+- [Twimler 氏のケーススタディを読む](http://response.unity3d.com/mobile-case-study-twimler)
 
-Unity Ads helped Playdots, Inc. monetize an enormous user base in a way the players have embraced.
-- [Watch the video](https://www.youtube.com/watch?v=nig-Zy-G_PM)
+Playdots, Inc. は Unity Ads を使用し、プレイヤーに受け入れられる形で巨大なユーザーベースを収益化しました。
+- [ビデオを見る](https://www.youtube.com/watch?v=nig-Zy-G_PM)
 
-Futureplay showcases how Unity Ads drives revenue through engagement and retention.
-- [Read the Futureplay case study](http://response.unity3d.com/ads-case-study-futureplay) 
+Futureplay は Unity Ads を使用してエンゲージメントとリテンションを通じて収益を増加しました。
+- [Futureplay のケーススタディを読む](http://response.unity3d.com/ads-case-study-futureplay)
 
-Unity Ads helped Game Hive monetize an expanding user base without alienating players by pioneering a best practice model for ‘view-to-play’ monetization en route to over 100 million downloads across iOS and Android.
-- [Read the Game Hive case study](http://response.unity3d.com/ads-case-study-game-hive)
+Game Hive は、Unity Ads を使用し、iOS と Android で 1 億回以上のダウンロードを視野にいれつつ、「View-to-Play」収益化のためのベストプラクティスモデルを開発することで、プレイヤーを遠ざけることなく、拡大しつつあるユーザーベースを収益化しました。
+- [Game Hive のケーススタディを読む](http://response.unity3d.com/ads-case-study-game-hive)
 
-Want to learn more? Unity Blogs has plenty of additional reading: 
-- [Best Practices for Rewarded Video Ads](https://blogs.unity3d.com/2016/04/20/best-practices-for-rewarded-video-ads-2/)
-- [Unity white-paper on strategic in-game advertising](https://drive.google.com/file/d/0B5trVLB_mEPWNDRDVmlzeUxfS2s/view)
-- [Zynga & Unity: Exclusive Rewarded Advertising](https://blogs.unity3d.com/2017/08/02/zynga-unity-exclusive-rewarded-ads/)
+もっと色々知りたい！　そんなあなたにはUnity ブログでさらに以下のような数々の記事をお読みいただくことができます。
+- [動画リワード広告のベストプラクティス](https://blogs.unity3d.com/2016/04/20/best-practices-for-rewarded-video-ads-2/)
+- [ゲーム内広告の戦略に関する Unity ホワイトペーパー](https://drive.google.com/file/d/0B5trVLB_mEPWNDRDVmlzeUxfS2s/view)
+- [Zynga & Unity：他にはないリワード型広告](https://blogs.unity3d.com/2017/08/02/zynga-unity-exclusive-rewarded-ads/)
