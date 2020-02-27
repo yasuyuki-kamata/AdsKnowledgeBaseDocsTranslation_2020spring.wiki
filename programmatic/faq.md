@@ -1,29 +1,25 @@
-/*
-Title: Frequently asked questions
-Description: Frequently asked Unified Auction questions
-Sort: 9
-*/
+# よくある質問(ユニファイドオークション)
 
-#### Do I need to use Price Encryption? 
-Unity recommends but does not require obfuscation for integration with the exchange. [Price obfuscation](https://unityads.unity3d.com/help/programmatic/bid-responses#price-obfuscation) ensures a secure method of passing sensitive price information back to the partner, but omitting it will not impede the integration process. 
+#### 入札額を暗号化する必要がはありますか？
+Unity はエクスチェンジとの統合のために難読化することを推奨していますが、必須ではありません。[入札額の難読化](https://unityads.unity3d.com/help/programmatic/bid-responses#price-obfuscation)はセンシティブな入札情報をパートナーと安全にやり取りできる方法ではありますが、省略しても統合プロセスの妨げになることはありません。
 
-#### Where are Unity’s data centers located?
-All global traffic is routed to a US-EAST data center located in Virginia. 
+#### Unity のデータセンターの所在地はどこですか？
+すべてのグローバルトラフィックは、バージニア州にある米国東部データセンターにルーティングされます。
 
-#### How does Unity count impressions?
-Unity counts impressions when the ad is rendered. Unity pre-caches, then fires the [```nURL```](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) and impression pixel at the same time the ad renders.  
+#### Unity はどのようにインプレッションをカウントしていますか？
+Unity は広告がレンダリングされたタイミングを、インプレッションとしてカウントしています。Unity は [```nURL```](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) のキャッシュを事前に取得しておき、広告がレンダリングされると同時にその nURL とインプレッションピクセルを起動します。
 
-#### What is your TTL?
-Unity’s time to live ([TTL](https://en.wikipedia.org/wiki/Time_to_live)) is 120 minutes for all formats. 
+#### TTL はどうなっていますか？
+Unity の [TTL](https://en.wikipedia.org/wiki/Time_to_live)（有効期間）は、フォーマットを問わず 120 分です。
 
-#### Do you support loss notifications?
-Yes. For more information, see the **Loss notifications** section of the [Optimization features](https://unityads.unity3d.com/help/programmatic/optimization#loss-notifications) documentation. 
+#### 失札通知はサポートしていますか？
+はい。詳細については、[最適化機能](https://unityads.unity3d.com/help/programmatic/optimization#loss-notifications)に関するドキュメントの「**失札通知**」セクションを参照してください。
 
-#### What is your timeout threshold? 
-The default threshold is 200 ms, though Unity is able to extend that in certain circumstances (for more information, contact your account manager). 
+#### タイムアウトのしきい値はどうなっていますか？
+デフォルトのしきい値は 200 ミリ秒ですが、状況によっては延長することも可能です（詳細については担当のアカウントマネージャーにお問い合わせください）。
 
-#### Do you require secure URLs?
-Yes. All URLs that Unity is expected to fire must be [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security)-compliant and have an ```https://``` prefix. 
+#### セキュア URL である必要がありますか？
+はい。Unity が起動するすべての URL は [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) に準拠し、```https://``` で始まるものである必要があります。
 
-#### Do you support GZIP Requests and Responses? 
-Yes, Unity is able to send GZIP requests, and by default requires partners to send GZIP responses back. This helps with bandwidth and optimizing costs.
+#### gzip のリクエストとレスポンスをサポートしていますか？
+はい。Unity は gzip リクエストを送信できます。その場合、デフォルトではパートナーも gzip レスポンスを返信することが求められます。これにより帯域幅と最適化にかかるコストを削減できます。
