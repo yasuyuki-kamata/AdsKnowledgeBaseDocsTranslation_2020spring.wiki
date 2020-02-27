@@ -1,52 +1,47 @@
-/*
-Title: Data privacy
-Description: Information on data privacy compliance
-Sort: 5
-*/
+# データプライバシー
 
-## Privacy classes 
-The following object classes contain the requesting app’s [COPPA](https://en.wikipedia.org/wiki/Children%27s_Online_Privacy_Protection_Act) compliance flag, [GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) compliance flag, [CCPA](https://oag.ca.gov/privacy/ccpa) compliance flag, and user consent flag. 
+## プライバシークラス
+以下のオブジェクトクラスには、リクエスト元アプリの [COPPA](https://en.wikipedia.org/wiki/Children%27s_Online_Privacy_Protection_Act) 準拠フラグ、[GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) 準拠フラグ、ユーザー同意フラグが格納されます。
  
-* For more information on Unity’s approach to COPPA, see the Unity Analytics [COPPA documentation](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityAnalyticsCOPPA.html).
-* For more information on Unity’s approach to GDPR, see the [GDPR legal documentation](https://unity3d.com/legal/gdpr). 
+* Unity の COPPA に対するアプローチの詳細については、Unity Analytics の [COPPA に関するドキュメント](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityAnalyticsCOPPA.html)を参照してください。
+* Unity の GDPR に対するアプローチの詳細については、[GDPR に関するリーガルドキュメント](https://unity3d.com/legal/gdpr)を参照してください。
 
-In order to ingest and act on bid requests based on the user’s GDPR, COPPA, CCPA, and user consent status, Unified Auction provides updated OpenRTB specs to reflect the related changes to the bid request fields: 
+ユニファイドオークションでは、ユーザーに GDPR や COPPA が適用されるかどうかや、ユーザーからの同意の有無に基づいて入札リクエストを取り込んで処理できるように、入札リクエストフィールドの変更点に対応するかたちで OpenRTB を更新した仕様を採用しています。
 
-### regs objects and extensions 
-An object class containing the requesting app’s COPPA, GDPR, and CCPA compliance flags. 
+### regs オブジェクトと拡張機能
+リクエスト元アプリの COPPA 準拠フラグと GDPR 準拠フラグを格納するオブジェクトクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `regs.coppa` | int | <pre>"regs": {<br>&nbsp;&nbsp;"coppa": 1<br>}</pre> | Flag indicating if the bid request is subject to the COPPA regulations established by the USA FTC. <br><br><ul><li>`0` indicates no.</li><li>`1` indicates yes. This attribute is always passed when set to `1`. |
-| `regs.ext.gdpr` | int | <pre>"regs": {<br>&nbsp;&nbsp;"ext": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"gdpr": 1<br>&nbsp;&nbsp;}<br>}</pre> | Upon confirming opt-out from a GDPR-affected user, the request structure for that user’s device sends a flag in the `regs.ext` object with the integer value `1`.<br><br>Unity also strips all personally identifiable information (IDFA, AAID,  IP address, etc.) from the request.<br><br>This attribute is always passed when applicabl;e to affected regions. For more information on the spec, please reach out to your Unity account manager. |
-| `regs.ext.us_privacy` | string | <pre>"regs": {<br>&nbsp;&nbsp;"ext": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"us_privacy":"1YN-"<br>&nbsp;&nbsp;}<br>}</pre> | Flag indicating consent for requests subject to [CCPA regulations](https://oag.ca.gov/privacy/ccpa). The string format must adhere to the IAB's [U.S. privacy string spec](https://iabtechlab.com/wp-content/uploads/2019/11/U.S.-Privacy-String-v1.0-IAB-Tech-Lab.pdf).<br><br>This attribute is always passed when applicable to affected regions. |
+| ```regs.coppa``` | int | <pre>"regs": {<br>&nbsp;&nbsp;"coppa": 1<br>}</pre> | Flag indicating if the bid request is subject to the COPPA regulations established by the USA FTC. <br><br><ul><li>```0``` indicates no.</li><li>```1``` indicates yes. This attribute is always passed when set to ```1```. |
+| ```regs.ext.gdpr``` | int | <pre>"regs": {<br>&nbsp;&nbsp;"ext": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"gdpr": 1<br>&nbsp;&nbsp;}<br>}</pre> | Upon confirming opt-out from a GDPR-affected user, the request structure for that user’s device sends a flag in the ```regs.ext``` object with the integer value ```1```.<br><br>Unity also strips all personally identifiable information (IDFA, AAID,  IP address, etc.) from the request.<br><br>This attribute is always passed when available. For more information on the spec, please reach out to your Unity account manager. |
 
-### user object extension 
-An object class containing the requesting app’s user consent flag for data collection. 
+### user オブジェクトの拡張機能
+リクエスト元アプリのデータ収集に対するユーザーの同意を格納するオブジェクトクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `user.ext.consent` | string | <pre>"user": {<br>&nbsp;&nbsp;"ext": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"consent": "1"<br>&nbsp;&nbsp;}<br>}</pre> | Flag indicating if the end user has consented to data collection.<br><br><ul><li>`"0"` indicates no.</li><li>`"1"` indicates yes.</li></ul> |
+| ```user.ext.consent``` | string | <pre>"user": {<br>&nbsp;&nbsp;"ext": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"consent": "1"<br>&nbsp;&nbsp;}<br>}</pre> | Flag indicating if the end user has consented to data collection.<br><br><ul><li>```"0"``` indicates no.</li><li>```"1"``` indicates yes.</li></ul> |
 
-## Endpoint deletion for user opt-out 
-In order to continue receiving requests for users subject to GDPR, Unity requires readiness compliance from partners to handle opt-out/deletion requests via an endpoint. Unity also must confirm receipt through a 200 OK message (see section on **Protocol**, below).  
+## ユーザーが拒否した場合のエンドポイント削除
+GDPR 対象ユーザーのリクエストを引き続き受け付けられるように、Unity は、パートナー側のコンプライアンス体制として、エンドポイント経由で拒否/削除リクエストを処理できるようにしておくことを要請しています。Unity はまた、200 OK メッセージを通じて受信を確認する必要があります（下記の「**プロトコル**」セクションを参照）。
 
-Upon receiving an opt-out/deletion request, the partner must complete deletion of said user’s data that was received from Unity Ads. This removal should affect all systems and subsystems within the partner’s ecosystem. Please note that your Data Processing Addendum will require this compliance measure. 
+オプトアウト/削除リクエストを受信したパートナーは、Unity Ads から受け取った当該ユーザーのデータを完全に削除しなければなりません。データは、パートナーのエコシステムに含まれるすべてのシステムとサブシステムから削除する必要があります。データ処理に関する規約に、このコンプライアンス措置が必須のものとして追加される予定です。
 
-### Protocol 
-The opt-out deletion request protocol is described as follows: 
+### プロトコル
+オプトアウト/削除リクエストのプロトコルは、以下のとおりです。
 
-* Unity and the partner communicate through HTTPs, and therefore the partner must set up an accessible HTTPs endpoint. 
-* Unity sends opt-out/deletion requests in HTTP ```POST``` requests. 
-* The `POST` body follows this structure:<br><br><pre>{<br>&nbsp;&nbsp;"id": "xxx", // version 1 uuid identifies the request<br>&nbsp;&nbsp;"idfa": "xxxxxx", // IDFA of the user<br>&nbsp;&nbsp;"opt-out": true, // boolean flag indicating the user opt out<br>&nbsp;&nbsp;"ts": "1524785925" // unix timestamp<br>}</pre>
-* A `200` HTTP status code response indicates that the partner has received the request and will delete the user data with the provided IDFA. 
-* If the partner has not yet seen the IDFA, they should still respond with a ```200``` HTTP status code to acknowledge receipt of the message and intent to delete data.  
-* If Unity receives a non-`200` HTTP status code, it will retry the request until it receives acknowledgement.  
-* Any long-term failure to return a `200` HTTP status code will result in the partner’s designation as non-compliant, at which point Unity will discontinue transmitting any data subject to GDPR. 
+* Unity とパートナーのやり取りは HTTP を通じて実施します。そのため、パートナーはアクセス可能な HTTP エンドポイントをセットアップする必要があります。
+* Unity が HTTP ```POST``` リクエストに含める形でオプトアウト/削除リクエストを送信します。
+* The ```POST``` body follows this structure:<br><br><pre>{<br>&nbsp;&nbsp;"id": "xxx", // version 1 uuid identifies the request<br>&nbsp;&nbsp;"idfa": "xxxxxx", // IDFA of the user<br>&nbsp;&nbsp;"opt-out": true, // boolean flag indicating the user opt out<br>&nbsp;&nbsp;"ts": "1524785925" // unix timestamp<br>}</pre>
+* ```200``` HTTP ステータスコードレスポンスは、パートナーがリクエストの受信を完了し、指定された IDFA のユーザーデータを削除する意思があることを意味します。
+* パートナー側で IDFA が未確認の場合でも、```200``` HTTP ステータスコードを使ってレスポンスを返し、メッセージを受信したことと、データを削除する意思があることを表明する必要があります。
+* Unity が ```200``` 以外の HTTP ステータスコードを受信した場合、確認が取れるまでリクエストを再送信します。
+*長時間にわたって ```200``` HTTP ステータスコードが返されない場合、パートナーはコンプライアンス違反と見なされ、その時点で Unity は GDPR の対象になるすべてのデータの伝送を停止します。
 
-Any non-compliance with this requirement will result in the partner not receiving any traffic subject to GDPR. Exceptions from partners using the endpoint solution will only be made on a case-by-case basis. 
+いかなる理由があっても、この要件に準拠しないパートナーは GDPR の対象になる一切のトラフィックを受信できなくなります。エンドポイントソリューションを使用しているパートナーに関する例外は、ケースバイケースでのみ、認められます。
 
-### Example of expressed consent 
+### 明示的な同意の例
 ```
 { 
     "user": { 
@@ -59,20 +54,19 @@ Any non-compliance with this requirement will result in the partner not receivin
             "gdpr": 1 
         } 
     } 
-} 
+}
 ```
-### Example of user opt-out 
+### ユーザーによる拒否の例
 ```
 { 
     "user": { 
         "ext": { 
             "consent": "0" 
         } 
-    },
+    }, 
     "regs": { 
         "ext": { 
-            "gdpr": 1,
-            "us_privacy":"1YN-"  
+            "gdpr": 1 
         } 
     } 
 }
