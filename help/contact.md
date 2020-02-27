@@ -1,69 +1,54 @@
-/*
-Title: Contact Us  
-Sort: 5  
-*/  
+# 問い合わせ
 
-To help us provide effective and timely support, **please submit your AdOps or Support related questions using the Contact form in the [Unity Ads dashboard][1].** This form will provide us with additional account information necessary to expedite a response.
+お待たせすることなく適切なサポートを提供させていただくため、**AdOps やサポートに関連するご質問については [Unity Ads ダッシュボード][1]の「Contact」フォームを利用してお寄せくださるよう、お願いいたします。**このフォームをご利用いただくことで、迅速な対応に必要なその他のアカウント情報を Unity 側で確認できます。
 
-If you are unable to access the Unity Ads dashboard, or use the Contact form, please email us directly using the appropriate address below, and be sure to include the following details:
+Unity Ads ダッシュボードにアクセスできない場合、または「Contact」フォームを利用できない場合は、下記のアドレス（問い合わせの内容ごとに異なります）宛に直接メールでお問い合わせください。その際には、以下の情報を忘れずにご提供くださいますようお願いいたします。
 
-* The Game IDs related to the issue.
-* Your Developer ID or Organization Name.
-* If unable to login, the email address you're using to login.
-* If if unable to add store details, the Store URL of your published game.
-* If awaiting campaign moderation, the name of the campaign.
+* 問題に関係するゲーム ID
+* 開発者 ID または組織名
+* ログインできない場合は、ログインに使用している E メールアドレス
+* ストアの詳細を追加できない場合は、公開したゲームのストア URL
+* キャンペーンのモデレーション待ちの場合は、キャンペーン名
 
-#### Unity Ads Support Team
+#### Unity Ads サポートチーム
 
-**Contact Email**: [unityads-support@unity3d.com][3]
+**お問い合わせ先 E メールアドレス：**[ads-support@unity3d.co.jp][3]
 
-The Support team handles general questions and any technical issues you may have integrating Unity Ads into your game.
+サポートチームは、Unity Ads をゲームに統合するにあたっての一般的な質問や、起こりうる技術的問題に対応します。
 
-If you have a technical issue, please provide a device log or debug output, along with clear steps to reproduce the issue, and a description of where ads appear in your game.
+技術的問題については、デバイスログまたはデバッグの出力のほか、問題を再現するためのわかりやすい手順と、ゲーム内で広告が表示される場所をお知らせください。
 
-Lastly, please provide a list of products along with the version numbers of those products used in your Unity Ads integration:
+また、Unity Ads 統合に使用している製品の一覧と、それぞれの製品のバージョン数もお知らせください。
 
-* the [Unity Ads Native Android SDK][5],
-* the [Unity Ads Native iOS SDK][11],
-* the [Unity Ads asset package][6],
-* or the Services window in [Unity][7].
+* [Unity Ads Native Android SDK][5]
+* [Unity Ads Native iOS SDK][11]
+* [Unity Ads アセットパッケージ][6]
+* 「Services」ウィンドウ[（Unityの）][7]
 
-If you're using a framework or game engine other than Unity, please tell us which one and which version you're using.
+Unity 以外のフレームワークやゲームエンジンを使用している場合は、使用しているものとバージョンをお知らせください。
 
-To ensure the stability and reliability of your integration, please make sure you are using the latest version of Unity Ads.
+統合の安定性と信頼性を確保するため、必ず最新バージョンの Unity Ads を使用するようにしてください。
 
-#### Unity Ads AdOps Team
+#### Unity Ads AdOps チーム
 
-**Contact Email**: [adops-support@unity3d.com][2]  
+**お問い合わせ先 E メールアドレス：**[ads-support@unity3d.co.jp][2]
 
-The AdOps team primarily handles questions related to running and optimizing campaigns for your games.
+AdOps チームは、ゲームのキャンペーンの実施と最適化に関するお問い合わせの窓口です。
 
-#### Unity Ads PubOps team
+#### Unity Ads セールスチーム
 
-**Contact Email**: [pubops@unity3d.com](mailto:Pubops@unity3d.com)
+**お問い合わせ先 E メールアドレス：**[ads-support@unity3d.co.jp][4]
 
-The PubOps team primarily handles questions related to monetizing using the [Operate dashboard](https://operate.dashboard.unity3d.com/).
+セールスチームは、ビジネスに関するさまざまな質問にお答えします。
 
-#### Programmatic Ads support team
+[料金、請求](https://unityads.unity3d.com/help/resources/revenue-and-payment)、[収益レポート](https://unityads.unity3d.com/help/resources/statistics)、[Developer Dashboard](https://unityads.unity3d.com/help/resources/dashboard-guide)、その他の技術的問題については、ads-support@unity3d.co.jp にお問い合わせください。
 
-**Contact Email**: [exchange-support@unity3d.com](mailto:exchange-support@unity3d.com)
-
-Contact us with questions about your [programmatic ads](https://unityads.unity3d.com/help/programmatic/exchange-partners) integration.
-
-#### Unity Ads Sales Team
-
-**Contact Email**: [msales@unity3d.com][4]
-
-The Sales team will be happy to answer any of your business questions.
-
-If you have any questions related to [payments, invoicing](https://unityads.unity3d.com/help/resources/revenue-and-payment), [revenue reporting](https://unityads.unity3d.com/help/resources/statistics), the [developer dashboard](https://unityads.unity3d.com/help/resources/dashboard-guide), or any technical matters, please reach out to unityads-support@unity3d.com instead.
-
-If you're looking to propose strategic opportunities to Unity Monetization, or to reach us for vendor opportunities, please email us directly at [ms-bizdev@unity3d.com](ms-bizdev@unity3d.com). We look forward in hearing from you!
+お気軽にお問い合わせください。
 
 [1]: https://dashboard.unityads.unity3d.com
-[2]: mailto:adops-support@unity3d.com
-[3]: mailto:unityads-support@unity3d.com
-[4]: mailto:msales@unity3d.com
+[2]: mailto:ads-support@unity3d.co.jp
+[3]: mailto:ads-support@unity3d.co.jp
+[4]: mailto:ads-support@unity3d.co.jp
 [5]: https://github.com/Unity-Technologies/unity-ads-android/releases
 [6]: https://www.assetstore.unity3d.com/en/#!/content/66123
 [7]: https://unity3d.com/get-unity/download/archive
