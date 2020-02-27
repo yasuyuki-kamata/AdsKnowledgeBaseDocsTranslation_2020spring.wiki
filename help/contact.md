@@ -23,7 +23,7 @@ Unity Ads ダッシュボードにアクセスできない場合、または「C
 * [Unity Ads Native Android SDK][5]
 * [Unity Ads Native iOS SDK][11]
 * [Unity Ads アセットパッケージ][6]
-* 「Services」ウィンドウ[（Unityの）][7]
+* [（Unityエディタの）][7]「Services」ウィンドウ
 
 Unity 以外のフレームワークやゲームエンジンを使用している場合は、使用しているものとバージョンをお知らせください。
 
