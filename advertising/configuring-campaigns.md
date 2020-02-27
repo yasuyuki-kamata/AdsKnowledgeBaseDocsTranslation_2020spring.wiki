@@ -1,311 +1,208 @@
-/*  
-Title: Configuring campaigns  
-Sort: 2  
-*/
+# キャンペーンの設定
 
-## Overview
-This article provides a comprehensive look at each setting for your campaigns. Access campaigns through the [Developer Dashboard](https://acquire.dashboard.unity3d.com).
+# 概要
+この記事ではキャンペーンの各設定について、その概要をご説明いたします。キャンペーンには [Developer Dashboard](https://acquire.dashboard.unity3d.com) からアクセスします。
 
-* [Creative packs](#adding-a-new-creative-pack) 
-* [Bids](#bids)
-* [Budgets](#budgets)
-* [Scheduling](#scheduling)
-* [User targeting](#targeting)
-* [Attribution tracking links](#tracking-links)
+* [クリエイティブパック](#adding-a-new-creative-pack)
+* [入札](#bids)
+* [予算](#budgets)
+* [スケジュール](#scheduling)
+* [ユーザーターゲティング](#targeting)
+* [アトリビューショントラッキングリンク](#tracking-links)
 
-## Creative packs
-Creative packs are the content of your ad campaign. You can now assign more than one creative pack to a single campaign. This means you don’t need to create multiple campaigns in order to run additional creative packs for a single ad campaign. Furthermore, multiple campaigns can share the same creative packs, so long as they’re for the same app. 
+# クリエイティブパック
+クリエイティブパックとは、広告キャンペーンのコンテンツを指します。1 つのキャンペーンに複数のクリエイティブパックを割り当てることができるようになりました。つまり 1 つの広告キャンペーンに対して追加でクリエイティブパックを実行しようとする際に、複数のキャンペーンを作成する必要はありません。さらに、アプリが共通してさえいれば、複数のキャンペーンで同じクリエイティブパックを共有することもできます。
 
-**Note:** When a campaign contains multiple creative packs, an algorithm determines the optimal one to show for each user. 
+**注**：1 つのキャンペーンに複数のクリエイティブパックが含まれる場合は、アルゴリズムによってユーザーごとにそれぞれ最適なパックが表示されるように判定されます。
 
-### Adding a new creative pack
-In the Creative packs section of the campaign page, select **CREATE** (or **CREATE CREATIVE PACKS** if none exist yet).
+## 新しいクリエイティブパックの追加
+キャンペーンページの「Creative packs」セクションで、「**CREATE**」（クリエイティブパックがまだ作成されていない場合は「**CREATE CREATIVE PACKS**」）を選択します。
 
-![Setting up a new creative pack.](https://github.com/Applifier/unity-ads/wiki/advertising/NewCreatives.png)
+![新しいクリエイティブパックをセットアップします。](https://github.com/Applifier/unity-ads/wiki/advertising/NewCreatives.png)
+<p align="center"><i>新しいクリエイティブパックをセットアップします。</i></p>
 
-Enter a **creative pack name**, then upload **end card** and **video** assets (detailed below).
+**クリエイティブパックの名前**を入力したら、**エンドカード**と**ビデオ**のアセット（下記参照）をアップロードします。
 
-For more information on creative pack assets, see documentation on [creative asset specs](https://unityads.unity3d.com/help/advertising/campaign-design-guide).
+### クリエイティブアセットの要件
+#### エンドカード
+エンドカードは、広告の最後に表示されるクリエイティブアセットで、宣伝される製品のダウンロードをユーザーに促す CTA が含まれています。
 
-When finished uploading creative assets, click **CREATE**. Your new creative pack now appears in the campaign’s **Creative Packs** list with a **Processing** status. This status indicates that your creative pack is undergoing moderation (see section on **Moderation** below). Click **ASSIGN** to choose which creative packs to include with the campaign. Note that selecting the downward arrow expands the creative pack’s details.
+ドロップダウンメニューから「**Square**」エンドカードを選択し、どのデバイス、方向、アスペクト比でも動作するクリエイティブ形式を 1 つアップロードします（これはトリミングを避けたり、互換性を最大限に確保したりするために推奨されます）。
 
-### Moderation
-All new creative packs undergo a moderation process to ensure they adhere to Unity's [advertising content policies](https://unity3d.com/legal/advertising-content-policy) before running in a live campaign. The review automatically triggers when a new creative pack’s associated campaign goes live for the first time. No further action is required of you.
-
-**Note:** Campaigns must contain at least one approved creative pack to go live. If your live campaign includes a mix of approved and pending creative packs, the pending ones will automatically run once approved. 
-
-**Important!** Due to the sensitive nature of gambling ads across many of our publishers, Unity requires gambling advertisers to be managed accounts. Gambling creatives from unmanaged partners will be rejected in moderation. To become a managed partner or learn more about Unity's gambling ad policies, please [contact us](mailto:adops-support@unity3d.com). 
-
-## Bids
-Unity Ads is a bidding platform. The exposure of your ad campaign depends on its eCPM (effective cost per thousand impressions), which is determined by the CVR (video conversion rate from impression to install) and CPI (cost per install) of your campaign. The higher your campaign’s eCPM, the more exposure it receives. 
-
-### Adding new bids
-To add a bid, scroll to the **Bids** section and select **ADD**.
-
-![Adding a bid to your campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/NewBid.png)
-
-Use the **Search** tool to locate a country, or expand a region from the dropdown list to specify desired bids in each of that region’s countries. Selecting a region adds the default values for every country in that region (you can adjust or exclude these selections later if needed). 
-
-**Note:** Unity provides default values as a baseline, using average bid values for each region. You will likely want to modify them to fit your individual needs, app type, and marketing strategy.
-
-![Specifying bid values by region and country.](https://github.com/Applifier/unity-ads/wiki/advertising/CountryBidSelect.png)
-
-### Editing bids
-To edit an existing bid, select **EDIT**, then select the bid(s) to edit. 
-
-![Editing a bid.](https://github.com/Applifier/unity-ads/wiki/advertising/EditBid.png)
-
-Hover over a bid value to display an edit icon (see image below). Select the edit icon to manually enter a new bid value.
-
-![Manually editing a bid value.](https://github.com/Applifier/unity-ads/wiki/advertising/SelectBid.png)
-
-Make bulk edits by selecting the countries or regions to adjust, then selecting the **Increase By Percentage** dropdown to select from the following operations:
-
-* **Increase By Percentage**: increases all selected bids by the specified % (for example, if the value is 25%, a $4.00 bid becomes a $5.00 bid). 
-* **Decrease By Percentage**: decreases all selected bids by the specified % (for example, if the value is 25%, a $4.00 bid becomes a $3.00 bid).
-* **Increase By Value**: increases all selected bids by the specified dollar value (for example, if the value is 1, a $4.00 bid becomes a $5.00 bid).
-* **Decrease By Value**: decreases all selected bids by the specified dollar value (for example, if the value is 1, a $4.00 bid becomes a $3.00 bid).
-* **Change To Value**: sets all selected bids to the specified dollar value (for example, if the value is 1, a $4.00 bid becomes a $1.00 bid).
-
-Enter the new value and select **APPLY** to process the operation to all selected bids.
-
-![Bulk-editing bids by percentage.](https://github.com/Applifier/unity-ads/wiki/advertising/BulkBidEdit.png)
-
-Select **SAVE** to apply changes.
-
-### Deleting bids
-To delete an existing bid, select **DELETE**, then select the bid(s) to delete. Select bids using the **Search** tool, by country, or in bulk by region. 
-
-![Deleting a bid.](https://github.com/Applifier/unity-ads/wiki/advertising/DeleteBid.png)
-
-Affected bids display strikethrough font. Select **DELETE** to confirm their removal.
-
-![Specifying bids to delete.](https://github.com/Applifier/unity-ads/wiki/advertising/DeleteBidSelect.png)
-
-### Source Bidding 
-Source bidding allows you to granulary target and price apps (sources) within your ad campaign to bid higher or lower on individual sources per geo.
-
-Source bidding gives you the self-service tools to granularly bid against source IDs on a per-country basis. Each source is valued differently based on its geos and quality of users. The ability to bid on sources accordingly, instead of placing a single bid across all sources within a given geo, creates greater efficiency within your ad spend.
-
-* **Granular optimization**: Instead of applying the same price across all sources within a geo or larger app targeting list, make intelligent optimizations with granular bids for individual sources in each geo.
-* **Flexibility and targeting control**: Increase control of how much you spend per source, and the flexibility to make changes.
-* **Self-service**: It’s easy to set up and optimize campaigns on the dashboard without specialized support. 
-
-#### How it works 
-Each source app has an associated ID. Source bidding lets you place bids against the source IDs you want to target, per country, by modifying and uploading a spreadsheet in the [Acquire dashboard](https://acquire.dashboard.unity3d.com/).
-
-#### Source bid strategy 
-To determine which sources to isolate and target, Unity suggests starting with static CPI campaigns. Use the data from these initial campaigns to analyze the various sources driving traffic, and determine more granular bids based on your own individual return on ad spend (ROAS) and lifetime value (LTV) goals.
-
-Use source bidding as a standalone campaign strategy, or as an additional targeting tactic alongside standard bids. If the **Source Bids** and **Countries & Bids** sections target the same Source ID(s), the source bids receive priority. You may also target geos in **Source Bids** that are not targeted in **Countries & Bids**.
-
-#### Creating source bids
-To start using source bids, follow these steps:
-
-1. Log in to the [Acquire dashboard](https://acquire.dashboard.unity3d.com/).
-2. Select **Campaigns** from the left navigation bar.
-3. Select the campaign you wish to work with, or [create a new campaign](https://unityads.unity3d.com/help/advertising/getting-started#creating-campaigns).
-4. On the campaign menu, navigate to the **Source bids** section, then click **Export** template.
-5. After exporting the template, populate the spreadsheet, as described in the [next section](#source-bid-templates).
-6. Return to the **Source bids** section of the campaign menu, then click **Import** to upload your modified spreadsheet.
-
-![Importing a source bid template.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsImport.png)
-
-Once you have successfully imported your configuration, the **Source bids** section will display a list view of the countries you are targeting, and the bid amounts imported from your spreadsheet. A green icon indicates that source bidding is enabled and active.
-
-![A successfully imported template.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsEnabled.png) 
-
-Select **Clear all** to clear any imported bids and disable source bidding for the campaign. Alternatively, you can [pause or stop the campaign](https://unityads.unity3d.com/help/advertising/getting-started#campaign-status).
-
-**Note**: If this section remains disabled after uploading your spreadsheet, refer to the [errors](#errors) section below. 
-
-#### Source bid templates
-To specify your source bids, open the exported template and populate the fields according to the following guidelines: 
-
-| **Column** | **Description** | **Example values** |
-| ---------- | --------------- | ------------------ |
-| `Country code` | The two-letter (Alpha 2) [ISO country code](https://www.nationsonline.org/oneworld/country_code_list.htm) representing the source’s geo.<br><br>**Note**: Using three-letter country codes will cause an error. | <ul><li>`US`</li><li>`CA`</li><li>`KR`</li></ul> |
-| `Source ID` | The Unity Ads identifier for the source app. | `1234567` |
-| `Bid` | The amount you are willing to spend, in U.S. currency. This field supports up to two decimal places.<br><br>**Note**: Values with three or more decimals will cause an error. | <ul><li>`5`</li><li>`5.1`</li><li>`5.12`</li></ul> |
-
-The finished spreadsheet might look like this:
-
-![A populated source bids template.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsTemplate.png) 
-
-**Important**: Make sure to save the template as an `xlsx` file.
-
-**Note**: If you’ve already entered standard bids in the **Countries & Bids** section, those bids act as default bids for any sources that are not explicitly defined in your spreadsheet. You may also run a campaign that consists exclusively of source bids. 
-
-#### Errors
-Any errors when importing your spreadsheet are detailed on the **Source bids** section of the campaign menu.
-
-![An example of an import error.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsError.png) 
-
-Some examples of potential errors include:
-
-* Missing column headers
-* Blank values
-* Incorrect values (such as three-character country codes, or bids with the wrong number of decimal places)
-* Unpopulated fields from a row
-
-If there are multiple errors, you will see a detailed explanation of all of them:
-
-![An example of multiple import errors.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsErrors.png) 
-
-Fix the issues in your spreadsheet, and re-import the file.
-
-#### Updating source bids
-To update source bids, revise your spreadsheet and re-import it. As a validation check, your previous bids will appear crossed out. 
-
-![A re-imported source bids template.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsNewBids.png) 
+デバイスの方向ごとにクリエイティブを 1 つアップロードするには、ドロップダウンメニューから「**Portrait & landscape**」エンドカードを選択します。
  
-For additional validation, an alert will appear if a bid changed by a substantial amount.
+* JPG または PNG 形式を使用する。
+* 以下のうちいずれかの寸法形式を使用する。
+  * 正方形のエンドカードの場合は、800 x 800（1:1）ピクセルの解像度を使用する。
+  * それ以外の場合、横向きの画像には 800 x 600（4:3）ピクセルの解像度、縦向きの画像には 600 x 800（3:4）ピクセルの解像度を使用する。
+* （Apple のみ）Apple の要件により、iOS の動画のエンドカードには Apple App Store ロゴのみを載せることを推奨。詳細については、[Apple のマーケティングに関するガイドライン](https://developer.apple.com/app-store/marketing/guidelines/#badges)を参照してください。
 
-![Example of a new bid that has changed significantly.](https://github.com/Applifier/unity-ads/wiki/advertising/SourceBidsChangeWarning.png) 
+**注**：横向きおよび縦向きの画像を使用する際、各種デバイスのサイズに合わせて動的にトリミングされる可能性があります。重要な情報が見切れることを防ぐには、横向きの画像では上下の端、縦向きの画像では左右の端に 100 ピクセルの余裕を持たせてください。
 
-#### App targeting and source bidding 
-[Whitelisting](#whitelisting) and source bidding are separate campaign targeting tactics. You must clear any whitelisted apps from a campaign in order to use source bids in that campaign. You can still use app blocking ([blacklisting](#blacklisting)) in tandem with source bidding.
+#### 動画
+アプリを宣伝する動画広告アセットです。必要な動画は 1 つだけですが、動画を縦向きと横向きの両方でアップロードするとさらなる最適化が行われます。クリエイティブに両方が含まれる場合、表示に最適な向きを Unity の査定アルゴリズムが選択します。
 
-## Campaign details
-Edit the campaign **Name** and **Bid type**. Currently the only supported bid type is **CPI** (cost per install). 
+- 30 秒以下。
+- H.264 でエンコードされた MP4 形式。
+- ピクセル比 16:9（横向きの場合）、9:16（縦向きの場合）。
+- 推奨されるファイルサイズは 10MB、最大ファイルサイズは 100MB。ビデオはさまざまなビットレートに合わせて再エンコードされます。最終的に表示される動画は、ユーザーが利用できるネットワークの速度とキャッシュの設定に合わせて最適化されます。
+-（Apple のみ）Apple の要件により、Unity では Apple App Store ロゴのみを載せることを推奨。詳細については、[Apple のマーケティングに関するガイドライン](https://developer.apple.com/app-store/marketing/guidelines/#badges)を参照してください。
 
-## Budgets
-Your campaign budget dictates how much marketing spend the campaign could consume. The default value is **unlimited**. To specify a budget limit, select the edit icon, then check **Limit campaign budget**. You can either select an existing budget or create a new one.
+![キャンペーン用のクリエイティブアセットのアップロード。](https://github.com/Applifier/unity-ads/wiki/advertising/UploadCreatives.png)
+<p align="center"><i>キャンペーン用のクリエイティブアセットのアップロード。</i></p>
+ 
+クリエイティブアセットのアップロードが完了したら、「**CREATE**」をクリックします。新しいクリエイティブパックが、キャンペーンの「**Creative Packs**」リストに「**Processing**」ステータスと共に表示されます。このステータスは、クリエイティブパックがモデレーションのプロセスにあることを示します(下記の「**モデレーション**」セクションを参照）。「**ASSIGN**」をクリックして、キャンペーンに含めるクリエイティブパックを選択します。下向きの矢印を選択すると、クリエイティブパックの詳細が表示されます。
 
-### Creating a new budget
-Select the **Choose budget** dropdown, then select **ADD BUDGET**.
+## モデレーション
+新しいクリエイティブパックはいずれも、稼働中のキャンペーンで実行される前に、モデレーションプロセスを経て Unity の[広告コンテンツのポリシー](https://unity3d.com/legal/advertising-content-policy)に準拠しているかどうか確認されます。新規のクリエイティブパックが関連付けられているキャンペーンが立ち上げられたのを始めとして、この審査は自動で開始されます。広告主側で必要な作業はありません。
 
-![Creating a new budget.](https://github.com/Applifier/unity-ads/wiki/advertising/NewBudget.png)
+**注**：キャンペーンを稼働させるには、承認済みのクリエイティブパックが少なくとも 1 つ含まれている必要があります。稼働中のキャンペーンに承認済みと保留中のクリエイティブパックが混在している場合、保留中のものが承認され次第自動的に実行されます。
 
-Next, enter the **Budget name** and total **Budget Limit**. If you want to limit the amount per day, check **Limit daily budget** and enter the desired amount. 
+**重要：**多くのパブリッシャーの間で、ギャンブル広告は慎重に扱われるものであるため、Unity ではギャンブルの広告主がマネージドアカウントであることが求められます。マネージドパートナー以外によるギャンブルのクリエイティブは、モデレーションの際に却下されます。マネージドパートナーになることを希望する場合や、Unity のギャンブル広告ポリシーの詳細を確認するには、[こちらからお問い合わせください](mailto:adops-support@unity3d.com)。
 
-### Editing Budgets
-Select the edit icon, then select the budget to edit from the **Choose budget** dropdown. Select **EDIT BUDGET** to display the budget editing interface.
+# 入札
+Unity Ads は入札プラットフォームです。広告キャンペーンの露出は eCPM（インプレッション 1000 回あたりの実効コスト）に基づきます。eCPM は、キャンペーンの CVR（インプレッションからインストールへのビデオのコンバージョン率）と CPI（インストールあたりのコスト）によって異なります。キャンペーンの eCPM が高いほど、露出が多くなります。
 
-![Editing an existing budget.](https://github.com/Applifier/unity-ads/wiki/advertising/EditBudgetDetails.png)
+## 新しい入札の追加
+入札を追加するには、「**Bids**」セクションまでスクロールして「**ADD**」を選択します。
 
-Choose whether to **Increase budget by** or **Decrease budget by** the dollar value entered. The resulting remaining budget appears when you enter a value. Select **SAVE BUDGET** to apply your changes.
+![キャンペーンへ入札の追加。](https://github.com/Applifier/unity-ads/wiki/advertising/NewBid.png)
+<p align="center"><i>キャンペーンへ入札の追加。</i></p>
 
-**Note:** Since multiple campaigns can draw from the same budget, remember that your changes may impact other campaigns.
+国を指定するには**検索**ツールを使用します。個別に特定の地域の国ごとに異なる入札を指定する場合は、ドロップダウンリストから地域を展開します。地域を選択することで、対象の地域のすべての国の初期値が追加されます（必要に応じて、後からこれらの選択を調整または解除できます）。
 
-## Scheduling
-Specify the start and end date parameters for your campaign to run. All dates begin at midnight UTC.
+**注**：Unity は、各地域の平均の入札値に従い、ベースラインとしてデフォルト値を付与しています。個人のニーズや、アプリの種類、マーケティング戦略に合わせて変更することをおすすめします。
 
-### Runs from 
-Defines the start date of the campaign. The default value is the current date. Select the edit icon to specify a different date.
+![地域と国ごとに入札値を指定。](https://github.com/Applifier/unity-ads/wiki/advertising/CountryBidSelect.png)
+<p align="center"><i>地域と国ごとに入札値を指定。</i></p>
 
-**Note:** Regardless of this date, a campaign must be set to live and meet the necessary criteria in order to run. 
+## 入札の編集
+既存の入札を編集するには「**EDIT**」を選択し、編集する入札を選択します。
 
-### Runs until 
-Defines the end date of the campaign. The default value is Not set (the campaign will run indefinitely, or until out of budget or paused). Select the edit icon to specify a different date.
+![入札を編集。](https://github.com/Applifier/unity-ads/wiki/advertising/EditBid.png)
+<p align="center"><i>入札を編集。</i></p>
 
-![Scheduling the run period for a campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/Scheduling.png)
+入札値にカーソルを合わせると、編集アイコン（下図参照）が表示されます。新規の入札値を手入力するには編集アイコンを選択します。
 
-## App Targeting
-Use Source IDs to whitelist or blacklist apps to bid on. For more information on acquiring Source IDs, see section on [creating source bids](#creating-source-bids).
+![入札値を手動で編集。](https://github.com/Applifier/unity-ads/wiki/advertising/SelectBid.png)
+<p align="center"><i>入札値を手動で編集。</i></p>
 
-### Whitelisting
-Adding Source IDs to your whitelist restricts bidding to those specified apps. Note that limiting sources limits the scale of your campaign, so restricting your whitelist too much can negatively impact the campaign's performance.
+一括編集するには、調整する国や地域を選択したら、「**Increase By Percentage**」ドロップダウンを選択して、以下の操作から選択します。
 
-### Blacklisting
-Adding Source IDs to your blacklist excludes those specified apps from receiving bids.
+* 「**Increase By Percentage**」：選択したすべての入札を指定した割合で増やす（たとえば値が 25% の場合、4.00 米ドルの入札は 5.00 米ドルになります）。
+* 「**Decrease By Percentage**」：選択したすべての入札を指定した割合で減らす（たとえば値が 25% の場合、4.00 米ドルの入札は 3.00 米ドルになります）。
+* 「**Increase By Value**」：選択したすべての入札に指定した米ドル値を足す（たとえば値が 1 の場合、4.00 米ドルの入札は 5.00 米ドルになります）。
+* 「**Decrease By Value**」：選択したすべての入札から、指定した米ドル値を引く（たとえば値が 1 の場合、4.00 米ドルの入札は 3.00 米ドルになります）。
+* 「**Change To Value**」：選択したすべての入札を、指定した米ドル値に設定する（たとえば値が 1 の場合、4.00 米ドルの入札は 1.00 米ドルになります）。
 
-## Device Targeting
-Use this section to refine your targeted devices. You only bid for users that fit specified criteria.
+新しい値を入力したら「**APPLY**」を選択して、選択したすべての入札を処理します。
+
+![割合によって入札を一括編集。](https://github.com/Applifier/unity-ads/wiki/advertising/BulkBidEdit.png)
+<p align="center"><i>割合によって入札を一括編集。</i></p>
+
+「**SAVE**」を選択して変更を適用します。
+
+## 入札の削除
+既存の入札を削除するには「**DELETE**」を選択し、削除する入札を選択します。入札は**検索**ツールで探して選択するか、国ごとに、または地域でまとめて選択します。
+
+![入札を削除。](https://github.com/Applifier/unity-ads/wiki/advertising/DeleteBid.png)
+<p align="center"><i>入札を削除。</i></p>
+
+削除対象の入札には取り消し線が表示されます。「**DELETE**」を選択して削除を確定します。
+
+![削除する入札を指定。](https://github.com/Applifier/unity-ads/wiki/advertising/DeleteBidSelect.png)
+<p align="center"><i>削除する入札を指定。</i></p>
+
+# キャンペーンの詳細
+キャンペーンの**名前**と**入札の種類**を編集します。現在サポートされている入札の種類は **CPI**（インストールあたりのコスト）のみです。
+
+# 予算
+キャンペーンの予算とは、キャンペーンで消費してもよいマーケティング費用のことです。初期値は**無制限**です。予算の限度額を指定するには、編集アイコンを選択して「**Limit campaign budget**」ボックスをオンにします。既存の予算を選択することも、新しく予算を作成することもできます。
+
+## 予算の新規作成
+「**Choose budget**」ドロップダウンを選択して「**ADD BUDGET**」を選択します。
+
+![予算を新規作成する。](https://github.com/Applifier/unity-ads/wiki/advertising/NewBudget.png)
+<p align="center"><i>予算を新規作成する。</i></p>
+
+次に、「**Budget name**」に名前、「**Budget Limit**」に予算の限度額を入力します。1 日あたりの金額を制限する場合は「**Limit daily budget (Optional)**」ボックスをオンにして任意の額を入力します。
+
+## 予算の編集
+編集アイコンを選択したら、編集対象の予算を「**Choose budget**」ドロップダウンから選択します。「**EDIT BUDGET**」を選択して、予算編集インターフェースを表示します。
+
+![既存の予算を編集。](https://github.com/Applifier/unity-ads/wiki/advertising/EditBudgetDetails.png)
+<p align="center"><i>既存の予算を編集。</i></p>
+
+入力した米ドル値で予算を増やす場合は「**Increase Budget By**」、減らす場合は「**Decrease Budget By**」を選択します。値を入力すると、残りの予算が表示されます。「**SAVE BUDGET**」を選択して変更を適用します。
+
+**注**：複数のキャンペーンの予算源を同一にしていることがあるので、その場合は変更が他のキャンペーンにも影響を及ぼすことがあります。十分にご注意ください。
+
+# スケジュール
+キャンペーン実行の開始日と終了日のパラメーターを指定します。すべての日付は UTC 午前 0 時を起点としています。
+
+### Runs from （開始日の設定）
+キャンペーンの開始日を定義します。デフォルト値は現在の日付です。別の日付を指定するには編集アイコンを選択します。
+
+**注**：設定された日付に関係なく、キャンペーンを実行するためには、稼働するよう設定され、必要な基準を満たしている必要があります。
+
+### Runs until（終了日の設定）
+キャンペーンの終了日を定義します。デフォルト値は設定されていません！（キャンペーンは無期限に実行されるか、予算が尽きるまで、または一時停止されるまで実行されます）。別の日付を指定するには編集アイコンを選択します。
+
+![キャンペーンの実行期間を設定。](https://github.com/Applifier/unity-ads/wiki/advertising/Scheduling.png)
+<p align="center"><i>キャンペーンの実行期間を設定。</i></p>
+
+# ターゲティング
+このセクションでは、ターゲットにするデバイスの範囲を絞ります。入札は、指定した基準を満たすユーザーのみに行います。
 
 ### Internet Connection
-Select the edit icon, then check all desired options (**wifi** or **cellular**). We recommend selecting both to broaden the reach of your campaign. Select **SAVE** to apply your preferences. 
+編集アイコンを選択して、「**wifi**」または「**cellular**」（モバイルデータ通信）のいずれかまたは両方を選択します。キャンペーンのリーチを広げるために、両方を選択することをおすすめします。「**SAVE**」を選択して設定を適用します。
 
 ### Operating System
-Select the edit icon, then select a **Minimum OS version** and a **Maximum OS version** from the dropdowns to define the OS range (note that the platform associated with your app’s store URL determines the list of operating systems). Select **SAVE** to apply your preferences.
+編集アイコンを選択したら、「**Minimum OS version**」と「**Maximum OS version**」の設定をドロップダウンから選択して、OS の範囲を定義します（リストのオペレーティングシステムは、アプリのストア URL に関連付けられているプラットフォームによって決まります）。「**SAVE**」を選択して設定を適用します。
 
-![Selecting operating system parameters for audience targeting.](https://github.com/Applifier/unity-ads/wiki/advertising/OSTargeting.png)
+![オーディエンスターゲティング用にオペレーティングシステムのパラメーターを選択。](https://github.com/Applifier/unity-ads/wiki/advertising/OSTargeting.png)
+<p align="center"><i>ユーザーターゲティング用にオペレーティングシステムのパラメーターを選択。</i></p>
 
-### Device (Apple only)
-Select the edit icon, then check all desired iOS devices. Select **SAVE** to apply your preferences.
+### Device（Apple のみ）
+編集アイコンを選択して、任意の iOS デバイスをすべて選択します。「**SAVE**」を選択して設定を適用します。
 
-### Screen Size (Google only)
-Select the edit icon, then check all desired options:
+### Screen Size（Google のみ）
+編集アイコンを選択して、任意のオプションをすべて選択します。
 
-* **small** (at least 426 x 320 pixels)
-* **normal** (at least 470 x 320 pixels)
-* **large** (at least 640 x 480 pixels)
-* **xlarge** (at least 960 x 720 pixels)
+* **small**（426 x 320 ピクセル以上）
+* **normal**（470 x 320 ピクセル以上）
+* **large**（640 x 480 ピクセル以上）
+* **xlarge**（960 x 720 ピクセル以上）
 
-Select **SAVE** to apply your preferences.
+「**SAVE**」を選択して設定を適用します。
 
-### Screen Density (Google only)
-Select the edit icon, then check all desired options:
+### Screen Density（Google のみ）
+編集アイコンを選択して、任意のオプションをすべて選択します。
 
-* **Ldpi** (120dpi)
-* **mdpi** (160dpi)
-* **hdpi** (240dpi)
-* **xhdpi** (320dpi)
-* **xxhdpi** (480dpi)
-* **xxxhdpi** (640dpi)
+* **ldpi**（120dpi）
+* **mdpi**（160dpi）
+* **hdpi**（240dpi）
+* **xhdpi**（320dpi）
+* **xxhdpi**（480dpi）
+* **xxxhdpi**（640dpi）
  
-Select **SAVE** to apply your preferences.
+「**SAVE**」を選択して設定を適用します。
 
-## Attribution tracking links
+# トラッキングリンク
+インプレッションエンゲージメントのトラッキングに使用する URL を指定します。トラッキング URL は、ユーザーがこのキャンペーンを通じて広告動画に接触した時間をトラッキングすることで、キャンペーンのパフォーマンス評価に役立ちます。
 
-Three events can be measured to count user interactions with your video ad campaign:
+### Start
+動画が開始される前にアトリビューションイベントが実行されます。
 
-* Starts (Impressions)
-* Completed views
-* Clicks
+### View
+動画の終了時にアトリビューションイベントが実行されます。
 
-To accurately report these events, you must obtain **attribution tracking links** from a 3rd-party or in-house attribution service. This section explains how to use the Aquire dashboard to tie these links to campaigns. 
+### Click
+ユーザーがダウンロードボタンをクリックしたときにアトリビューションイベントが実行されます。
 
-### Where do I get attribution tracking links? 
+**注**：キャンペーンには「**Click**」アトリビューションリンクが必須です。ただし、コンバージョン率を高めるためには、インプレッションアトリビューションリンクとして「**Start**」または「**View**」も割り当てることをおすすめします。
 
-See  **[Server-to-server install tracking](https://unityads.unity3d.com/help/advertising/s2s-install-tracking)** to learn where to get the attribution tracking links you need for this step. 
-
-### Setting the links
-
-Once you have obtained your links:
-
-1. Navigate to the [Acquire dashboard](http://acquire.dashboard.unity3d.com/)
-2. Click **Campaigns**, then select the app and campaign name that you want to track. 
-3. Scroll to **Attribution links**.
-4. Click the edit icon, then copy the appropriate URLs to the appropriate matching fields. 
+アトリビューションリンクの詳細については、「**[サーバー間のインストールトラッキング](https://unityads.unity3d.com/help/advertising/s2s-install-tracking)**」のドキュメントを参照してください。
 
 
-| **Setting** | **Description** | **Requirements** |
-| ---------- | --------------- | ------------------ |
-| `Start (Impression)` | Fired when players start viewing the video. The start link executes right before the ad begins to play. This will help you measure reach. |  `Recommended`|
-| `Completed view` |Fired when players finish watching the video. <br><br>**Note**: To set this, click **Show advanced**.| `Optional` |
-| `Click` | Fired when players download the advertised game.<br> | `Required`|
-
-**Note:** Campaigns require a **Click** attribution link. However, we recommend assigning **Start** or **View** impression attribution links as well. Collecting these settings will help you compare campaigns. 
-
-##### URL formatting requirements
-
-IMPORTANT: Make sure ALL your links comply with the following requirements otherwise the attribution will not work correctly:
-
-* URL and any redirection uses HTTPS
-* URL contains at least the (ifa) dynamic custom token
-* HTTP redirections should be done via HTTP 3XX codes and not via HTML/Javascript
-* URL cannot redirect to the App Store or Google Play
-
-When you save the attribution link, the dashboard checks for errors to validate  that the URL is syntactically correct. 
-
-### Troubleshooting
-
-**Symptoms**
-
-You see a zero conversion rate, because Unity stops delivering a campaign, or the attribution partner reporting doesn’t show starts, views, or installs.
-
-**Cause** 
-
-Even if a URL passes the validation it might still be incorrect due to a typographical error or other issue. 
-
-**Solution**
-
-* Check the attributions links carefully and correct typographical errors.
-* Ensure that the attribution links follow the URL formatting rules listed above. 
-* Be certain you have the appropriate attribution link in the appropriate field. (For example, do not put a **Completed view** link in the **Click** field.) 
-
-### Where to learn more
-To learn more about attribution links, see **[Server-to-server install tracking](https://unityads.unity3d.com/help/advertising/s2s-install-tracking)**.
-
-[⇧ Back to top](#overview)
+[⇧ トップに戻る](#overview)
