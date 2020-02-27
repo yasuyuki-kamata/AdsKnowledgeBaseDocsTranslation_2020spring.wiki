@@ -1,73 +1,72 @@
-/*  
-Title: Getting started  
-Sort: 1  
-*/
+# スタートガイド
+# 概要
+このドキュメントにおいては、Unity によるセルフサービス式の広告[キャンペーンダッシュボード](https://acquire.dashboard.unity3d.com)を通じて、総合的に広告主のユーザー獲得をサポートいたします。このダッシュボードを使用すれば、自作のアプリに対して、効果の高い広告キャンペーンをすばやく簡単に作成することができます。
 
-## Overview
-This documentation suite helps advertisers acquire users through Unity’s self-serve ad [Campaigns dashboard](https://acquire.dashboard.unity3d.com). Use the dashboard to quickly and easily create high-performing advertising campaigns for your apps. 
+## クイックリンク
+* [Unity Developer Network アカウントの作成](#creating-a-unity-developer-network-account)
+* [キャンペーンダッシュボードへのアプリの追加](#adding-apps-to-the-campaigns-dashboard)
+* [キャンペーンの作成](#creating-campaigns)
+* [キャンペーンの設定  ](#configuring-campaigns)
+* [キャンペーンの最適化](#optimizing-campaigns)
 
-### Quick links
-* [Creating a Unity Developer Network account](#creating-a-unity-developer-network-account)
-* [Adding apps to the Campaigns dashboard](#adding-apps-to-the-campaigns-dashboard)
-* [Creating campaigns](#creating-campaigns)
-* [Configuring campaigns](#configuring-campaigns)
-* [Optimizing campaigns](#optimizing-campaigns)
+# Unity Developer Network アカウントの作成
+まず、Unity Developer Network（UDN）アカウントを作成します。すでにアカウントをお持ちの場合はこのステップを飛ばしてください。
 
-## Creating a Unity Developer Network account
-To get started, create a Unity Developer Network (UDN) account. If you already have one, skip this step.
+1.[ここ](http://id.unity.com)をクリックして Unity ID ログインページにアクセスし、アカウントの新規作成オプションを選択します。
+2.指示に従って、ユーザー ID とパスワードを作成します。
+3.メールでアカウントを確認します。
+4.アプリやキャンペーンを追加するには、Developer Dashboard の「[Acquire](https://acquire.dashboard.unity3d.com)」セクションに移動します。
 
-1. Click [here](http://id.unity.com) to access the Unity ID login page and choose to create an account.
-2. Follow the instructions to create a user ID and password.
-3. Verify your account via email.
-4. Navigate to the [Acquire](https://acquire.dashboard.unity3d.com) section of the Developer Dashboard to start adding apps and campaigns.
+# キャンペーンダッシュボードへのアプリの追加
+アカウントの作成と確認を終えれば、[Developer Dashboard](https://acquire.dashboard.unity3d.com) にアプリを追加できるようになります。
 
-## Adding apps to the Campaigns dashboard
-Once you’ve created and verified your account, you can start adding apps to the [Developer Dashboard](https://acquire.dashboard.unity3d.com): 
+1.「**Campaigns**」ページで、ダッシュボードの右上隅にある「**ADVERTISE APP**」を選択します。
+2.画面の指示に従って、アプリのストア URL を入力します。
+3.「**ADVERTISE THIS APP**」を選択して続行します。
 
-1. From the **Campaigns** page, select **ADVERTISE APP** in the top-right corner of the dashboard.
-2. When prompted, enter the app’s store URL.
-3. Select **ADVERTISE THIS APP** to continue.
+![製品 URL によってアプリを特定。](https://github.com/Applifier/unity-ads/wiki/advertising/AdvertiseApp.png)
+<p align="center"><i>製品 URL によってアプリを特定。</i></p>
 
-![Locating you app by its product URL.](https://github.com/Applifier/unity-ads/wiki/advertising/AdvertiseApp.png)
+# キャンペーンの作成
+アプリに新しいキャンペーンを作成するには、「**CREATE CAMPAIGN**」を選択します。
 
-## Creating campaigns
-To create a new campaign for your app: 
-
-1. Click **CREATE CAMPAIGN**. 
-2. Name your campaign. Unity recommends using a format that includes the app name, platform, and targeted region for clarity (for example, "_TrashDash_iOS_Tier1_"). 
-3. Select the campaign type. The default type is **CPI**, which focuses on getting more users into your app. For information on **Retention** or **ROAS** campaigns, see documentation on [Audience Pinpointer](https://unityads.unity3d.com/help/advertising/audience-pinpointer). 
-4. Click **Create** to create the campaign.
+![アプリに新しいキャンペーンを作成。](https://github.com/Applifier/unity-ads/wiki/advertising/CreateCampaign.png)
+<p align="center"><i>アプリに新しいキャンペーンを作成。</i></p>
+  
+次に、キャンペーンに名前を付けます。わかりやすくなるようにアプリ名、プラットフォーム、ターゲット地域を含む形式を使用することをおすすめします（*TrashDash_iOS_Tier1* など）。キャンペーンを作成するには「**CREATE**」を選択します。
  
-![Creating a new campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/NewCampaign.png)
+![新しいキャンペーンの名前付け。](https://github.com/Applifier/unity-ads/wiki/advertising/NameCampaign.png)
+<p align="center"><i>新しいキャンペーンの名前付け。</i></p>
 
-## Campaign status
-Upon creating a new campaign, its status appears at the top of the Campaign page. Each campaign requires three minimum components to activate: 
+## キャンペーンのステータス
+新しいキャンペーンを作成すると、そのステータスが「Campaigns」ページの上部に表示されます。各キャンペーンをアクティブ化するには、以下に示す 3 つのコンポーネントが最低でも必要になります。
 
-* [Creative packs](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)
-* [Bids](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
-* [Attribution links](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)
+* [クリエイティブパック](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)
+* [入札](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
+* [アトリビューションリンク](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)
 
-![Campaign status.](https://github.com/Applifier/unity-ads/wiki/advertising/CampaignStatus.png)
+![キャンペーンのステータス。](https://github.com/Applifier/unity-ads/wiki/advertising/CampaignStatus.png)
+<p align="center"><i>キャンペーンのステータス。</i></p>
 
-For more information on these settings, see documentation on [Configuring campaigns](https://unityads.unity3d.com/help/advertising/configuring-campaigns).
+これらの設定の詳細については、「**[キャンペーンの設定](https://unityads.unity3d.com/help/advertising/configuring-campaigns)**」のドキュメントを参照してください。
 
-The option to activate your campaign remains disabled until it meets these criteria. Once it does, return to the campaign status section and select **GO LIVE WITH YOUR CAMPAIGN** to activate it.  
+キャンペーンをアクティブ化するオプションは、これらの基準を満たすまで無効な状態のままになります。基準を満たした後、キャンペーンのステータスのセクションに戻り、「**GO LIVE WITH YOUR CAMPAIGN**」を選択してアクティブ化してください。
 
-**Note:** Your campaign will go live once it has been approved (see documentation on [campaign moderation](https://unityads.unity3d.com/help/advertising/advertising#has-the-campaign-approval-process-changed-)). If your campaign is live, you will see a **PAUSE CAMPAIGN** button instead. If your campaign is paused, you will see **RESUME CAMPAIGN**.
+**注**：キャンペーンは、承認され次第稼働になります（[キャンペーンのモデレーション](https://unityads.unity3d.com/help/advertising/advertising#has-the-campaign-approval-process-changed-)のドキュメントを参照）。キャンペーンが公開されたら、代わって「**PAUSE CAMPAIGN**」ボタンが表示されるようになります。キャンペーンが一時停止されると、ボタンは「**RESUME CAMPAIGN**」になります。
 
-Change any of your campaign’s settings at any time from the dashboard [Campaigns](https://acquire.dashboard.unity3d.com) page. Locate your app to view a list of its associated campaigns and their name, remaining budget, and status (**live** or **paused**).  Select the campaign’s **Campaign Name** to edit its settings.
+キャンペーンの設定はすべて、ダッシュボードの「[Campaigns](https://acquire.dashboard.unity3d.com)」ページからいつでも変更可能です。関連付けられているキャンペーンとそれらの名前、残りの予算、ステータス（**有効**または**一時停止**）のリストを表示するには、アプリを検索します。設定を編集するにはキャンペーンの「**Campaign Name**」を選択します。
 
-## Configuring campaigns
-Next, you’ll want to configure the campaign to your liking. The documentation on **[Configuring campaigns](https://unityads.unity3d.com/help/advertising/configuring-campaigns)** covers the following topics in depth:
+# キャンペーンの設定
+次に、キャンペーンを好みに合わせて設定します。「**[キャンペーンの設定](https://unityads.unity3d.com/help/advertising/configuring-campaigns)**」のドキュメントでは、以下のトピックについて詳しく説明しています。
 
-* [Creative packs](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs) 
-* [Bids](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
-* [Budgets](https://unityads.unity3d.com/help/advertising/configuring-campaigns#budgets)
-* [Scheduling](https://unityads.unity3d.com/help/advertising/configuring-campaigns#scheduling)
-* [User targeting](https://unityads.unity3d.com/help/advertising/configuring-campaigns#targeting)
-* [Attribution tracking links](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links) 
+* [クリエイティブパック](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)
+* [入札](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
+* [予算](https://unityads.unity3d.com/help/advertising/configuring-campaigns#budgets)
+* [スケジュール](https://unityads.unity3d.com/help/advertising/configuring-campaigns#scheduling)
+* [ユーザーターゲティング](https://unityads.unity3d.com/help/advertising/configuring-campaigns#targeting)
+* [アトリビューショントラッキングリンク](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)
 
-## Optimizing campaigns
-Finally, we recommend [reading up on best practices](https://unityads.unity3d.com/help/advertising/campaign-optimization) for getting the most out of your campaign designs.
+# キャンペーンの最適化
+最後に、キャンペーンのデザインを最大限に生かすために[ベストプラクティスをよく読む](https://unityads.unity3d.com/help/advertising/campaign-optimization)ことをおすすめします。
 
-[⇧ Back to top](#overview)
+[⇧ トップに戻る](#overview)

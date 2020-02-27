@@ -1,173 +1,159 @@
-/*
-Title: Revenue and payment  
-Sort: 5
-*/
+# 収益と支払
 
-## Earning revenue
-Unity Ads generates revenue by displaying paid advertisements in your game. The more traffic and [impressions](https://unityads.unity3d.com/help/resources/statistics#terminology) your game creates, the more money you can earn.
+# 収益の獲得
+Unity Ads は、ゲームに有料広告を表示することで収益を生み出します。ゲームで発生するトラフィックと[インプレッション](https://unityads.unity3d.com/help/resources/statistics#terminology)が増えるほど、収益も増加します。
  
-Unity Ads facilitates different campaign types with different billing points (for example, completed views, clicks, or installs), and always selects the highest-earning campaign to display to your users. 
+Unity Ads は、請求の要点が異なる各種キャンペーン（視聴完遂数、クリック数、インストール数など）を配備しており、常に最も収益の高いキャンペーンを選び、ユーザーへ表示します。
 
-### Monetization factors
-The average [eCPM](https://en.wikipedia.org/wiki/Cost_per_mille) for Unity Ads depends on many factors, such as platform, region, player demographics, and in-game placements. The biggest factor is the number of players engaging in your game. The Ads monetization [**Best practices guide**](https://unityads.unity3d.com/help/resources/best-practices) provides advice on maximizing revenue through strategic implementation.
+## 収益化の要因
+Unity Ads の平均 [eCPM](https://en.wikipedia.org/wiki/Cost_per_mille) は、プラットフォーム、リージョン、プレイヤーデモグラフィック、ゲーム内のプレースメントなど、さまざまな要素に左右されます。最も要となるのはゲームに参加するプレイヤーの数です。Ads 収益化の[**ベストプラクティスガイド**](https://unityads.unity3d.com/help/resources/best-practices)では、戦略的な実装を通して収益を最大化する方法についてのアドバイスを提供しています。
 
-### Analyzing revenue
-You can view statistics on your Ads monetization on the [Ads Monetization Developer Dashboard](https://operate.dashboard.unity3d.com/). If your revenue displays as $0.00, you may need to be patient. Each time a video is started, it creates an impression. However, it may take around 5000 impressions for our targeting algorithms to determine the quality of users provided and start showing consistent revenue. 
+## 収益の分析
+[Ads 収益化の Developer Dashboard](https://operate.dashboard.unity3d.com/) では、Ads 収益化の統計情報を参照できます。収益が $0.00 と表示されている場合は、しばらくの間お待ちいただく必要があるかもしれません。動画が開始されるたびに、インプレッションが作成されます。ただし、ターゲットとなるアルゴリズムが提供されるユーザーの性質を判断し、安定した収益を示し始めるには、約 5000 回のインプレッションが必要になる場合もあります。
 
-For more information on using the Developer Dashboard to analyze revenue metrics, see documentation on [**Monetization statistics**](https://unityads.unity3d.com/help/resources/statistics).
+Developer Dashboard を使用した収益のメトリックの分析の詳細については、「[**収益化の統計**](https://unityads.unity3d.com/help/resources/statistics)」のドキュメントを参照してください。
 
-## Payment
-### Automated payouts
-Publishers can now receive automated payouts for their Unity Ads earnings every month. This article provides a step-by-step guide to configuring automated payouts for your Organization. To get started, log in to the [Unity ID](https://id.unity.com) portal.
+# 支払
+## 自動支払
+パブリッシャーは、毎月 Unity Ads の収益を自動支払で受け取れるようになりました。この記事では、組織の自動支払を設定するための手順を説明します。まず、[Unity ID](https://id.unity.com) ポータルにログインします。
 
-**Note**: Unity Ads currently only supports payouts in USD.
+**注**：Unity Ads は現在、米ドルでの支払のみサポートしています。
 
-### Payout profiles
-In order to receive payment, you must configure a payout profile. Payout profiles are associated with Organizations. Each Organization has one profile per service, so you can only create one profile for your Unity Ads earnings.
+### 支払いプロファイル
+支払を受け取るには、支払いプロファイルを設定する必要があります。支払いプロファイルは組織に関連付けられます。各組織のプロファイルは 1 つのサービスにつき 1 つであるため、Unity Ads の収益に対して作成できるプロファイルは 1 つだけです。
 
-**Note**: You must be the Organization’s **Owner** to see, create, or update its payout profile. For more information on Organizations and roles, see the **Members and Groups** section of the [**Managing your Organization**](https://docs.unity3d.com/Manual/OrgsManagingyourOrganization.html) documentation.
+**注**：支払いプロファイルを参照、作成、更新するには、組織の**オーナー**である必要があります。組織と役割の詳細については、「[**Organization の管理**](https://docs.unity3d.com/2018.1/Documentation/Manual/OrgsManagingyourOrganization.html)」ドキュメントの「**Members & Groups**」セクションを参照してください。
 
-To navigate to the desired Organization’s payout profile interface:
+目的の組織の支払いプロファイルインターフェースに移動するには、次の手順を行います。
 
-1. Log in to the [Unity ID](https://id.unity.com) portal.
-2. Select **Organizations** from the left navigation bar.
-3. Select the desired Organization from the list (you can also view your role within the Organization from this list; verify that you are the Organization’s **Owner**).<br><br>
-**Important**: Make sure you select the correct Organization, especially if you have Owner permissions for multiple Organizations. Failing to do so may result in not receiving payouts.<br><br>
-4. Select **Payout Profile** from the left navigation bar sub-menu.
+1.[Unity ID](https://id.unity.com) ポータルにログインします。
+2.左のナビゲーションバーで「**Organizations**」を選択します。
+3.リストから目的の組織を選択します（このリストの「Organization」内でも自分の役割を参照できます。組織の**オーナー**であることを確認してください）。<br><br>
+**重要**：特に複数の組織に対してオーナーパーミッションがある場合は、必ず正しい組織を選択してください。この選択に誤りがあると、支払を受け取れない可能性があります。<br><br>
+4.左のナビゲーションバーのサブメニューから「**Payout Profile**」を選択します。
 
-#### Creating a payout profile
-From your Organization’s **Payout Profile** page, create a new profile by clicking **+ Add profile**. 
+#### 支払いプロファイルの作成
+組織の「**Payout Profile**」ページから、「**+ Add profile**」をクリックして新しいプロファイルを作成します。
 
-![Adding a payout profile on the Unity ID dashboard.](https://github.com/Applifier/unity-ads/wiki/resources/PayoutProfile.png)
+![Unity ID ダッシュボードでの支払いプロファイルの追加](https://github.com/Applifier/unity-ads/wiki/resources/PayoutProfile.png)
 
-#### SMS Two-Factor Authentication (TFA)
-You must enable SMS-based [TFA](https://en.wikipedia.org/wiki/Multi-factor_authentication) in order to edit payout profiles. If you have yet to enable it for your Organization, the dashboard will prompt you to do so now. If you already set up SMS TFA authentication, skip to the [Profile information](#populating-profile-information) section below.
+#### SMS 2 要素認証（TFA）
+支払いプロファイルを編集するには、SMS ベースの [2 要素認証](https://en.wikipedia.org/wiki/Multi-factor_authentication)を有効にする必要があります。これが組織で有効になっていない場合、ダッシュボード上で即時に有効にするように要求されます。SMS 2 要素認証がセットアップ済みである場合は、下の「[プロファイル情報](#populating-profile-information)」セクションに進んでください。
 
-![Setting up SMS TFA on the Unity ID dashboard.](https://github.com/Applifier/unity-ads/wiki/resources/TFA.png)
+![Unity ID ダッシュボードで SMS 2 要素認証をセットアップする](https://github.com/Applifier/unity-ads/wiki/resources/TFA.png)
 
-1. Click **Activate TFA** > **Start setup** to begin. 
-2. Confirm your Unity Developer Network (UDN) password, then click **Next**.
-3. Enter a valid phone number that can receive SMS messages, then click **Next**.
-4. The specified phone number will receive a 6-digit code via SMS. Enter the code on the dashboard within 60 seconds to initialize TFA.
+1.「**Activate TFA**」 > 「**Start setup**」をクリックして開始します。
+2.Unity Developer Network（UDN）パスワードを確認し、「**Next**」をクリックします。
+3.SMS メッセージを受信できる有効な電話番号を入力し、「**Next**」をクリックします。
+4.指定した電話番号には SMS を通じて 6 桁のコードが送信されます。このコードを 60 秒以内にダッシュボードに入力して 2 要素認証を初期化します。
 
-Once you complete this step, return to the payout profile section of the dashboard (**Organizations** > select your Organization > **Payout Profile**), then select **+ Add profile**. Complete the TFA check to proceed.
+この手順が完了したら、ダッシュボードの支払いプロファイルセクションに戻り（「**Organizations**」 > 組織を選択 > 「**Payout Profile**」）、「**+ Add profile**」を選択します。2 要素認証のチェックを完了して次に進みます。
 
-#### Populating profile information
-On the **Create Payout Profile** page, enter the following required information:
+#### プロファイル情報の入力
+「**Create Payout Profile**」ページで、以下の必須情報を入力します。
 
-* **Country** and **Region**
-* **Payment recipient** (**Company** or **Private individual**; note that you cannot change this after you create the profile!)
-* (Companies only) **Company Name**
-* (Companies only) **EU VAT** ([European Union Value Added Tax ID](https://en.wikipedia.org/wiki/European_Union_value_added_tax); this field is optional, however EU VAT-registered companies must provide an ID) 
+* 「**Country」**/「**Region**」
+* 「**Payment recipient**」（支払の受け取り手、「**Company**」または「**Private individual**」。この情報はプロファイル作成後は変更できなくなります！ご注意ください）
+* （企業のみ）「**Company Name**」
+* （企業のみ）「**EU VAT**」（[欧州連合付加価値税](https://en.wikipedia.org/wiki/European_Union_value_added_tax)。このフィールドはオプションですが、EU VAT に登録している企業は ID を入力する必要があります）
 
-**Note**: Finnish publishers must register as EU VAT companies. They also must be in the prepayment register ([ennakkoperintärekisteri](https://fi.wikipedia.org/wiki/Ennakkoperintärekisteri)) to receive payments.
+**注**：フィンランドのパブリッシャーは EU VAT 企業として登録する必要があります。また、支払を受け取るためには、フィンランドの税金の前納登録（[ennakkoperintärekisteri](https://fi.wikipedia.org/wiki/Ennakkoperintärekisteri)）についても行っておく必要があります。
 
-* (Companies only) **Contact Person** and their corresponding **Email** address
-* (Individuals only) **Full Name** and your corresponding **Email** address
-* **Address**
-* **Postal Code**
-* **City**
+* （企業のみ）「**Contact Person**」と対応する「**Email**」アドレス
+* （個人のみ）「**Full Name**」と対応する「**Email**」アドレス
+* **「Address」**
+* **「Postal Code」**
+* **「City」**
 
-Click **Create** to create your profile.
+「**Create**」をクリックしてプロファイルを作成します。
 
-![Populating payout profile information on the Unity ID dashboard.](https://github.com/Applifier/unity-ads/wiki/resources/PayoutProfileInfo.png)
+![Unity ID ダッシュボードでの支払いプロファイルの情報入力](https://github.com/Applifier/unity-ads/wiki/resources/PayoutProfileInfo.png)
 
-Your profile information is now saved. You can edit it any time by clicking the **Edit** (pencil icon) button.
+プロファイル情報が保存されました。この情報は「**Edit**」（鉛筆アイコン）ボタンをクリックしていつでも編集できます。
 
-#### Adding a payout method
-Unity supports Paypal and bank transfers (note that Unity only currently supports local transfers in the US). To add a payout method, navigate to the **Payout Method** section of the **Payout Profile** page, then click the **Edit** or **+ Add payout method** button. 
+#### 支払方法の追加
+Unity は現在、Paypal と口座振替（現在は米国内の口座のみ）に対応しています。支払方法を追加するには、「**Payout Profile**」ページの「**Payout Method**」セクションに移動し、「**Edit**」または「**+ Add payout method**」ボタンをクリックします。
 
-![Adding a new payout method on the Unity ID dashboard.](https://github.com/Applifier/unity-ads/wiki/resources/PayoutMethod.png)
+![Unity ID ダッシュボードで新しい支払方法を追加する](https://github.com/Applifier/unity-ads/wiki/resources/PayoutMethod.png)
 
-On the **Add Payout Method** page, select an option from the **Payout Method** drop-down menu.
+「**Add Payout Method**」ページで、「**Payout Method**」ドロップダウンメニューからオプションを選択します。
 
-![Selecting a payment method for automated payouts.](https://github.com/Applifier/unity-ads/wiki/resources/SelectPayoutMethod.png)
+![自動支払の支払方法を選択する](https://github.com/Applifier/unity-ads/wiki/resources/SelectPayoutMethod.png)
 
-* Select **Hold my payments** to withhold payouts until further notice. When you update this field to one of the other two methods, Unity will pay out all accumulated revenue if it meets the specified [minimum payout amount](#minimum-payout-amount-and-fulfillment).  
-* Select **Bank transfer** to set up direct deposits into a specified account (see section on **Bank transfers** below). 
-* Select **Paypal** to receive payments directly to your Paypal account (see section on **Paypal** below).
+* さらに通知があるまで支払を保留するには、「**Hold my payments**」を選択します。このフィールドを他の 2 つの方法のいずれかに変更すると、指定された[最低支払額](#minimum-payout-amount-and-fulfillment)に達した場合に、累計された収益が全額支払われます。
+* 指定口座への直接入金を設定するには、「**Bank transfer**」を選択します（下の「**口座振替**」セクションを参照してください)。
+* 支払を Paypal 口座で直接受け取るには「**Paypal**」を選択します（下の「**Paypal**」セクションを参照してください）。
 
-#### Bank transfers
-You must provide banking details for the account you want to receive payments. Select **Bank transfer** from the drop-down, then click the **Add bank transfer details** button. 
+#### 口座振替
+支払の受け取りに使用する口座の詳細を提供する必要があります。ドロップダウンから「**Bank transfer**」を選択し、「**Add bank transfer details**」ボタンをクリックします。
 
-You will temporarily leave the dashboard to process banking information through our secure partner [Worldpay](https://www.worldpay.com/). 
+Unity の安全なパートナーである [Worldpay](https://www.worldpay.com/) を通じて銀行情報を処理するため、一時的にダッシュボードを離れます。
 
-![Rerouting to Worldpay secure payment processing.](https://github.com/Applifier/unity-ads/wiki/resources/Worldpay.png)
+![Worldpay の安全な支払処理に移動する](https://github.com/Applifier/unity-ads/wiki/resources/Worldpay.png)
 
-The country of your bank dictates the type of transfer (local or international) and type of information Worldpay requests. 
+銀行の国によって、送金の種類（国内または海外）と Worldpay が要求する情報の種類が決まります。
 
-![Example banking information form for international transfers.](https://github.com/Applifier/unity-ads/wiki/resources/WorldPayInfo.png)
+![海外送金用の銀行情報フォームの例](https://github.com/Applifier/unity-ads/wiki/resources/WorldPayInfo.png)
 
-Once you’ve completed the Worldpay form, you will return to the **Add Payout Method** page. 
+Worldpay フォームへの入力が完了したら、「**Add Payout Method**」ページに戻ります。
 
-**Note**: For bank transfers, Unity deducts a transaction fee of 1.5 EUR in the U.S. and 7.5 EUR in all other countries. The intermediate or receiving bank may charge additional fees. If you want receive the payment in any currency other than USD, there will be conversion fees. 
+**注**：口座振替の場合、Unity は、米国で 1.5 EUR、その他の国で 7.5 EUR のトランザクション手数料をいただいています。経由銀行または受け取り銀行によって追加の手数料が課される場合があります。米ドル以外の通貨で支払を受け取る場合は、両替手数料がかかります。
 
 #### PayPal
-To set up PayPal deposits, all you need to provide is the minimum payout amount (see section below) and your registered PayPal email address.
+PayPal での入金を設定するのに必要な情報は、最低支払額（以下のセクションを参照）と登録済みの PayPal メールアドレスだけです。
 
-**Note**: For every 20,000 USD in revenue paid out through Paypal, Unity deducts a transaction fee of 2% (up to 14 USD in the E.U., and 90 USD outside of the E.U.).
+**注**：Paypal を通じて 20,000 USD の収益が支払われるごとに、Unity では 2%（EU で最大 14 USD、EU 以外で最大 90 USD）のトランザクション手数料をいただいています。
 
-#### Minimum payout amount and fulfillment
-Set a minimum amount of accrued earnings for which to receive a payment. Unity processes payments at the end of each month on a net 60 cadence, which means that your outstanding balance is paid in full and received within 60 days of each payment period, so long as your earnings met or exceeded the minimum payout amount. 
+#### 最低支払額とフルフィルメント
+支払を受け取る、未収収益の最低額を設定します。Unity は、毎月末に 60 日払いの条件で支払を処理します。つまり、支払残高は全額支払われ、60 日間の各支払期間内に受け取りとなります。
 
-For example, if your minimum payment amount is $100, and you earn $200 in the month of March, your total earnings for that period ($200) are paid by the end of May. 
+たとえば、最低支払額が $100 で、3月に $200 の収益があった場合、その期間の合計収益（$200）が 5 月末までに支払われます。
 
-In the same scenario, if you earn $50 in March, then $50 in April, the accumulated balance meets the minimum payment amount and is paid by the end of June.      
+同じシナリオで、3 月に $50、4 月に $50 の収益があった場合、累計額が最低支払額に達したため 6 月末までに支払われます。
 
-#### Finalizing your settings
-When you’ve finished specifying your payment method and minimum amount, click the **Create** button to save your selections.
+#### 設定の確定
+支払方法と最低額の指定が完了したら、「**Create**」ボタンをクリックして選択内容を保存します。
 
-### Revenue transfers
-Unity allows you to allocate a portion of your ad revenue into an advertising budget on the [Acquire dashboard](https://acquire.dashboard.unity3d.com/). To set up a revenue transfer:
+### 税務情報
+#### 検証
+税務当局の要求に応じて、該当時に税金を源泉徴収するため、Unity は関連する税務情報を収集する必要があります。税務情報を有効にするには、「**Payout Profile**」ページの「**Payout Tax info**」セクションに移動し、「**Create**」ボタンをクリックします。
 
-1. On the [Operate dashboard](https://operate.dashboard.unity3d.com/), select **Finance** from the left navigation bar. 
-2. Under **Transaction history**, click **Request transfer**.<br><br>![](https://github.com/Applifier/unity-ads/wiki/resources/OrgRevenueTransfer.png)
-3. In the revenue transfer dialogue, add the amount you want to transfer, then choose the advertiser org you want to transfer to from the dropdown menu.<br><br>![](https://github.com/Applifier/unity-ads/wiki/resources/OrgRequestTransfer.png)<br>**Important**: You must be the Owner of the publisher Organization to request a revenue transfer. However, you may transfer funds to any Organization you belong to, regardless of role. For more information, see documentation on [managing your Organization](https://docs.unity3d.com/Manual/OrgsManagingyourOrganization.html).<br><br>
-4. Click **Request**.
+![Unity ID ダッシュボードで税務情報を追加する](https://github.com/Applifier/unity-ads/wiki/resources/TaxInfo.png)
 
-The minimum transfer amount is currently 10,000 USD. The maximum transfer amount is limited to the funds available in your payout balance. Transfers may take up to 5 business days to finalize. For questions, please [contact](mailto:unityads-support@unity3d.com) Unity Ads support.
-
-[Learn more](https://blogs.unity3d.com/2020/01/08/7-steps-to-grow-your-game-with-paid-user-acquisition/) about driving user acquisition with Unity advertising.
-
-### Tax information
-#### Validation
-Unity must collect your relevant tax information in order to withhold taxes when applicable, as required by tax authorities. To validate your tax information, navigate to the **Payout Tax info** section of the **Payout Profile** page, then click the **Create** button. 
-
-![Adding your tax information on the Unity ID dashboard.](https://github.com/Applifier/unity-ads/wiki/resources/TaxInfo.png)
-
-You will temporarily leave the dashboard to complete the tax interview by providing the following information: 
+以下の情報を提供することで税務調査を完成させるため、一時的にダッシュボードを離れます。
  
-* Basic information about yourself 
-* Consent to receive information reporting documentation 
-* Your overall tax status
-* Your electronic signature and consent to use it
+* 自分自身の基本情報
+* 情報報告ドキュメントを受け取ることへの同意
+* 総合的な課税のステータス
+* 電子署名とその使用への同意
 
-When finished, click **Exit interview** to return to the **Payout Profile** page. The **Payout Tax info** section takes a few minutes to update. When it does, the **Tax status** changes to **Validated**.
+終了したら、「**Exit interview**」をクリックして「**Payout Profile**」ページに戻ります。「**Payout Tax info**」セクションの更新には数分かかります。更新されると、「**Tax status**」が「**Validated**」に変わります。
 
-#### Requesting payment as an individual
-Unity can process payment to you as an individual, rather than as a company. To register as a private individual, simply enter your legal name in lieu of a company name. Please be sure that this name also matches an owner of your Unity organization.
+#### 個人としての支払をリクエストする
+Unity は、支払相手を企業としてではなく、個人として処理できます。個人として登録するには、会社名の代わりに自分自身の正式な名前を入力します。この名前は必ず Unity 組織のオーナーの名前とも一致するようにしてください。
 
-In general, no taxes are deducted from payments to companies or similar entities. However, if you are a private individual, payments are governed by tax agreements between your country and Finland. These agreements exist to reduce any possible double taxation and set guidelines for personal taxation rules. Taxes for Ads income are usually between 0-15%, but may be higher for certain countries. Consult your own tax office for further guidance.
+一般的に、企業や類似の団体への支払から税金が差し引かれることはありません。これに対し、個人である場合、支払はその個人の国とフィンランドの間の租税条約によって統制されます。これらの条約は、二重課税の可能性を減らし、個人課税規則のガイドラインを設定するために存在します。Ads の収入に対する税金は通常 0 ～ 15% ですが、国によってはこれよりも高い可能性があります。詳細については、お近くの税務署に相談してください。
 
-Unity will not deduct taxes from your payment. Handling taxes for your revenue is your responsibility.
+Unity が支払から税金を差し引くことはありません。収益に対する税金の処理は自己責任で行ってください。
 
-#### Value Added Tax (VAT) numbers
-The European Union (EU) requires members to have a [VAT](https://en.wikipedia.org/wiki/VAT_identification_number) number. The local legislation in each country specifies when you need to apply for a VAT number. If you do not have one, state ”No VAT” or “None” in the corresponding invoice field.
+#### 付加価値税（VAT）登録番号
+欧州連合（EU）は、加盟国に [VAT](https://en.wikipedia.org/wiki/VAT_identification_number) 番号を要求します。VAT 番号を申請する必要がある場合は、各国の現地法規によって指定されています。VAT 番号をお持ちでない場合は、対応する請求書フィールドに「No VAT」または「None」と記入してください。
 
-### Payout history
-You can view records of your Unity Ads payouts from the [Operate dashboard](https://operate.dashboard.unity3d.com/) at any time, by selecting **Finance** from the left navigation bar. You can also view a comprehensive transaction history from the [Unity ID](https://id.unity.com) portal:
+### 支払履歴
+Unity Ads の支払の記録はいつでも参照できます。
 
-1. Select **Organizations** from the left navigation bar.
-2. Select the desired Organization from the list.
-3. Select **Transaction History** from the left navigation bar sub-menu.
-4. Select the **Payouts** tab.
-5. Select the date range you wish to query, then click the **Apply** button to view a list of invoices.
+1.[Unity ID](https://id.unity.com) ポータルにログインします。
+2.左のナビゲーションバーで「**Organizations**」を選択します。
+3.リストから目的の組織を選択します。
+4.左のナビゲーションバーのサブメニューから「**Transaction History**」を選択します。
+5.「**Payouts**」タブを選択します。
+6.照会したい日付範囲を選択してから、「**Apply**」ボタンをクリックすると請求書のリストが表示されます。
 
-### Making changes to your profile, payout method, or tax info 
-You can edit your information at any time from the **Payout Profile** page:
+### プロファイル、支払方法、税務情報の変更
+自分の情報は、「**Payout Profile**」ページからいつでも編集できます。
 
-* In the **Payout Profile** section, click the **Edit** button (note that you cannot change the recipient type).
-* In the **Payout Method** section, click the **Edit** button.
-* In the **Payout Tax** info section, click the **Update** button.
+* 「**Payout Profile**」セクションで「**Edit**」ボタンをクリックします（受け取り人は変更できないのでご注意ください）。
+* 「**Payout Method**」セクションで「**Edit**」ボタンをクリックします。
+* 「**Payout Tax**」情報セクションで「**Update**」ボタンをクリックします。
 
-**Note**: Any changes might not affect payouts for the current month. If you need the changes to take effect immediately, or have general issues signing up for automated payouts, please [contact Unity Ads support](mailto:unityads-support@unity3d.com).
+**注**：変更しても現在の月の支払には影響しない可能性があります。変更をすぐに有効にする必要がある場合、または自動支払へのサインアップで一般的な問題が発生している場合は、[Unity Ads サポート](mailto:ads-support@unity3d.co.jp)にご連絡ください。

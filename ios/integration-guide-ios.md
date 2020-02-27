@@ -1,52 +1,48 @@
-/*
-Title: Integration guide for iOS (Objective-C)
-Description: A guide to integrating the Unity Ads SDK for iOS  
-Sort: 1  
-*/
+# iOS（Objective-C）向け統合ガイド
 
-## Overview
-This guide covers basic integration for implementing Unity Ads in your made-with-Unity game.
+## 概要
+このガイドでは、Unity 製ゲームに Unity Ads を実装するための基本的な組み込み方法について説明します。
 
-* If you are a Unity developer using C#, [click here](https://unityads.unity3d.com/help/unity/integration-guide-unity). 
-* If you are an Android developer using Java, [click here](https://unityads.unity3d.com/help/android/integration-guide-android). 
-* [Click here](https://unityads.unity3d.com/help/ios/api-ios) for the iOS (Objective-C) API reference.
+* C# をご利用の Unity 開発者の方は、[こちらをクリックしてください](https://unityads.unity3d.com/help/unity/integration-guide-unity)。
+* Java をご利用の Android 開発者の方は、[こちらをクリックしてください](https://unityads.unity3d.com/help/android/integration-guide-android)。
+* iOS（Objective-C）の API リファレンスについては、[こちらをクリックしてください](https://unityads.unity3d.com/help/ios/api-ios)。
 
-**Note**: If you only intend to implement video, interstitial, and banner ads for your monetization strategy, Unity recommends using the [`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads) for a simpler integration experience. However, if you plan to implement [Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios), you must integrate Unity Ads with the [`UnityMonetization` API](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization). For more information, please see the [**Integration for Personalized Placements**](#integration-for-personalized-placements) section. 
+**注**：収益化戦略のために動画広告、インタースティシャル広告、バナー広告を実装することだけが目的の場合は、より簡単に統合できる [`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads) のご利用をお勧めします。ただし、[Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios) を実装する予定がある場合は、Unity Ads を[`UnityMonetization` API](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) と統合する必要があります。詳細については「[**Personalized Placements のための統合**](#integration-for-personalized-placements)」セクションを参照してください。
 
-#### In this guide:
-* [Basic ads implementation](#basic-ads-implementation)
-* [Rewarded ads](#rewarded-video-ads)
-* [Banner ads](#banner-ads)
-* [Integration for Personalized Placements](#integration-for-personalized-placements)
-* [Testing your implementation](#testing)
-* [Advanced monetization suggestions](#optimizing-your-revenue)
+#### このガイドの内容：
+* [基本的な広告の実装](#basic-ads-implementation)
+* [リワード型広告](#rewarded-video-ads)
+* [バナー広告](#banner-ads)
+* [Personalized Placements のための統合](#integration-for-personalized-placements)
+* [実装のテスト](#testing)
+* [高度な収益化の提案](#optimizing-your-revenue)
 
-## Basic ads implementation
-### Creating a Project in the Unity Developer Dashboard
-If you don't have a Unity Developer (UDN) account yet, create one [here](https://id.unity.com/). When you have an account, follow these steps to create a Unity Project:
+## 基本的な広告の実装
+### Unity Developer Dashboard にプロジェクトを作成する
+Unity Developer（UDN）アカウントをまだお持ちでない場合は、[こちら](https://id.unity.com/)で作成してください。アカウントを用意できたら、以下の手順に従って Unity プロジェクトを作成します。
 
-1. Log in to the [Developer Dashboard](https://operate.dashboard.unity3d.com/), and navigate to the **Operate** tab. 
-2. Select **Projects** from the left navigation bar.
-3. Click the **NEW PROJECT** button in the top right corner.
+1.[Developer Dashboard](https://operate.dashboard.unity3d.com/) にログインし、「**Operate**」タブに移動します。
+2.左のナビゲーションバーから「**Projects**」を選択します。
+3.右上隅にある「**NEW PROJECT**」ボタンをクリックします。
 
 Locate your Project’s Game ID by selecting your Project, then selecting **Monetization** > **Platforms** from the left navigation bar. Copy the **Apple App Store Game ID**, because you need it to activate the Unity Ads service in your game.
 
-### Creating a Placement
-[Placements](https://unityads.unity3d.com/help/monetization/placements) are triggered events within your game that display monetization content. Manage Placements from the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/) by selecting your Project, then selecting **Monetization** > **Placements** from the left navigation bar.
+### プレースメントの作成
+[プレースメント](https://unityads.unity3d.com/help/monetization/placements)は、ゲーム内でトリガーされる、収益化コンテンツを表示するイベントです。プレースメントの管理は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで行います。その際、プロジェクトを選択し、左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択します。
 
-Click the **ADD PLACEMENT** button to bring up the Placement creation prompt. Name your Placement and select its type:
+「**ADD PLACEMENT**」ボタンをクリックすると、プレースメントの作成プロンプトが表示されます。プレースメントに名前を付け、種類を選択します。
 
-* Select **Non-rewarded** to show basic interstitial ads or promotional content. Non-rewarded Placements allow players to skip the ad after a specified period of time.
-* Select **Rewarded** to allow players to opt-in to viewing ads in exchange for incentives. Rewarded Placements do not allow the player to skip the ad.
-* Select **Banner** to create a dedicated Banner ad Placement. 
+* 基本のインタースティシャル広告またはプロモーションコンテンツを表示するには、「**Non-rewarded**」を選択します。非リワード型プレースメントを使用すると、プレイヤーは指定された時間が経過した後、広告をスキップできます。
+* プレイヤーがインセンティブを受け取る代わりに広告を表示することを選べるようにするには、「**Rewarded**」を選択します。リワード型プレースメントを使用すると、プレイヤーは広告をスキップできません。
+* 専用のバナー広告プレースメントを作成するには、「**Banner**」を選択します。
 
-Every Unity Ads-enabled project has a (non-rewarded) `'video'` and (rewarded) `'rewardedVideo'` Placement by default. Feel free to use one of these for your first implementation if they suit your needs, or create your own.
+Unity Ads 対応プロジェクトすべてには、デフォルトで（非リワード型の）`'video'` と（リワード型の）`'rewardedVideo'` プレースメントがあります。最初の実装では、ニーズに合う場合はこの 2 つのいずれかを使用することも、自身で作成することもできます。
 
-### Importing the Unity Ads framework
-Download the Unity Ads framework [here](https://github.com/Unity-Technologies/unity-ads-ios/releases). 
+### Unity Ads フレームワークをインポートする
+Unity Ads フレームワークは[こちら](https://github.com/Unity-Technologies/unity-ads-ios/releases)からダウンロードしてください。
 
-1. Drag-and-drop the framework into your Unity Project folder, and copy it. 
-2. In your **ViewController** header (**.h**), import Unity Ads and set the Unity Ads delegate:
+1.このフレームワークを Unity プロジェクトフォルダー内にドラッグアンドドロップし、これをコピーします。
+2.**ViewController** ヘッダー（**.h**）で、次のように Unity Ads をインポートし、Unity Ads デリゲートを設定します。
 
 ```
 #import <UIKit/UIKit.h>
@@ -56,50 +52,50 @@ Download the Unity Ads framework [here](https://github.com/Unity-Technologies/un
 @end
 ```
 
-### Initializing the Unity Ads SDK
-To initialize the SDK, you must reference your Project’s Game ID for the appropriate platform. You can locate the ID on the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/) by selecting the Project, then selecting **Settings** > **Project Settings** from the left navigation bar (see the [Dashboard guide](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings) section on **Project Settings** for details).
+### Unity Ads SDK を初期化する
+SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
 
-In your `ViewController` implementation (`.m`), you’ll need to implement the [`UnityAdsDelegate` interface](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate) that handles ad callbacks, and reference it as a parameter in the `initialize` method. Initialize the SDK early in your game’s run-time life cycle, before you need to show ads. For example:
+`ViewController` 実装（`.m`）に広告コールバックを処理する [`UnityAdsDelegate` インターフェース](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate)を実装して、それを `initialize` メソッド内でパラメーターとして参照する必要があります。ゲームのランタイムライフサイクルの早い段階で（広告の表示が必要になる前に）、SDK を初期化してください。例を次に示します。
 
 ```
-#import "ViewController.h"
+# import "ViewController.h"
 
 @implementation ViewController
 
-// Initialize the SDK:
+// SDK を初期化します。
 - (void) viewDidLoad {
     [super viewDidLoad];
     [UnityAds initialize : @"1234567" delegate : self testMode : true];
 }
 
-// Implement the ads listener callback methods:
+// 広告リスナーコールバックメソッドを実装します。
 - (void)unityAdsReady:(NSString *)placementId {
-    // Perform logic for ads being available to show.
+    // 表示できる状態になっている広告用のロジックを実行します。
 }
 
 - (void)unityAdsDidStart:(NSString *)placementId {
-    // Perform logic for a user starting an ad.
+    //ユーザーが広告を開始したときのためのロジックを実行します。
 }
 
 - (void)unityAdsDidFinish:(NSString *)placementId
 withFinishState:(UnityAdsFinishState)state {
-    // Perform logic for a user finishing an ad.    
+    //ユーザーが広告を終了したときのためのロジックを実行します。
 }
 
 - (void)unityAdsDidError:(UnityAdsError)error withMessage:(NSString *)message {
-    // Perform logic for a Unity Ads service error.   
+    // Unity Ads サービスエラーのロジックを実行します。
 }
 @end
 ```
 
-**Note**: You must implement each of the callback methods in the listener interface, even if they are empty functions for now. You will populate them with the appropriate logic where needed in the following sections. For more information on each listener callback method, see documentation on the [`UnityAdsDelegate` interface API](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate). 
+**注**：さしあたり空の関数であっても、各コールバックメソッドをリスナーのインターフェースに実装する必要があります。空の関数については、以降のセクションで必要になった場合に適切なロジックを入力していきます。それぞれのリスナーコールバックメソッドの詳細については、[`UnityAdsDelegate` インターフェース API](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate) に関するドキュメントを参照してください。
 
-### Interstitial display ads
-To display a full-screen interstitial ad using the [`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads), initialize the SDK and use the `show` function.
+### インタースティシャルディスプレイ広告
+[`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads) を使用して全画面のインタースティシャル広告を表示するには、SDK を初期化して `show` 関数を使います。
 
-#### Interstitial ads example
+#### インタースティシャル広告の例
 ```
-#import "ViewController.h"
+# import "ViewController.h"
 
 @implementation ViewController
 
@@ -111,44 +107,44 @@ To display a full-screen interstitial ad using the [`UnityAds` API](https://unit
     return self;
 }
 
-// Implement a function to display an ad for the specified Placement if available:
+// 利用できる場合に指定したプレースメントに広告を表示する関数を実装します。
 - (void)showAd:(NSString *)placementId {
     if ([UnityAds isReady:placementId]) {
         [UnityAds show:self placementId:placementId];
     }
 }
 
-// Implement the UnityAdsDelegate methods:
+// UnityAdsDelegate メソッドを実装します。
 
 - (void)unityAdsReady:(NSString *)placementId {
-    // Implement functionality for an ad being ready to show.
+    // 表示する準備ができている広告用の機能を実装します。
 }
 
 - (void)unityAdsDidStart:(NSString *)placementId {
-    // Implement functionality for a user starting to watch an ad.
+    //ユーザーが広告の閲覧を開始したときのための機能を実装します。
 }
 
 - (void)unityAdsDidFinish:(NSString *)placementId
 withFinishState:(UnityAdsFinishState)state {
-    // Implement functionality for a user finishing an ad.    
+    //ユーザーが広告を終了したときのための機能を実装します。
 }
 
 - (void)unityAdsDidError:(UnityAdsError)error withMessage:(NSString *)message {
-    // Implement functionality for a Unity Ads service error occurring.   
+    // Unity Ads サービスでエラーが発生したときのための機能を実装します。
 }
 @end
 ```
 
-In this example, you can invoke `showAd` from anywhere in your game you wish to show an interstitial ad.
+この例では、ゲーム内のどこからでも `showAd` を呼び出してインタースティシャル広告を表示できます。
 
-### Rewarded video ads
-Rewarding players for watching ads increases user engagement, resulting in higher revenue. For example, games may reward players with in-game currency, consumables, additional lives, or experience-multipliers. For more information on how to effectively design your rewarded ads, see documentation on [Ads best practices](https://unityads.unity3d.com/help/resources/best-practices).
+### 動画リワード広告
+広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)に関するドキュメントを参照してください。
 
-To reward players for completing a video ad, add logic for the `unityAdsDidFinish` callback method to check if the user finished the ad and should be rewarded.
+ビデオ広告を最後まで視聴したプレイヤーに報酬を与えるには、`unityAdsDidFinish` コールバックメソッド用のロジックを追加して、ユーザーが広告の視聴を完了して報酬をもらう資格を得ているかをチェックします。
 
-#### Rewarded video example
+#### 動画リワードの例
 ```
-#import "ViewController.h"
+# import "ViewController.h"
 
 @implementation ViewController
 
@@ -160,36 +156,36 @@ To reward players for completing a video ad, add logic for the `unityAdsDidFinis
     return self;
 }
 
-// Implement a function to display an ad for the specified Placement:
+// 指定したプレースメントに広告を表示する関数を実装します。
 - (void)showRewardedAd:(NSString *)placementId {
-    // If the Placement is rewarded:
+    // プレースメントがリワード型の場合：
     if ([self.placementId isEqualToString:placementId]) {
-        // Show an ad if the Placement has content available:
+        // プレースメントに利用できるコンテンツがある場合に広告を表示します。
         if ([UnityAds isReady:placementId]) {
             [UnityAds show:self placementId:placementId];
         }
     }
 }
 
-// Implement the UnityAdsDelegate methods, filling out unityAdsDidFinish:
+// UnityAdsDelegate を実装して unityAdsDidFinish に入力します。
 
 - (void)unityAdsReady:(NSString *)placementId {
-    // Implement functionality for an ad being ready to show.
+    // 表示する準備ができている広告用の機能を実装します。
 }
 
 - (void)unityAdsDidStart:(NSString *)placementId {
-    // Implement functionality for a user starting to watch an ad.
+    //ユーザーが広告の閲覧を開始したときのための機能を実装します。
 }
 
 - (void)unityAdsDidFinish:(NSString *)placementId
 withFinishState:(UnityAdsFinishState)state {
-    // Conditional logic dependent on whether the player finished the ad:
+    //プレイヤーが最後まで広告を視聴したかどうかに基づく条件付きロジックです。
     if ([self.placementId isEqualToString:placementId]) {
         if (state == kUnityAdsFinishStateCompleted) {
-            // Reward the user for watching the ad to completion:
+            // 広告を最後まで視聴したユーザーに報酬を与えます。
             [self.delegate giveReward:placementId finishState:state];
         } else if (state == kUnityAdsFinishStateSkipped) {
-            // Do not reward the user for skipping the ad.
+            // 広告をスキップしたユーザーには報酬を与えません。
         } else if (state == kUnityAdsFinishStateError) {
             Debug.LogWarning (“The ad did not finish due to an error.);
         }
@@ -197,21 +193,21 @@ withFinishState:(UnityAdsFinishState)state {
 }
 
 - (void)unityAdsDidError:(UnityAdsError)error withMessage:(NSString *)message {
-    // Implement functionality for a Unity Ads service error occurring.   
+    //Unity Ads サービスでエラーが発生したときのための機能を実装します。
 }
 @end
 ```
 
-## Banner ads
-### Placement configuration
-Banner ads require a specific type of dedicated banner Placement. To create a Banner Placement: 
+## バナー広告
+### プレースメントの設定
+バナー広告には、特定のタイプの専用バナープレースメントが必要です。バナープレースメントを作成するには、以下の操作を行います。
 
-1. Select your Project from the Operate tab of the [developer dashboard](https://operate.dashboard.unity3d.com/).
+1.[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「Operate」タブで、プロジェクトを選択します。
 2. Select **Monetization** > **Placements** from the left navigation bar. 
-3. Click **ADD PLACEMENT**, then select **Banner** at the creation prompt.
+3.「**Add Placement**」をクリックし、作成プロンプトで「**Banner**」を選択します。
 
-### Script implementation
-Add your code to the `ViewController` implementation (`.m`). The following script sample is an example implementation for displaying banner ads. For more information on the classes referenced, see the [`UnityAdsBanner` API](https://unityads.unity3d.com/help/ios/api-ios#unityadsbanner) section.
+### スクリプトの実装
+`ViewController` の実装（`.m`）にコードを追加します。次のスクリプトサンプルは、バナー広告を表示するための実装例です。参照されているクラスの詳細については「[`UnityAdsBanner` API](https://unityads.unity3d.com/help/ios/api-ios#unityadsbanner)」セクションをご覧ください。
 
 ```
 @interface ViewController: UIViewController <UnityAdsBannerDelegate>
@@ -275,41 +271,41 @@ Add your code to the `ViewController` implementation (`.m`). The following scrip
 @end
 ```
 
-#### Banner position
-By default, banner ads display anchored on the bottom-center of the screen, supporting 320 x 50 or 728 x 90 pixel resolution. To specify the banner achor, use the `setBannerPosition` method. For example:
+#### バナーの位置
+デフォルトでは、バナー広告は画面の下部中央に固定して表示され、320 x 50 または 728 x 90 ピクセルの解像度がサポートされています。バナーのアンカーを指定するには、`setBannerPosition` メソッドを使用します。例を次に示します。
 
 ```
 [UnityAdsBanner setBannerPosition:kUnityAdsBannerPositionTopCenter];
 ```
 
 
-[Back to top](#overview)
+[トップに戻る](#overview)
 
 
-## Integration for Personalized Placements
-Unity’s monetization platform provides you with powerful revenue tools. If your game uses in-app purchases as well as ads, Unity’s machine learning data model can seamlessly blend content types for an optimized monetization strategy. To learn more about how Unity helps you optimize revenue, see documentation on [**Personalized Placements**](https://unityads.unity3d.com/help/monetization/placements). 
+## Personalized Placements のための統合
+Unity の収益化プラットフォームには、強力な収益ツールが用意されています。ゲームでアプリ内課金と広告を使用すると、Unity の機械学習データモデルでは、最適化された収益化戦略に向けてコンテンツタイプをシームレスに組み合わせることができます。Unity が収益の最適化のために行っている支援の詳細については、[**Personalized Placements**](https://unityads.unity3d.com/help/monetization/placements) に関するドキュメントを参照してください。
 
-### Importing the Monetization framework
-Download the Unity Ads framework [here](https://github.com/Unity-Technologies/unity-ads-ios/releases). The [`UnityMonetization`](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) API requires SDK 3.0 or later. 
+### 収益化フレームワークのインポート
+Unity Ads フレームワークは[こちら](https://github.com/Unity-Technologies/unity-ads-ios/releases)からダウンロードしてください。[`UnityMonetization`](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) API には SDK 3.0 以降が必要です。
 
-1. Drag-and-drop the framework into your Unity Project folder, and copy it. 
-2. In your **ViewController** header (**.h**), import Unity Ads and set the Unity Ads delegate:
+1.このフレームワークを Unity プロジェクトフォルダー内にドラッグアンドドロップし、これをコピーします。
+2.**ViewController** ヘッダー（**.h**）で、次のように Unity Ads をインポートし、Unity Ads デリゲートを設定します。
 
 ```
-#import <UIKit/UIKit.h>
-#import <UnityAds/UnityMonetization.h>
+# import <UIKit/UIKit.h>
+# import <UnityAds/UnityMonetization.h>
 
 @interface ViewController : UIViewController<UnityMonetizationDelegate, UMONShowAdDelegate>
 @end
 ```
 
-### Initialization
-To initialize the SDK, you must reference your Project’s Game ID for the appropriate platform. You can locate the ID on the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/) by selecting the Project, then selecting **Settings** > **Project Settings** from the left navigation bar (see the [Dashboard guide](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings) section on **Project Settings** for details).
+### 初期化
+SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
 
-In your `ViewController` implementation (`.m`), use the [`setDelegate`](https://unityads.unity3d.com/help/ios/api-ios#setdelegate) method to set the monetization delegate. Next, call the [`initialize`](https://unityads.unity3d.com/help/ios/api-ios#initialize) method to initialize the SDK early in your game’s runtime lifecycle, before you need to show ads. For example:
+`ViewController` 実装（`.m`）で、[`setDelegate`](https://unityads.unity3d.com/help/ios/api-ios#setdelegate) メソッドを使用して収益化デリゲートを設定します。次に、[`initialize`](https://unityads.unity3d.com/help/ios/api-ios#initialize) メソッドを呼び出し、ゲームのランタイムライフサイクルの早い段階（広告の表示が必要になる前）に SDK を初期化します。例を次に示します。
 
 ```
-#import "ViewController.h"
+# import "ViewController.h"
 
 @implementation ViewController
 
@@ -320,10 +316,10 @@ In your `ViewController` implementation (`.m`), use the [`setDelegate`](https://
 @end
 ```
 
-### Implementing basic (non-rewarded) ads
-PlacementContent is an object representing monetization content that your Placement can display. For more information, see documentation on Content types and Personalized Placements. 
+### 基本的な（非リワード型）広告の実装
+PlacementContent は、プレースメントで表示できる収益化コンテンツを表すオブジェクトです。詳細については、コンテンツタイプと Personalized Placements に関するドキュメントを参照してください。
 
-`UMONPlacementContent` is an object representing monetization content that your Placement can display (for more information, see documentation on [content types](https://unityads.unity3d.com/help/monetization/content-types) and [Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements)). Use the [`UnityMonetizationDelegate`](https://unityads.unity3d.com/help/ios/api-ios##unitymonetizationdelegate) delegate’s `placementContentReady` function to retrieve content when it’s ready to display, and the show function to display it. For example:
+`UMONPlacementContent` は、プレースメントで表示できる収益化コンテンツを表すオブジェクトです（詳細については、[コンテンツタイプ](https://unityads.unity3d.com/help/monetization/content-types)と [Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) に関するドキュメントを参照してください）。表示の準備ができたときにコンテンツを取得するには [`UnityMonetizationDelegate`](https://unityads.unity3d.com/help/ios/api-ios##unitymonetizationdelegate) デリゲートの `placementContentReady` 関数を使用し、取得したコンテンツを表示するには show 関数を使用します。例を次に示します。
 
 ```
 @interface ViewController : UIViewController <UnityMonetizationDelegate, UMONShowAdDelegate>
@@ -341,25 +337,25 @@ PlacementContent is an object representing monetization content that your Placem
 }
 
 -(void) showInterstitial {
-    // Check if PlacementContent is ready:
+    // PlacementContent の準備ができているかをチェックします。
     if ([self.interstitialVideo ready]) {
-        // Show PlacementContent:
+        // PlacementContent を表示します。
         [self.interstitialVideo show: self]
     }
 }
 @end
 ```
 
-### Implementing rewarded ads
-Rewarding players for watching ads increases user engagement, resulting in higher revenue. For example, games may reward players with in-game currency, consumables, additional lives, or experience-multipliers. For more information on how to effectively design your rewarded ads, see documentation on [Ads best practices](https://unityads.unity3d.com/help/resources/best-practices).
+### リワード型広告の実装
+広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)に関するドキュメントを参照してください。
 
-To reward players for watching ads, follow the same steps as detailed in the basic implementation section, but show the ad using a reward callback method with custom logic for players completing the ad.
+広告の視聴に対してプレイヤーに報酬を与えるには、基本的な実装のセクションで詳しく説明したのと同じ手順に従ってください。ただし、広告の表示には、広告を最後まで視聴したプレイヤーのためのカスタムロジックを含む報酬コールバックメソッドを使用します。
 
-#### Selecting a Placement
-You must display rewarded ads through [Rewarded Placements](https://unityads.unity3d.com/help/monetization/placements#placement-types). Every Unity Ads-enabled Project also has a `'rewardedVideo'` Placement by default. Feel free to use this for your implementation, or [create your own](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements) (but make sure your Placement is configured as Rewarded).
+#### プレースメントの選択
+リワード型広告は、[リワード型プレースメント](https://unityads.unity3d.com/help/monetization/placements#placement-types)を通じて表示する必要があります。また、Unity Ads 対応プロジェクトすべてには、デフォルトで `'rewardedVideo'` プレースメントがあります。このプレースメントを実装に使用することも、[自身で作成する](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements)することもできます（ただし、プレースメントがリワード型として設定されていることを確認してください）。
 
-#### Adding a callback method to your script
-The `show` function uses a delegate to return the ad’s [`UnityAdsFinishState`](https://unityads.unity3d.com/help/ios/api-ios#unityadsfinishstate). This result indicates whether the player finished or skipped the ad. Use this information to write a custom function for how to handle each scenario. For example: 
+#### スクリプトへのコールバックメソッドの追加
+`show` 関数は、広告の [`UnityAdsFinishState`](https://unityads.unity3d.com/help/ios/api-ios#unityadsfinishstate) を返すためのデリゲートを使用します。この結果は、プレイヤーが広告を最後まで視聴したかスキップしたかを示します。この情報を使用して、各シナリオの処理方法を示すカスタム関数を作成します。例を次に示します。
 
 ```
 @interface ViewController : UIViewController <UnityMonetizationDelegate, UMONShowAdDelegate>
@@ -391,11 +387,11 @@ The `show` function uses a delegate to return the ad’s [`UnityAdsFinishState`]
     }
 }
 
-// Implement the delegate for retrieving PlacementContent:
-#pragma mark: UnityMonetizationDelegate
+// PlacementContent を取得するためにデリゲートを実装します。
+# pragma mark: UnityMonetizationDelegate
 
 -(void) placementContentReady: (NSString *) placementId placementContent: (UMONPlacementContent *) placementContent {
-    // Check and set the available PlacementContent:
+    // 利用可能な PlacementContent をチェックして設定します。
     if ([placementId isEqualToString: self.interstitialPlacementId]) {
         self.interstitialVideo = placementContent;
     } else if ([placementId isEqualToString: self.rewardedPlacementId]) {
@@ -405,7 +401,7 @@ The `show` function uses a delegate to return the ad’s [`UnityAdsFinishState`]
 
 -(void) placementContentStateDidChange: (NSString *) placementId placementContent: (UMONPlacementContent *) decision previousState: (UnityMonetizationPlacementContentState) previousState newState: (UnityMonetizationPlacementContentState) newState {
     if (newState != kPlacementContentStateReady) {
-        // Disable showing ads because content isn’t ready anymore
+        // コンテンツの準備ができていないため広告の表示を無効にします。
     }
 }
 
@@ -413,27 +409,27 @@ The `show` function uses a delegate to return the ad’s [`UnityAdsFinishState`]
     NSLog (@"UnityMonetization ERROR: %ld - %@", (long) error, message);
 }
 
-// Implement the delegate for handling the ad’s finishState
-#pragma mark: UMONShowAdDelegate
+// 広告の finishState を処理するためにデリゲートを実装します。
+# pragma mark: UMONShowAdDelegate
 
 -(void) unityAdsDidStart: (NSString *) placementId {
-    // (Optional) Log or perform some action when the ad starts
+    // （オプション）広告の開始時にログに記録するか何らかのアクションを実行します。
 
     NSLog (@"Unity ad started for: %@", placementId);
 }
 
 -(void) unityAdsDidFinish: (NSString *) placementId withFinishState: (UnityAdsFinishState) finishState {
-    // If the ad played in its entirety, and the Placement is rewarded, perform reward logic:
+    // 広告が最後まで再生され、かつプレースメントがリワード型の場合、報酬ロジックを実行します。
     if (finishState == kUnityAdsFinishStateCompleted
         && [placementId isEqualToString:self.rewardedPlacementId]) {
-        // Reward player for watching the entire video
+        // 動画全体を視聴したことに対する報酬をプレイヤーに与えます。
     }
 }
 @end
 ```
 
-#### Rewarded ads button code example 
-Rewarded ads usually use a button that prompts players to opt in to watching the ad. You could modify the above example script to include a button, simply by declaring an extra variable and writing a function that calls `showRewardedVideo` when pressing the button:
+#### リワード型広告のボタンのコード例
+リワード型広告では、通常、プレイヤーに広告の視聴を促すボタンを使用します。上のスクリプト例を修正してボタンを含めましょう。そのためには、追加の変数を宣言し、ボタンが押されたときに `showRewardedVideo` を呼び出す関数を記述するだけです。
 
 ```
 @property (strong) UIButton* rewardedVideoButton;
@@ -443,24 +439,24 @@ Rewarded ads usually use a button that prompts players to opt in to watching the
 }
 ```
 
-## Testing
-Prior to publishing your game, enable test mode by following these steps: 
+## テスト
+ゲームを公開する前に、以下の手順に従ってテストモードを有効にします。
 
-1. From the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/), select your Project.
-2. Select **Monetization** > **Platforms** from the left navigation bar.
-3. Select the desired platform, then select the **SETTINGS** tab.
-4. Scroll down to the **TEST MODE** section and toggle **override client test mode**, then select the **Force test mode ON** radio button.
+1.[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで、プロジェクトを選択します。
+2.左のナビゲーションバーから「**Monetization**」 > 「**Platforms**」を選択します。
+3.目的のプラットフォームを選択し、「**SETTINGS**」タブを選択します。
+4.「**TEST MODE**」セクションまで下にスクロールし、「**override client test mode**」を切り替え、「**Force test mode ON**」ラジオボタンを選択します。
 
-Run your project and test your ads implementation.
+プロジェクトを実行し、広告の実装をテストします。
 
-**Note**: You must enable test mode before testing ads integration, to avoid getting flagged for fraud.
+**注**：詐欺としてフラグが設定されないよう、広告の組み込みをテストする前にテストモードを有効にする必要があります。
 
-## Optimizing your revenue
-Congratulations on implementing Unity Ads! Our goal is to make it easy for you to maximize your revenue. With that in mind, consider these next steps:
+## 収益の最適化
+Unity Ads の実装に成功しました。Unity Ads では、皆さんが容易に収益を最大化できるようにすることを目標としています。これを念頭に、以下の今後の手順を検討してください。
 
-* If your game uses in-app purchasing, implement IAP Promo using [purchasing integration for Android](https://unityads.unity3d.com/help/ios/purchasing-integration-ios) to promote your in-app offers.
-* When you have Ads and IAP Promo set up, use [Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) to turbocharge your ads and IAP strategy and provide revenue lift for your entire game.
-* Review our [Best practices](https://unityads.unity3d.com/help/resources/best-practices) guide for insight on how to design effective ad mechanics.
+* ゲームでアプリ内課金を使用する場合は、[Android 向けの課金組み込み](https://unityads.unity3d.com/help/ios/purchasing-integration-ios)を使用して IAP Promo を実装し、アプリ内販売を促進します。
+* 広告と IAP Promo の設定が完了したら、[Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) を使用して広告と IAP 戦略をスピードアップし、ゲーム全体の収益を増加させます。
+* 効果的な広告メカニクスの設計方法について洞察を得るには、[ベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)ガイドを確認してください。
 
 
-[Back to top](#overview)
+[トップに戻る](#overview)

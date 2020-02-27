@@ -1,278 +1,149 @@
-/*
-Title: Monetization statistics  
-Sort: 3
-*/
+# 収益化の統計
 
+## 概要
+Unity Ads は、収益化の指標を分析するための堅牢なレポートツールを提供しています。概して、レポートへは以下のように 3 つのアプローチがあります。
 
-## Overview
-Unity Ads provides robust reporting tools for analyzing your monetization metrics. There are three reporting methods, outlined below:
+* Developer Dashboard の「Statistics」セクションから [raw CSV データ](#downloading-raw-csv-data)をダウンロードする。
+* Developer Dashboard の「Statistics」セクションで[自動レポート](#configuring-an-automated-report)を設定する。
+* 収益化の[統計 API](#using-the-monetization-stats-api) を使用する。
 
-* Downloading [raw CSV data](#downloading-raw-csv-data) through the Statistics section of the Developer Dashboard
-* Configuring [automated reports](#configuring-an-automated-report) through the Statistics section of the Developer Dashboard
-* Using the Monetization [stats API](#using-the-monetization-stats-api)
+## raw CSV データのダウンロード
+組織の CSV レポートを生成するには、次の手順に従います。
 
-## Downloading raw CSV data
-To generate a CSV report for your Organization:
+1.Developer Dashboard の[「**Operate**」タブ](https://operate.dashboard.unity3d.com)で、左のナビゲーションバーから「**Statistics**」を選択します。
+2.「**DOWNLOAD RAW DATA IN CSV FORMAT**」セクションの下で、レポートのパラメーターを設定します。日付範囲、データ分割（プラットフォーム別、国別、プレースメント別）、レポートする統計の粒度を指定します。
+3.「**DOWNLOAD**」ボタンをクリックします。
 
-1. From the [**Operate** tab](https://operate.dashboard.unity3d.com) of the Developer Dashboard, select **Statistics** from the left navigation bar.
-2. Under the **DOWNLOAD RAW DATA IN CSV FORMAT** section, configure the parameters of your report. Specify the date range, data split (by platform, country, and placement), and granularity of statistics reported.
-3. Click the **DOWNLOAD** button.
+![raw CSV ファイルのダウンロード](https://github.com/Applifier/unity-ads/wiki/resources/DownloadRawCSV.png)
 
-![Download Raw CSV File](https://github.com/Applifier/unity-ads/wiki/resources/DownloadRawCSV.png)
+特定のプロジェクトの CSV レポートを生成するには、「**Operate**」タブでプロジェクトを選択してから、同じ手順で行います。
 
-To generate a CSV report for a specific Project, select your Project from the **Operate** tab before following the same steps.
+## 自動レポートの設定
+指定した頻度で自動レポートを作成するには、次の手順に従います。
 
-## Configuring an automated report
-To create automated reports on a specified cadence: 
+1.Developer Dashboard の[「**Operate**」タブ](https://operate.dashboard.unity3d.com)で、左のナビゲーションバーから「**Statistics**」を選択します。
+2.「**CONFIGURE AUTOMATED REPORTING**」セクションの下で、「**ADD NEW REPORT**」ボタンをクリックします。
 
-1. From the [**Operate** tab](https://operate.dashboard.unity3d.com) of the Developer Dashboard, select **Statistics** from the left navigation bar.
-2. Under the **CONFIGURE AUTOMATED REPORTING** section, click the **ADD NEW REPORT** button. 
+![自動レポートの作成](https://github.com/Applifier/unity-ads/wiki/resources/AutomatedReport.png)
 
-![Create Automated Report](https://github.com/Applifier/unity-ads/wiki/resources/AutomatedReport.png)
+3.設定のプロンプトで、レポートに名前を付けてから、データ分割方法（国別、プレースメント別、プラットフォーム別）とレポートを生成する頻度を設定します。最後に、レポートの送信先となるメールアドレスを（複数指定する場合はカンマ区切りで）入力します。
 
-3. In the configuration prompt, name the report, then set how to split the data (by country, placement, or platform) and how often you want to generate the report. Finally, enter the email addresses (separated by commas) to receive the reports.
+![広告コンテンツフィルター](https://github.com/Applifier/unity-ads/wiki/resources/ConfigureAutomatedReport.png)
 
-![Ad content filters](https://github.com/Applifier/unity-ads/wiki/resources/ConfigureAutomatedReport.png)
+## 収益化の統計 API の使用
+### 概要
+開発者の多くの方々においては、**収益化の統計 API** のカスタマイズをお望みなのではないでしょうか。このようにカスタマイズすると、収益化データを CSV 形式で直接取得できます。この収益化 API は、Developer Dashboard に存在するものと同じ統計情報を取得しますが、これを使用することで独自の用途に合わせたプログラムでデータを取得することができるようになります。
 
-## Using the Monetization Stats API
-The Monetization Stats API allows you to retrieve monetization data directly in CSV format. The API fetches the same statistics that are available on the developer dashboard, however you can use it to programmatically pull data for your own uses.
+統計 API の動作には次の 2 つの段階があります。
 
-**Note**: The [Applifier Statistics API](#using-the-applifier-stats-api) is supported, but will be depricated in the future. If you use the Applifier API, Unity recommends [migrating](#migrating-from-the-applifier-api) to the new API.
+1.ユーザーが認証サーバーに対して [```GET``` リクエスト](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods)を実行します。認証に成功すると、サーバーは 302 HTTP リダイレクトメッセージで応答します。この応答には統計サーバーの最終的な URL が含まれています。
+2.ユーザーが署名付き URL に対して ```GET``` リクエストを実行すると、サーバーは、リクエストされたデータを CSV 形式でメッセージの本文に入れて返します。
 
-### Authentication
-The endpoint uses an API key from the [Operate dashboard](https://operate.dashboard.unity3d.com/). To find it:
+### 認証
+この API は Developer Dashboard のキーを使用します。このキーを見つける手順は次のとおりです。
 
-1. From the **Operate** tab of the developer dashboard, select **Ads Data Export** > **API Access** on the left navigation bar.
-2. In the **Monetization API Access** section, copy the provided API key, or select **Create api key** if none exists.
+1.Developer Dashboard の[「**Operate**」タブ](https://operate.dashboard.unity3d.com)で、自分の組織のダッシュボードが表示されていること（つまり、特定のプロジェクトが選択されていないこと）を確認します。
+2.左のナビゲーションバーから「**Ad Data Export**」を選択してそのオプションを展開し、「**API Access**」を選択します。
 
-You must include the API key as the `"apikey=<token>"` query parameter, or using the authentication header `"Authorization: Token <token>"`.
-
-The redirect URL fetches the data. This is standard HTTP behavior that is supported by all HTTP clients. 
-
-If the authentication fails, the authentication server responds with an `HTTP/2` error code, and a  message in the body. For example:
-
-`400 {"errors":[{"msg":"access token required"}]}`
-
-### Request Format
-To retrieve statistics data from the Unity Ads service, use the following [GET request](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods), where `organizationId` is the ID of your Unity [Organization](https://docs.unity3d.com/Manual/OrgsUnityOrganizations.html):
-
-```
-GET 
-https://monetization.api.unity.com/stats/v1/operate/organizations/:organizationId
-```
-
-#### Query parameters
-The API supports various ways to split your data. Some are required for a successful request. 
-
-**Note**: Some of the following parameters were updated from the [Applifier API](#using-the-applifier-stats-api). To see a list of changes, see the section on [migration](#migrating-from-the-applifier-api).
-
-| **Parameter** | **Description** | **Required** |
-| :------------ | :-------------- | :----------- |
-| `apikey` | The API authentication key retrieved from the Acquire dashboard. | No (you may use the Authentication header instead) |
-| `fields` | A comma-separated list that defines the columns of available fields:<br><br><ul><li>`adrequest_count`</li><li>`start_count`</li><li>`view_count`</li><li>`available_sum`</li><li>`revenue_sum`</li></ul> | Yes |
-| `groupBy` | A comma-separated list that expands the rows, splitting data by the following fields:<br><br><ul><li>`placement`</li><li>`country`</li><li>`platform`</li><li>`game` (game ID)</li></ul> | No |
-| `scale` | A value that splits data by time resolution. Each day splits at 00:00 UTC. Supported options include:<br><br><ul><li>`hour`</li><li>`day`</li><li>`week`</li><li>`month`</li><li>`year`</li><li>`all`</li></ul> | Yes |
-| `start` | The start time of data set, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. | Yes |
-| `end` | The end time of data set, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. | Yes |
-| `gameIds` | A comma-separated list of source game IDs by which to filter results.<br><br>**Note**: To obtain source IDs, you can make a request using `groupBy=game`. | No |
-
-This API supports returning CSV or JSON files. Specify the output format in the `"Accept"` header as follows:
-
-*   For CSV, use `"Accept: text/csv"` 
-*   For JSON, use `"Accept: application/json"`
-
-Following is an example request, complete with parameters:
-
-```
-curl 
-https://monetization.api.unity.com/stats/v1/operate/organizations/1234567890abcdefghijkjlmn?groupBy=country,placement,platform,game&fields=adrequest_count,available_sum,revenue_sum,start_count,view_count&scale=hour&start=2019-05-01T00:00:00Z&end=2019-06-12T23:59:00Z&apikey=abcdefghijklmn1234567890 -H "Accept: text/csv" --output stats.csv
-```
-
-**Note**: Splitting data across multiple dimensions causes the CSV to grow exponentially, which might cause some large data sets to time-out. The request times out if the server takes more than 60 seconds to process the request.
-
-#### Request status codes
-The endpoint returns the following status codes indicating the result of the request:
-
-| **Code** | **Description** |
-| :------- | :-------------- |
-| `200` | The request succeeded. |
-| `400` | The `organizationId`, or another required parameter was omitted from the query. |
-| `401` | The API key is missing from the request or invalid. | 
-| `404` | Organization not found. |
-| `408` | The request timed out. |
-| `429` | Request rate limit exceeded. |
-| `500` | The request failed for an unknown reason. |
-| `503` | The service is unavailable. |
-
-### Migrating from the Applifier API
-Many changes from the [Applifier API](#using-the-applifier-stats-api) are not backwards compatible. However, they are not time consuming, and only require minor modifications. The following section highlights those changes, and guidance on how to adapt to the new API.
-
-The following main differences apply:
-
-* The endpoint URL
-* The API key
-* Using Organization IDs instead of Developer IDs
-* Query parameters
-
-#### Endpoint URL
-The new API URL is:
-
-`https://monetization.api.unity.com/stats/v1/operate/organizations/:coreOrganizationId` 
-
-`coreOrganizationId` is your **Organization ID** (see section below).
-
-#### API key
-The old API uses a legacy API key that is not supported by the new API. The new API key is located in the [Operate dashboard](https://operate.dashboard.unity3d.com/) (see section on [Authentication](#authentication)).
-
-#### Organization ID
-The new API requires an Organization ID as part of the URL. To locate it, open the [Operate Dashboard](https://operate.dashboard.unity3d.com/), select **Settings**, and copy the **Organization core ID** field from the **Organization info** section.
-
-#### Changed query parameters
-The following table maps parameters from the old API to their equivalents in the new API. These changes apply to CSV column names as well.
-
-The `fields` parameter is the same, however, note that it is now **required**. Omitting it won’t default to `all`, as with the Applifier API. The following parameter options have changed:
-
-| **Applifier API parameter** | **Monetization API equivalent** |
-| :-------------------------- | :------------------------------ |
-| `adrequests` | `adrequest_count` |
-| `available` | `available_sum` |
-| `started` | `start_count` |
-| `views` | `view_count` |
-| `revenue` | `revenue_sum` |
-| `platform` | Not supported (use `groupBy`) |
-| `all` | Not supported |
-
-The `splitBy` parameter is now `groupBy`. Note that it is now **optional**. Omitting the parameter defaults to `groupBy=none`. The following parameters have changed:
-
-| **Applifier API parameter** | **Monetization API equivalent** |
-| :-------------------------- | :------------------------------ |
-| `zone` | `placement` |
-| Not supported | `platform` |
-
-The `scale` parameter is the same, however, note that it is now **required**. Omitting it won’t default to `day`, as with the Applifier API. The following parameter option has changed:
-
-| **Applifier API parameter** | **Monetization API equivalent** |
-| :-------------------------- | :------------------------------ |
-| `quarter` | Not supported |
-
-The `start` and `end` parameters are the same. However, while the Applifier API allowed you to define a time frame relative to the current date (for example, `start=7`), that is no longer supported. Both `start` and `end` are now **required** parameters.
-
-The `sourceIDs` parameter represents a source's store-specific ID. Note that this is different from a Game ID, which refers to a source's internal Unity ID.
-
-### Help
-For additional questions regarding the Monetization Statistics API, please [contact support](mailto:unityads-support@unity3d.com).
-
-## Using the Applifier Stats API
-**Note**: The Applifier API is supported, but will be deprecated in the future. Unity recommends [migrating](#migrating-from-the-applifier-api) to the new API.
-
-The Applifier API works in two stages:
-
-1. The user performs a [`GET` request](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) to an authentication server. After successful authentication, the server responds with a 302 HTTP redirect message, which contains the final URL to the statistics server.
-2. When the user performs a `GET` request to the signed URL, the server responds with the requested data in the body of the message in CSV format.
-
-### Authentication
-The API uses a key from the Developer Dashboard. To find it:
-
-1. From the [Operate dashboard](https://operate.dashboard.unity3d.com), ensure that you are viewing you Organization dashboard (in other words, no specific Project is selected).
-2. Select **Ad Data Export** on the left navigation bar to expand its options, then select **API Access**.
-
-You must include the API Key in the authentication GET request, as the `apikey` parameter.
-
-After successful authentication, the server responds with a 302 HTTP redirect message. Obtain the redirect URL from the `Location` HTTP header.
+![Developer Dashboard で API キーを確認する](https://github.com/Applifier/unity-ads/wiki/resources/APIkey.png)
  
-The redirect URL fetches the data. This is standard HTTP behavior that is supported by all HTTP clients. For example, the following request directly outputs the file to the console: 
+この API キーを認証の GET リクエストに ```apikey``` パラメーターとして含める必要があります。
+
+認証に成功すると、サーバーは 302 HTTP リダイレクトメッセージで応答します。```Location``` HTTP ヘッダーからリダイレクト URL を取得します。
+ 
+このリダイレクト URL はデータを取得します。これは、すべての HTTP クライアントでサポートされている標準的な HTTP の動作です。たとえば、次のリクエストはファイルを直接コンソールに出力します。
  
 ```
 curl -L 
-"https://gameads-admin.applifier.com/stats/monetization-api?apikey=APIKEY" 
+"https://gameads-admin.applifier.com/stats/monetization-api?apikey=APIKEY"
 ``` 
 
-To retrieve data from the statistics server, you must use a valid URL signature. If the authentication fails, the authentication server responds with an HTTP/1.1 200 OK header, and an error message in the body:
+統計サーバーからデータを取得するには、有効な URL 署名を使用する必要があります。認証に失敗した場合、認証サーバーからは、HTTP/1.1 200 OK ヘッダーと次のようなエラーメッセージを含む本文で応答します。
  
 ```
 {"error":"Authentication error","responseCode":500,"status":"error"}
 ```
 
-### Request Format
-The monetization statistics API supports the following request format:
+### リクエストフォーマット
+収益化の統計 API は以下のリクエストフォーマットをサポートしています。
 
 ```
 https://gameads-admin.applifier.com/stats/monetization-api?apikey=<apikey>&fields=<fields>[&splitBy=<splitbyfields>][&scale=<scale>][&start=<startDate>][&end=<endDate>][&sourceIds=<sourceIds>]
 ```
 
-For Example:
+例を次に示します。
 
 ```
 curl -L 
 "https://gameads-admin.applifier.com/stats/monetization-api?apikey=a0db664ac99b65cb4h1825e878e06472477dd067752dbeec828cb3b14vb723ee&splitBy=zone,country&fields=adrequests,available,views,revenue&start=2016-01-01&end=2016-10-01&scale=day&sourceIds=1003843" > ~/Desktop/UnityAdsMonetization.csv
 ```
 
-### Splitting data
-To split your data, specify the following parameters:
+### データの分割
+データを分割するには、以下のパラメーターを指定します。
 
-| **Parameter** | **Description** |
-| :------------ | :-------------- |
-|`<apikey>`|The API authentication key retrieved from the Developer Dashboard.|
-|`<fields>`|A comma-separated list that defines the columns of available fields:<br><br><ul><li>`adrequests`</li> <li>`available`</li> <li>`started`</li> <li>`views`</li> <li>`revenue`</li> <li>`platform`</li> <li>`all`</li></ul><br>**Note**: If you leave the value empty, the parameter defaults to `all`. For detailed descriptions of each metric, see section on [Understanding Unity Ads metrics](#understanding-unity-ads-metrics) below. |
-|`<splitbyfields>`|A comma-separated list that expands the rows, splitting data by the following fields:<br><br><ul><li>`source`</li> <li>`zone`</li>	<li>`country`</li></ul><br>**Note**: zone refers to Placement. If you leave the value empty, the parameter defaults to `country`. Use `splitBy=none` if you do not want to split your data.|
-|`<scale>`|A value that splits data by time resolution. Each day splits at 00:00 UTC.<br><br><ul><li>`hour`</li> <li>`day`</li> <li>`week`</li> <li>`month`</li> <li>`quarter`</li> <li>`year`</li> <li>`all`</li></ul><br>**Note**: `all` removes time resolution splitting, returning the total values within the specified time period. If you leave the value empty, the parameter defaults to `day`.| 
-|`<start>` & `<end>`|The start and end times of each data set.<br><br>**Note**: Negative numbers indicate days relative to the current date (for example, `“start=-7”` denotes 7 days ago). The date string uses [ISO format](https://en.wikipedia.org/wiki/ISO_8601) (for example, `2017-12-17T14:00:00.000Z`). Start and end dates round to the next full hour (for example, `14:00:05.000Z` rounds to `15:00:00.000Z`).|
-|`<sourceIds>`|A comma-separated list of Game IDs by which to filter results.<br><br>**Note**: By default, this parameter returns all relevant IDs. For example, `sourceIds=1003843` filters results to only show data associated with this Game ID.| 
+| パラメーター  | 説明 |
+| :---       | :---        |
+|```<apikey>```|Developer Dashboard から取得した API 認証キー。|
+|```<fields>```|以下の利用できるフィールドの列を定義するカンマ区切りのリスト。<br><br><ul><li>```adrequests```</li> <li>```available```</li> <li>```started```</li> <li>```views```</li> <li>```revenue```</li> <li>```platform```</li> <li>```all```</li></ul><br>**注**：値を空のままにすると、パラメーターの初期値は ```all``` となります。各メトリックの詳細な説明については、「[Unity Ads のメトリックについて](#understanding-unity-ads-metrics)」セクションを参照してください。 |
+|```<splitbyfields>```|行を拡張し、以下のフィールドでデータを分割するカンマ区切りのリスト。<br><br><ul><li>```source```</li> <li>```zone```</li>	<li>```country```</li></ul><br>**注**：zone はプレースメントを指します。この値を空のままにすると、パラメーターの初期値は ```country``` になります。データを分割したくない場合は、```splitBy=none``` を使用してください。|
+|```<scale>```|時間単位でデータを分割する値。1 日の区切りは 00:00 UTC となります。<br><br><ul><li>```hour```</li><li>```day```</li> <li>```week```</li> <li>```month```</li> <li>```quarter```</li> <li>```year```</li> <li>```all```</li></ul><br>**注**：```all``` を指定すると、時間単位での分割が解除され、指定された期間内の合計値が返されます。この値を空のままにすると、パラメーターの初期値は ```day``` になります。| 
+|```<start>``` & ```<end>```|The start and end times of each data set.<br><br>**Note**: Negative numbers indicate days relative to the current date (for example, ```“start=-7”``` denotes 7 days ago). The date string uses [ISO format](https://en.wikipedia.org/wiki/ISO_8601) (for example, ```2017-12-17T14:00:00.000Z```). Start and end dates round to the next full hour (for example, ```14:00:05.000Z``` rounds to ```15:00:00.000Z```).|
+|```<sourceIds>```|結果のフィルタリングに使用されるゲーム ID のカンマ区切りのリスト。<br><br>**注**：デフォルトでは、このパラメーターは関連する ID をすべて返します。たとえば、```sourceIds=1003843``` を指定すると、このゲーム ID に関連付けられたデータのみが表示されるよう結果がフィルタリングされます。| 
 
-**Note**: Splitting data across multiple dimensions causes the CSV to grow exponentially, which might cause some large data sets to time-out. The request times out if the server takes more than 60 seconds to process the request.
+**注**：データを複数のディメンションに分割すると、CSV が飛躍的に増大するため、大きいデータセットはタイムアウトする場合もあります。サーバーによるリクエストの処理時間が 60 秒を超えると、リクエストはタイムアウトします。
 
-For additional questions regarding the Applifier API, please [contact support](mailto:unityads-support@unity3d.com).
+収益化の統計 API に関してその他不明な点がある場合は、[サポートにお問い合わせ](mailto:ads-support@unity3d.co.jp)ください。
 
-## Understanding Unity Ads metrics
-### Terminology
-#### Ad request
-The game client makes an _ad request_ to the Unity Ads network during SDK initialization. If an ad is available, the ad caches and the server tallies a received request. When a player views the cached ad, the game client sends a new request.
+## Unity Ads のメトリックについて
+### 用語
+#### 広告リクエスト
+ゲームクライアントは、SDK の初期化中に Unity Ads ネットワークに対して**_広告リクエスト_**を発行します。広告が**利用可能**である場合、この広告はキャッシュされ、サーバーは受信したリクエストを記録します。このキャッシュされた広告をプレイヤーが視聴すると、ゲームクライアントは新しいリクエストを送信します。
 
-#### Ad start (see also, Impressions)
-An _ad start_ counts when a video begins playing. This is more commonly called an _impression_. The quality of impressions generated by your game dictates how much revenue you earn.
+#### 広告開始（「インプレッション」も参照）
+**_広告開始_**は、動画の再生が開始されたときにカウントされます。これは、**_インプレッション_**という呼び方の方が一般的です。ゲームによって生成されたインプレッションの質によって、獲得できる収益が決まります。
 
-#### Available
-An _available_ ad refers to a successful response to an ad request.
+#### 利用可能
+**_利用可能_**な広告とは、広告リクエストに対して成功したレスポンスを指します。
 
-#### eCPM (Effective Cost per Mille)
-_eCPM_ is the average revenue your game earns per 1000 _impressions_. This value depends on the bids of the ads shown in your game and their overall performance; you can think of it as a general representation of how valuable your ad space is to advertisers. 
+#### eCPM（Effective Cost per Mile）
+**_eCPM_** とは、**_インプレッション_** 1000 回あたりにゲームが獲得する平均収益のことです。この値は、ゲーム内に表示される広告の入札額とその全体的なパフォーマンスによって決まります。つまり、広告スペースが広告主にとってどれだけ価値があるかを一般的に表現したものと考えることができます。
 
-#### Fill rate
-_Fill rate_ is the rate of _available_ ads served divided by the number of _ad requests_. Unity Ads generally has a 95%+ fill rate, though several factors such as region and player base may mitigate this.
+#### フィルレート
+**_フィルレート_**とは、配信された**_利用可能_**な広告数を**_広告リクエスト_**数で割ったものです。Unity Ads のフィルレートは一般に 95% 以上を保持していますが、リージョンやプレイヤー人数の規模などのいくつかの要因によってフィルレートが下がる可能性があります。
 
-Unity Ads has a global fill rate of greater than 95%, but some regions outside of America and Europe that might have smaller ad pools won't always have ads available. It's important to check whether ads are available before showing ads to your users.
+Unity Ads の全世界でのフィルレートは 95% 以上ですが、広告プールがより小さい可能性がある、米国およびヨーロッパ以外のリージョンでは、必ずしも広告が利用可能であるとは限りません。重要なのは、ユーザーに広告を表示する前に、広告が利用可能であるかどうかをチェックすることです。
 
-For more tips on maximizing impressions, see the [best practices guide](https://unityads.unity3d.com/help/resources/best-practices). If you are interested in further restricting the maximum number of ads users can view, please contact Unity Ads support. 
+インプレッションを最大化するためのヒントについては、「[**ベストプラクティスガイド**](https://unityads.unity3d.com/help/resources/best-practices)」を参照してください。ユーザーが閲覧できる広告の最大数をさらに制限したい場合は、Unity Ads サポートにご連絡ください。
 
-#### Impressions (see also, Ad start)
-_Impressions_ indicate the number of times an ad is fetched from the server, and tally every time a video begins playing. Impressions earn revenue, however, the quality of impressions vary (see section on _interpreting the data_, below). 
+#### インプレッション（「広告開始」も参照）
+**_インプレッション_**とは、サーバーから広告が取得された回数を示し、動画の再生が開始されるたびにカウントされます。インプレッションによって収益が生まれます。しかし、インプレッションの質は一様ではありません（下の「**_データの解釈_**」セクションを参照）。
 
-#### Views
-A _view_ counts when a player watches a video ad to completion.
+#### 視聴数
+**_視聴数_**は、プレイヤーが動画広告を最後まで視聴したときにカウントされます。
 
-### Interpreting the data
-The following section details some useful relationships between data points to consider.
+### データの解釈
+次のセクションでは、考慮すべきデータポイント間の便利な関係性について説明します。
 
-#### Ad requests with no ad starts
-Test mode may cause this issue. Check to ensure you’ve disabled it. 
+#### 広告開始のない広告リクエスト
+テストモードの場合にこの問題が発生する可能性があります。テストモードが無効になっていることを確認してください。
 
-#### Low eCPM
-This number reflects a blend of the volume and quality of impressions your game provides; consider reviewing your integration design and marketing strategy. The following user interaction types are listed in escalating order of quality and earning potential:
+#### eCPM が低い
+この数値には、ゲームが提供するインプレッションの量と質の両方が影響します。そのため、組み込みデザインやマーケティング戦略の見直しを検討してください。以下のユーザーインタラクションタイプは、予想される質と収益が小さい順に記載されています。
  
-1. Ad start (the player triggers an ad)
-2. Completed view (the player watches an ad to the end)
-3. Click (the player clicks the ad, leading to an external product link)
-4. Install (the player clicks out to the external product page and installs the product) 
+1.広告開始（プレイヤーが広告をトリガーする）
+2.完全視聴（プレイヤーが広告を最後まで視聴する）
+3.クリック（プレイヤーが広告をクリックすると、外部の製品リンクに移動する）
+4.インストール（プレイヤーがクリックすると、外部の製品ページに移動し、その製品がインストールされる）
 
-Keep this in mind as you consider your monetization strategy. Please review our [best practices guide](https://unityads.unity3d.com/help/resources/best-practices) for more integration tips.
+収益化戦略を検討する際は上記の内容を念頭に置いてください。組み込みのヒントについては、「[**ベストプラクティスガイド**](https://unityads.unity3d.com/help/resources/best-practices)」を参照してください。
 
-#### Low impressions : ad requests ratio
-A low ad requests ratio can indicate that the Ads SDK is initializing more often than users are viewing ads in your game. An ad request counts when the SDK initializes using your Game ID and requests an ad from the network, which returns an ad for caching. If those ads are never viewed, consider the following tweaks to your integration design: 
+#### 広告リクエストに対するインプレッションの比率が低い
+広告リクエスト率が低い場合、ユーザーがゲーム内の広告を視聴するよりも頻繁に Ads SDK が初期化していることを示す場合があります。広告リクエストは、SDK がゲーム ID の使用を初期化し、ネットワークに広告をリクエストしたときにカウントされ、これにより、広告はキャッシュ用に返されます。これらの広告が一切視聴されない場合は、組み込みデザインに以下の調整を加えることを検討してください。
 
-* Provide increased or more prominent opportunities for players to view ads.
-* Provide stronger incentives for players to opt into rewarded ads. 
+* プレイヤーが広告を視聴する機会を増やすか、より目に付きやすくする。
+* プレイヤーがリワード型広告の表示を選んだことに対するインセンティブを強化する。
 
-Please review our Best practices guide for more integration tips.
+その他の組み込みのヒントについては、「ベストプラクティスガイド」を参照してください。
 
-#### No ad requests, starts, or views (blank report)
-Double-check that the Ads Delivery Service is turned on, and that you’re calling the correct **Game ID** when initializing Ads.
+#### 広告リクエスト、開始、視聴がない（レポートが空白）
+広告配信サービスがオンになっていることと、Ads の初期化時に正しい**ゲーム ID** を呼び出していることを再確認してください。

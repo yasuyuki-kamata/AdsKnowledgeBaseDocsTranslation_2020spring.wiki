@@ -1,42 +1,34 @@
-/*
-Title: Mediation guide  
-Sort: 2
-*/
+# メディエーションガイド
 
+## メディエーションスタックに Unity Ads を組み込む
+Unity Ads は、[ユニファイドオークション](https://unity.com/solutions/unity-ads)を通じて最大の価値を提供すると同時に、ワークフローに合わせてメディエーションソリューションをシームレスに組み込むこともできます。
 
-## Integrating Unity Ads in a mediation stack
-While Unity Ads delivers the most value through [Unified Auction](https://unity.com/solutions/unity-ads), it also seamlessly integrates with mediation solutions to fit your workflow.
-
-Your mediation partner dictates the integration process for Unity Ads. You can find integration guides and SDK adapters for the following widely used mediation partners below:
+Unity Ads の組み込みプロセスは、メディエーションパートナーが指示します。広く利用されているメディエーションパートナー向けの組み込みガイドと SDK アダプターは以下でご確認ください。
 
 * [MoPub](https://developers.mopub.com/docs/mediation/networks/unityads/)
 * [AdMob](https://developers.google.com/admob/unity/mediation/unity)
 * [IronSource](https://developers.ironsrc.com/ironsource-mobile/unity/unityads-mediation-guide/#step-1)
-* [Fyber](https://dev-unity.fyber.com/docs)
+* [Fyber](https://unity.fyber.com/docs/)
 
-## Frequently asked questions
-#### Does Unity Ads integrate with all mediation vendors?
-Unity Ads integrates with most trusted mediation partners. Unity highly recommends using one of the partners listed above to ensure success, as they offer full integration guides specific to Unity. If you choose a different partner, Unity recommends confirming that they have integration resources to ensure compatibility with Unity Ads. 
+## よくある質問
+#### Unity Ads はすべてのメディエーションベンダーに組み込めますか？
+Unity Ads は、信頼されているメディエーションパートナーのほとんどに組み込むことができます。上記のパートナーは Unity に特化した詳細な組み込みガイドを提供しております。確実に成功させるためにも、これらのパートナーのいずれかからご利用されることを強く推奨いたします。別のパートナーを選ばれる場合は、Unity Ads との互換性を確保するため対象パートナーに組み込みリソースがあるかどうか確認することをおすすめいたします。
 
-#### Are there any performance issues to consider when selecting a mediation vendor?
-Unity recommends integrating with an open source mediation partner that offers customizable SDK adapters. This ensures the mediator and the ad source (Unity) have minimal data discrepancies and drive better results. 
+#### メディエーションベンダーを選ぶ際に考慮すべきパフォーマンスの問題はありますか？
+Unity では、カスタマイズ可能な SDK アダプターを提供するオープンソースのメディエーションパートナーに組み込むことをおすすめします。これにより、メディエーターと広告ソース（Unity）の間のデータの不一致が最小になり、より良好な結果が得られます。
 
-#### Do I need the Unity Ads SDK in order to run Unity Ads in mediation?
-Yes. For your mediation partner to call Unity’s network, you need to install the Unity Monetization SDK. For more information on how to do this, see documentation on [Getting started](https://unityads.unity3d.com/help/monetization/getting-started) with Unity Monetization. You can download and import the latest SDK for your platform here:
+#### メディエーションで Unity Ads を実行するためには Unity Ads SDK が必要ですか？
+はい。メディエーションパートナーが Unity のネットワークを呼び出せるように、Unity Monetization SDK をインストールする必要があります。インストール方法の詳細については、Unity 収益化の[スタートガイド](https://unityads.unity3d.com/help/monetization/getting-started)ドキュメントを参照してください。各プラットフォームの最新 SDK は、以下のリンクからダウンロードおよびインポートできます。
 
-* [Unity (C#)](https://assetstore.unity.com/packages/add-ons/services/unity-ads-66123)
-* [iOS (Objective-C)](https://github.com/Unity-Technologies/unity-ads-ios)
-* [Android (Java)](https://github.com/Unity-Technologies/unity-ads-android/releases)
+* [Unity（C#）](https://assetstore.unity.com/packages/add-ons/services/unity-ads-66123)
+* [iOS（Objective-C）](https://github.com/Unity-Technologies/unity-ads-ios)
+* [Android（Java）](https://github.com/Unity-Technologies/unity-ads-android/releases)
 
-#### Can I run Unity Ads in parallel with my mediation stack?
-You can run Unity ads separately from your mediation stack. If your game is made with Unity, you can download the Asset package from the [Unity Asset Store](https://assetstore.unity.com/packages/add-ons/services/unity-monetization-3-0-66123). If your game is not made with Unity, you can download the SDK for [iOS](https://github.com/Unity-Technologies/unity-ads-ios) or [Android](https://github.com/Unity-Technologies/unity-ads-android/releases) and access all the same features. To discover what’s included with the Unity Monetization SDK 3.0, read this [Unity Blog post](https://blogs.unity3d.com/2018/10/19/revolutionizing-how-game-developers-monetize-with-unity-monetization-sdk-3-0/).
+#### Unity Ads とメディエーションスタックを並行して実行できますか？
+Unity Ads はメディエーションスタックとは別に実行できます。Unity 製のゲームの場合、[Unity アセットストア](https://assetstore.unity.com/packages/add-ons/services/unity-monetization-3-0-66123)からアセットパッケージをダウンロードできます。Unity 以外で制作されたゲームの場合でも、[iOS](https://github.com/Unity-Technologies/unity-ads-ios) または [Android](https://github.com/Unity-Technologies/unity-ads-android/releases) 向けの SDK をダウンロードして、同じ機能をすべて利用することができます。Unity Monetization SDK 3.0 に含まれる内容については、こちらの [Unity ブログ記事](https://blogs.unity3d.com/2018/10/19/revolutionizing-how-game-developers-monetize-with-unity-monetization-sdk-3-0/)をお読みください。
 
-**Note**: When doing this, you should not use the [mediation purchasing adapter](#using-iap-promo-in-mediation), as it will create a conflict. 
+#### メディエーションパートナーを通じて Unity Ads を実行する場合も、Unity Monetization SDK のすべての機能を引き続き利用できますか？
+Monetization SDK のほぼすべての機能はメディエーションと互換性があります。ただし、最も高度な収益化機能である [Personalized Placements](https://unity.com/solutions/mobile-business/monetize-your-game/personalized-placements) は、広告のタッチポイントすべてが Unity を介した場合に最もパフォーマンスを発揮します。これは、Personalized Placements により、Unity の機械学習アルゴリズムが最も高く予測するプレイヤー LTV に基づいて広告の表示内容が自動的に決定されることで、広告とアプリ内課金収益システムが結び付けられるためです。
 
-#### If I run Unity Ads through a mediation partner, can I still leverage all of the Unity Monetization SDK features?
-Nearly all of the Monetization SDK features are compatible with mediation. However, its most advanced monetization feature, [Personalized Placements](https://unity.com/solutions/mobile-business/monetize-your-game/personalized-placements), performs best when all advertising touchpoints run through Unity. This is because Personalized Placements combine your ads and in-app purchasing revenue systems by making automated decisions about which to serve, based on Unity’s machine learning algorithm’s highest predictive player LTV.    
-
-#### Can I place Unity Ads in multiple positions of my mediation stack?
-Yes. You can integrate Unity Ads into multiple price tiers of your waterfall.
-Are my earnings based on numbers reported by Unity or my mediation partner?
-Any earnings generated through Unity Ads are based on Unity’s reported billing numbers. While there should not be significant differences between Unity’s numbers and a mediator’s numbers, using an open source mediation partner will help ensure the two sources match as closely as possible.
+#### Unity Ads をメディエーションスタックの複数の位置に配置できますか？
+はい、できます。Unity Ads は、ウォーターフォール型で複数の価格層に組み込むことができます。その場合、収益は Unity とメディエーションパートナーのどちらが報告する数値に基づいていることになるのでしょうか？その答えは、Unity Ads を通じて生まれた収益はすべて、Unity が報告した売上高に基づく、ということになります。Unity が報告する数値とメディエーターが報告する数値に大きな違いはないはずですが、オープンソースのメディエーションパートナーを利用することで、この 2 つのソースを可能な限り近づけることができます。

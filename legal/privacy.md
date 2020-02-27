@@ -1,7 +1,4 @@
-/*  
-Title: Privacy Policy  
-Sort: 10  
-*/
+# Privacy Policy
 
 <script type="text/javascript">
 

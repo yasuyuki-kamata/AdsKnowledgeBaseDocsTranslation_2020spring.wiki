@@ -1,75 +1,106 @@
-/*
-Title: Placements
-Sort: 2
-*/
+# プレースメント
 
+## 概要
+__プレースメント__は、ゲーム内でトリガーされる、収益化コンテンツを表示するイベントです。このガイドでは、プレースメントを設定、実装、パーソナライズする方法を説明します。
 
-## Overview
-__Placements__ are triggered events within your game that display monetization content. In this guide, you’ll learn how to configure, implement, and personalize Placements. 
+## プレースメントの管理
+Developer Dashboard でプレースメントを管理する手順は次のとおりです。
 
-## Managing Placements
-Manage Placements from the Developer Dashboard:
+1.[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで、プロジェクトを選択します。
+2.左のナビゲーションバーから「**Monetization**」を選択し、プロジェクトの収益化オプションのリストを表示します。
+3.広告プレースメントを管理および作成するために「__Placements__」を選択します。
 
-1. From the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/), select your Project.
-2. Select **Monetization** from the left navigation bar to view a list of your Project's monetization options.
-3. Select __Placements__ to manage and create ad Placements.
+## 新しいプレースメントの作成
+新しい__プレースメント__を作成するには、「**ADD PLACEMENT**」をクリックして「**Add new placement**」設定ウィンドウを開きます。
 
-## Creating new Placements
-To create a new __Placement__, click **ADD PLACEMENT** to open the **Add new placement** configuration window.
+指定した**プレースメント名**から自動的に__プレースメント ID__が生成されます。この ID をコード実装で呼び出します。プレースメント名は後で変更できますが、一度プレースメントを作成すると、対応する ID は変更できません。
 
-The **Placement name** you specify auto-generates a __Placement ID__, which you call in your code implementation. Note that you can change Placement name later, but once you create the Placement, you cannot change the corresponding ID.
+### プレースメントタイプ
+新しいプレースメントの作成時には、そのタイプを定義する必要があります。
 
-### Placement types
-When creating a new Placement, you must define its type:
+* 「__Personalized Placements__」は、広告とアプリ内課金プロモーションの両方を表示する場合に選択します。このタイプでは、各プレイヤーの好みや予測 __LTV__ に基づいて広告の内容を決定する際に機械学習が使用されます。
+* 「**Non-rewarded**」は、基本の__インタースティシャル__広告またはプロモーションコンテンツを表示する場合に選択します。非リワード型プレースメントを使用すると、プレイヤーは指定された時間が経過した後、広告をスキップできます。
+* 「**Rewarded**」は、プレイヤーがインセンティブを受け取る代わりに広告またはプロモーションを表示することを選べるようにする場合に選択します。リワード型プレースメントを使用すると、プレイヤーは広告をスキップできません。
+* 「__Banner__」は、専用のバナー広告プレースメントを作成する場合に選択します。
 
-* Select **Non-rewarded** to show basic __interstitial__ ads or promotional content. Non-rewarded Placements allow players to skip the ad after a specified period of time.
-* Select **Rewarded** to allow players to opt-in to viewing ads or promotions in exchange for incentives. Rewarded Placements do not allow the player to skip the ad.
-* Select __Banner__ to create a dedicated Banner ad Placement. 
+![新しいプレースメントの作成](https://github.com/Applifier/unity-ads/wiki/monetization/AddNewPlacement.png)
 
-**Note**: The Personalized Placement type is deprecated. For more information, see the [FAQ](https://unityads.unity3d.com/help/resources/monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-).
+**注**：各 Unity Ads 適用プロジェクトには、便宜上、デフォルトで以下の 2 つの__プレースメント__が含まれています。
 
-Each Unity Ads-enabled Project includes two default __Placements__ for your convenience:
-* ‘`video`’ is a non-rewarded Placement that serves __Video ad__ and __Playable ad__ formats, and allows users to skip the ad after 5 seconds.
-* ‘`rewardedVideo`’ is a rewarded Placement that serves __Video ad__ and __Playable ad__ formats, but does not allow skipping.
+* ```video```：__動画広告__および__プレイアブル広告__形式に使用できる非リワード型プレースメントです。これにより、ユーザーは 5 秒後に広告をスキップできます。
+* ```rewardedVideo```：__動画広告__および__プレイアブル広告__形式に使用できるリワード型プレースメントです。この場合、スキップはできません。
 
-Our [best practices guide](https://unityads.unity3d.com/help/resources/best-practices) provides examples of effective implementation of ad placements. 
+Unity の「[ベストプラクティスガイド](https://unityads.unity3d.com/help/resources/best-practices)」では、広告プレースメントの効果的な実装例を紹介しています。
 
-Click **CREATE NEW PLACEMENT** to configure the Placement’s settings.
+プレースメントを設定するには、「**CREATE NEW PLACEMENT**」をクリックします。
 
-### Placement settings
-You can edit Placement settings at any time by selecting the desired Placement from the **Placements** menu on the dashboard. Use the Platform dropdown in the top-right corner to specify the following Placement settings for each individual platform.
+### プレースメントの設定
+プレースメントの設定は、ダッシュボードの「**Placements**」メニューから目的のプレースメントを選択するといつでも編集できます。
 
-#### Content settings
-These settings apply to the content you surface in your Placements.
+![プレースメント設定メニュー](https://github.com/Applifier/unity-ads/wiki/monetization/PlacementSettings.png)
 
-![Placement configuration menu](https://github.com/Applifier/unity-ads/wiki/monetization/PlacementsContentSettings.png)
+利用可能な設定については、以下のように定められています。
 
-| **Setting** | **Description** |
-| :---------- | :-------------- |
-| Content Types | Choose **Ads**, **IAP Promo**, or both.<br><br>With **Ads** enabled, you may select the following formats to display:<br><br><ul><li>__Video ads__ are full-screen video advertisements.</li><li>__Display ads__ are full-screen static images.</li><li>__Playable ads__ are full-screen interactive advertisements.</li></ul><br>With __IAP Promo__ enabled, you can link Promos to the Placement<br>**Note**: IAP Promo is a deprecated feature that will not be supported in the future. |
-| Allow Skip | Click the Edit icon to specify the number of seconds after which users can skip ads in this Placement.<br><br>**Tip**: To run [__rewarded ads__](https://unityads.unity3d.com/help/resources/best-practices#rewarded-ads) in your Placement, set this option to **No** so that the video is not skippable. |
+#### 1.プラットフォーム固有の設定
+各プラットフォーム（iOS や Android）固有の設定を行うには、設定メニューの右上隅にあるオプションアイコンをクリックし、「**Platform specific settings**」をクリックします。
 
-#### General Settings
-These settings apply to the behavior of the Placement itself.
+![プラットフォーム固有の設定のプロンプト](https://github.com/Applifier/unity-ads/wiki/monetization/PlatformSettings.png)
 
-![Placement configuration menu](https://github.com/Applifier/unity-ads/wiki/monetization/PlacementsGeneralSettings.png)
+プラットフォーム固有の設定を有効にしたら、プラットフォームごとに個別の設定を行う必要があります。
 
-| **Setting** | **Description** |
-| :---------- | :-------------- |
-| **Placement ID** | A unique identifier to reference in your code implementation. Once you create the Placement, you cannot change its corresponding ID. |
-| **Status** | By default, a new Placement's status is **Enabled**. Click the edit icon, then uncheck **Enable Placement** and click **SAVE** to change its status to **Disabled**. Disabled Placements will not show monetization content. | 
-| **Placement name** | Click the edit icon to change the Placement name. Changing this setting does not impact the Placement ID.<br><br>**Note**: The Developer Dashboard does not currently support self-serve [AR ads](https://unityads.unity3d.com/help/monetization/content-types#ar-ads-integration) or [Cross-Promotion ads](https://unityads.unity3d.com/help/monetization/content-types#cross-promotion-guide) in Placements.
-| **Muting** | By default, ads for a new Placement are not muted. If you want ads in this Placement to default to muted audio, click the Edit icon, then check **Mute audio**. |
+#### 2.Allow Skip
+編集アイコンをクリックして、このプレースメントの広告をスキップできるようになるまでの秒数を指定します。
 
-## Implementing Placements in-game
-Implementing Placements in your game is a 3-step process:
+**ヒント**：プレースメントで[__リワード型広告__](https://unityads.unity3d.com/help/resources/best-practices#rewarded-ads)を実行するには、このオプションを「**No**」に設定すると、動画がスキップ不可になります。
 
-1. Initialize the Unity Ads SDK early in the game’s run-time lifecycle, preferably at launch. Unity recommends using the latest SDK (3.0+). 
-2. In your code, check if Placement content is ready to display through your specified Placement.
-3. Retrieve the available content and display it.
+#### 3.Content Types
+「**Ads**」、「**IAP Promo**」、または両方を選択します。
 
-For comprehensive code integration instructions, read the documentation for your development platform:
+「**Ads**」を有効にした場合は、以下の表示形式を選択できます。
 
-* [Unity developers (C#)](https://unityads.unity3d.com/help/unity/integration-guide-unity)
-* [iOS developers (Objective-C)](https://unityads.unity3d.com/help/ios/integration-guide-ios)
-* [Android developers (Java)](https://unityads.unity3d.com/help/android/integration-guide-android)
+* 「__Video ads__」はフルスクリーンの動画広告です。
+* 「__Display ads__」はフルスクリーンの静止画像です。
+* 「__Playable ads__」はフルスクリーンのインタラクティブ広告です。
+
+「__IAP Promo__」が有効になっている場合は、プロモーションをプレースメントにリンクするか、「**Create IAP Promo**」をクリックすることができます（詳細については、[IAP Promo の組み込み](https://docs.unity3d.com/2019.1/Documentation/Manual/IAPPromo.html)に関するドキュメントを参照してください）。Personalized Placements をアクティブにするには、IAP Promo を有効にしてリンクする必要があります。
+
+#### 4.Placement ID
+__プレースメント ID__は、コード実装で参照する一意の識別子です。プレースメントの作成後は、それに対応する ID を変更することはできません。
+
+#### 5.Status
+デフォルトでは、新しいプレースメントのステータスは「**Live**」です。編集アイコンをクリックし、「**Enable Placement**」をオフにして「**SAVE**」をクリックすると、そのステータスが「**Disabled**」に変更されます。無効なプレースメントでは、収益化コンテンツが表示されません。
+
+#### 6.Placement Name
+編集アイコンをクリックしてプレースメント名を変更します。この設定を変更しても、__プレースメント ID__には影響しません。
+
+**注**：Developer Dashboard は、現在、プレースメントでのセルフサービス式の __AR 広告__または__クロスプロモーション広告__をサポートしていません。いずれかのコンテンツタイプを提供したい場合は、以下のドキュメントを参照してください。
+
+* [AR 広告の実装](https://unityads.unity3d.com/help/monetization/content-types#ar-ads-integration)
+* [クロスプロモーションガイド](https://unityads.unity3d.com/help/monetization/content-types#cross-promotion-guide)
+
+#### 7.音声のミュート（Muting）
+デフォルトでは、新しいプレースメントの広告はミュートされていません。このプレースメントの広告のオーディオをデフォルトでミュートしたい場合は、編集アイコンをクリックして「**Mute audio**」をオンにします。
+
+## ゲームへのプレースメントの実装
+ゲームにプレースメントを実装するには、以下の 3 段階の手順があります。
+
+1.Unity Ads SDK を、ゲームのランタイムライフサイクルの早い段階（できればローンチ段階）に初期化します。Unity では、最新の SDK（3.0 以降）の使用をおすすめします。
+2.コード内で、指定したプレースメントを通じてプレースメントコンテンツを表示する準備ができているかどうかを確認します。
+3.利用可能なコンテンツを取得して表示します。
+
+コードの組み込みの包括的な手順については、各開発プラットフォームのドキュメントを参照してください。
+
+* [Unity 開発者（C#）](https://unityads.unity3d.com/help/unity/integration-guide-unity)
+* [iOS 開発者（Objective-C）](https://unityads.unity3d.com/help/ios/integration-guide-ios)
+* [Android 開発者（Java）](https://unityads.unity3d.com/help/android/integration-guide-android)
+
+## Personalized Placements
+__Personalized Placements__ は、個々のプレイヤーの体験と顧客生涯価値を最適化するうえで役立つものです。各プレイヤーは最も有意義なエンゲージメントを受けて、プレイヤーのリテンションと収益を最大化します。リワード型または非リワード型の__プレースメント__に価値の高いゲーム内 __IAP__ プロモーションを追加することで、収益化のパフォーマンスを非常に大きくなります。Unity の機械学習アルゴリズムにより、予測されるプレイヤーの最大 __LTV__ に基づき、IAP オファーまたは動画広告のいずれかが表示されます。
+
+リワード型 Personalized Placements を紹介する[サンプル動画をご覧ください](https://www.youtube.com/watch?v=6FfwECid9Yg)。
+
+効果的に Personalized Placements を実装するための包括的なガイドについては、以下のご利用の開発プラットフォームに合わせた個別の組み込みガイドをご参照ください。
+
+* [Unity 製ゲーム（C#）向けの Personalized Placements)](https://unityads.unity3d.com/help/unity/personalized-placements-unity)
+* [iOS 開発者（Objective-C）向けの Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios)
+* [Android 開発者（Java）向けの Personalized Placements](https://unityads.unity3d.com/help/android/personalized-placements-android)

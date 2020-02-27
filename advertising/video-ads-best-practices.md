@@ -1,59 +1,56 @@
-/*  
-Title: Video advertisement best practices  
-Sort: 4  
-*/
+# 動画広告のベストプラクティス
 
-These best practices are compiled from the Unity Ads network, based on proven success for rewarded video. We encourage you to review them and run multiple content types simultaneously to drive the best engagement and reach the widest possible audience. Additionally, once your videos are live, Unity Ads’ machine-learning algorithm evaluates which videos are most appropriate and engaging for each user and optimizes for them to drive the best results.
+以下のベストプラクティスは、動画リワード広告による過去の成功実績に基づき、Unity Ads ネットワークから取りまとめたものです。最大のエンゲージメントを引き出し、できる限り幅広いオーディエンスにリーチするため、これらのベストプラクティスを検討の上で、複数のコンテンツタイプを同時に実行することをおすすめします。そして、一度動画が公開されれば Unity Ads の機械学習アルゴリズムは、どの動画が各ユーザーにとって最もふさわしく、関心を引くものであるかを評価し、最良の結果につながるようにその動画に合わせて最適化するようになってくれます！
 
-### Aim for authenticity  
-Give the user an idea of the real app experience instead of focusing on cutscenes or marketing assets (although a balanced mix of these can be very effective). It helps user retention if the app experience is what was expected after seeing the trailer.
+### 確実性を狙う
+カットシーンやマーケティングアセットに重点を置くのではなく、実際のアプリによるエクスペリエンスのイメージをユーザーに伝えます（ただし、これらをバランスよく組み合わせると非常に効果的な場合もあります）。トレーラーを見た後、アプリでの体験が予想通りであれば、ユーザーリテンションに役立ちます。
 
-### Use eye-catching indicators  
-Adding hand interaction or touch indicators can help  make the content more understandable. Experiment  with different styles (live action hands, animated hands, hot spot indicator etc).
+### 目を引くインジケーターを使用する
+実際に手で操作させたり、タッチインジケーターを加えれば、コンテンツがより理解しやすくすることができます。さまざまなスタイルを試してみましょう（実際に手で操作しているライブアクション、手のアニメーション、注目の場所を示すインジケーターなど）。
 
 ![Nanobit "Hollywood Story"](https://github.com/Applifier/unity-ads/wiki/advertising/NanobitHollywoodStory.png)
 
-### Draw attention with innovation 
-Make your video ad stand out by experimenting with different creatives. For example, showcase a real commentator in the ad or create a fictional character with a memorable and engaging storyline.
+### 革新的なアイデアで注目を集める
+色々なクリエイティブを駆使して実験することで、動画広告をもっと目立たせてみましょう。たとえば、広告内に本物の解説者を登場させたり、架空のキャラクターと覚えやすく魅力的なストーリー展開を作成したりします。
 
 ![Nanobit "Hollywood Story"](https://github.com/Applifier/unity-ads/wiki/advertising/NanobitHollywoodStory2.png)
 
-### Show, don't tell 
-In general, the more you can show instead of tell, the better. However, using text elements can be a very powerful way to make your point quickly and highlight the unique features of your app.
+### 説明せず、見せる
+一般に、説明するのではなく、その分多くを見せる方が大変効果的です。ただし、要点をすばやく明確にし、アプリ独特の機能をハイライトするのに、テキスト要素の使用が非常に強力な手段となることがあります。
 
 ![Seriously "Best Friends"](https://github.com/Applifier/unity-ads/wiki/advertising/SeriouslyBestFriends2.png)
 
-### Test different lengths 
-Shorter videos tend to drive higher engagement and video completion rates. As a best practice, advertisers should keep the length between 10 and 30 seconds. Front load your video with the best content to keep users engaged. To depict more complex gameplay, you might need longer videos, whereas casual apps may require shorter creative. We recommend testing different lengths because they can drive different metrics. For example, while one creative may drive higher video completion rates, the other may drive better lifetime value (LTV). You should iterate on the creative that meets your campaign goals.
+### さまざまな長さをテストする
+動画が短くなるにつれて、エンゲージメントや動画広告の視聴完了率が高くなる傾向があります。ベストプラクティスとして、広告主には、広告の長さを 10 秒から 30 秒になるように努めることをおすすめしています。そして、動画の冒頭に最高のコンテンツを使用して、ユーザーの関心を保ちましょう。より複雑なゲームプレイを描画するには、動画を長くすることが必要になる場合もありますが、カジュアルなアプリであれば手短なクリエイティブで十分な場合もあります。長さによってメトリクスが変わる可能性があるため、さまざまな長さをテストすることをおすすめします。たとえば、あるクリエイティブでは動画広告の視聴完了率を押し上げるものの、一方で別のクリエイティブでは顧客生涯価値（LTV）が促進される、という場合があるのです。キャンペーンの目標に応じたクリエイティブになるように、繰り返し吟味していかなければなりません。
 
-### Create portrait and landscape versions 
-Try to provide a video for both landscape and portrait orientations for each campaign. Repurposing content from one orientation to the other can be tricky though.  Do your best to keep the experience about the same in both orientations.
+### 縦向きと横向きのバージョンを作成する
+キャンペーンごとに、縦向きと横向き両方の動画を用意するようにしてください。ただし、コンテンツを方向を変えて使用するのは難しい場合があります。どちらの方向でも、体験はほぼ同じになるよう最善を尽くしましょう。
 
 ![Seriously "Best Friends"](https://github.com/Applifier/unity-ads/wiki/advertising/SeriouslyBestFriends.png)
 
-### Consider showing a device 
-If you need to show portrait footage in a landscape video or vice versa, embedding the footage on a device screen can be a visually pleasing way to do it, and it also lets you re-frame content in a convincing way. Using devices definitely gives you more design options but sometimes all you need is some full-screen action without any distracting elements. Test to see what works best to showcase your app.
+### デバイスを見せることを検討する
+横向きの動画で縦向きの場面を表示したり、縦向きの動画で横向きの場面を表示したりする必要がある場合、視覚的に美しいのはデバイス画面にその場面を埋め込む方法です。また、この方法を使用すると、コンテンツを確実に再フレーム化できます。デバイスを使用するとデザインオプションは確実に増えますが、気を逸らす要素を取り除いてフルスクリーンでアクションを実行した方が効果的な場合もあります。アプリを紹介するのに最も効果的な方法を検討してみてください。
 
-### Guide the player’s eye 
-Know exactly what you want the user to focus on and animate accordingly.
+### プレイヤーの視線を導く
+ユーザーに注目してほしい部分を正確に把握し、それに応じてアニメーション化します。
 
-### Pace it for clarity and excitement 
-Keep the pacing exciting but make sure players have time to understand the content. Clarity is often the most important element. Focus on one message at a time, and use text elements to support the visuals – don’t mention something that is not currently happening on the screen.
+### 明快さとわくわく感の歩調を合わせる
+わくわくさせるようなペースで進めるとしても、プレイヤーがコンテンツを理解するための時間も必ず作るようにします。わかりやすさは、ほとんどの場合において最も重要な要素です。メッセージ の１つ１つに目を向けて、視覚要素をサポートするテキスト要素を使用します。画面上で現在起こっていること以外には触れないようにしてください。
 
-### Edit to the beat 
-Many users choose to watch trailers without sound but when they do, tightly cutting footage to music helps it hit harder. Use music from the app if possible. Add sound effects for emphasis, but keep them subtle, and preferably use sounds from the app too.
+### ビートに合わせて編集する
+多くのユーザーは音を出さずにトレーラーを視聴することを選ぶものの、その際、音楽に合わせてしっかりと映像をカットすることでより印象的になります。できるかぎり対象のアプリの音楽を使用するようにしましょう。強調用の効果音を追加した場合も、そういったものはわずかに留めておいて、サウンドも可能な限りアプリのモノを使用するようにしましょう。
 
-### Match the soundtrack   
-Try to create a story with the soundtrack that has a beginning, a middle and an end. A cohesive soundtrack works better than just a random song that fades out. Use the soundtrack to set the length of the trailer. 
+### サウンドトラックで合わせてみる
+冒頭部、中間部、エンディングを持つサウンドトラックを使用して物語を作ってみましょう。徐々に音量が小さくなる思いついたままの曲より、まとまりのあるサウンドトラックの方が効果的です。サウンドトラックは、トレーラーの長さの設定にも使用します。
 
-### Show your stars 
-If there are prominent characters or famous actors for example in your app, show them.
+### スターを見せる
+たとえば、アプリに目立ったキャラクターや有名な俳優が登場する場合は、それを見せましょう。
 
-### Localize your content 
-Reach users in their own language. Chinese and Russian are good languages to start experimenting with.
+### コンテンツをローカライズする
+対象のユーザーそれぞれに、ユーザーが使用している言語でリーチするようにしましょう。まずは、中国語やロシア語から試してみることをおすすめします。
 
-### Promote special events 
-Consider creating new trailers showcasing special events, new levels, seasonal events etc.
+### 特別なイベントをプロモーションする
+特別なイベント、新しいレベル、季節イベントなどを紹介する新しいトレーラーの作成を検討してください。
 
-### Hype your launches 
-If there is any kind of hype around your release, show it.
+### 印象的な宣伝文を使用する
+リリースに関して印象的な宣伝文があれば、それを見せましょう。

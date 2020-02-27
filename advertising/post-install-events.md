@@ -1,49 +1,44 @@
-/*  
-Title: Passing post-install events to Unity
-Sort: 8  
-*/
+# インストール後のイベントを Unity に渡す
 
+## 2 次コンバージョンのエンドポイント統合
+イベントパラメーターは、Unity の機械学習アルゴリズムの調整やキャンペーンのパフォーマンス向上に役立ちます。[Audience Pinpointer のキャンペーン](https://unityads.unity3d.com/help/advertising/audience-pinpointer)は、リテンション最適化キャンペーンの場合にはセッションイベントデータを、収益最適化キャンペーンの場合には購入イベントデータが必要となります（詳細は、以下の「**必須となる Audience Pinpointer イベントパラメーター**」セクションをご参照ください）。こういったインストール後におけるイベントコールバックについては、サードパーティーのアトリビューションパートナーを通じて実装します。
 
-## Secondary conversion endpoint integration
-Event parameters help refine Unity’s machine learning algorithm and improve campaign performance. [Audience Pinpointer campaigns](https://unityads.unity3d.com/help/advertising/audience-pinpointer) require session event data for retention optimization campaigns, and purchase event data for revenue optimization campaigns (for more information, see the **Required Audience Pinpointer event parameters** section below). Implement these post-install event callbacks through your third-party attribution partner.
+### 必須となる Audience Pinpointer イベントパラメーターについて
+Audience Pinpointer キャンペーンのイベントクエリには、必ず以下のコンポーネントを含めなければなりません。
 
-### Required Audience Pinpointer event parameters
-You must include the following components with your event query for Audience Pinpointer campaigns.
-
-| **Component** | **Parameter** |
+| **コンポーネント** | **パラメーター** |
 | ------------- | ------------- |
-| Base URL | `https://ads-secondary-conversion.unityads.unity3d.com/v1/events` |
-| User identification | One of the following: <br><br> <ul><li>`ifa={iOS Identifier for advertising in iOS}` (required for ios; also accepts idfa)</li> <li>`aid={Google Play Advertising Identifier}` (required for android)</li> <li>`android_id_md5={md5 hash of lowercase android id}`</li> <li>`gamer_id={Unity Ads gamer id}` (if available)</li></ul> **Note**: Both iOS and Android accept advertising IDs in uppercase or lowercase, but iOS converts to uppercase, while Android converts to lowercase. |
-| Ad tracking setting | <code>tracking_enabled={1&#124;0}</code> or <code>tracking_limited={1&#124;0}</code> |
-| Campaign ID |`campaign_id={Unity Ads campaign ID}`  |
-| Game identification | `game_id={Unity Ads Game ID}` (required; locate this on the main page of the [advertising dashboard](https://acquire.dashboard.unity3d.com), listed under your game’s title) <br><br> Plus one of the following: <br><br> <ul><li><code>platform={ios&#124;android}&store_id={itunes id&#124;googleplay id}</code></li> <li><code>platform={ios&#124;android}&bundle_id={bundle id}</code></li> <li><code>platform={ios&#124;android}&project_id={Unity Project ID}</code></li></ul> Accepted values for iOS include `ios`, `itunes`, `iOS`, and `iTunes`. <br><br> Accepted values for iOS include `android`, `google`, `Android`, `Google`, `gplay`, and `GooglePlay`. |
-| Original install timestamp | `install_ts={unix time in seconds or milliseconds}` |
-| Event identification | Identify which event was triggered by the user: <br><br> `event={event name}`, where the event name is one of the following: <ul><li>`session` (user started a gameplay session; **required** for retention optimization campaigns)</li> <li>`purchase` (user purchased something via IAP) and `value={amount}&currency={currency}` (both **required** for revenue optimization campaigns. Amount must be in decimal point, for example `1.23`)</li></ul> |
-| Original conversion attributed? | Indicate whether the original conversion of this user has been attributed to this network or not: <br><br> `was_conversion_attributed=1` |
+| ベース URL | `https://ads-secondary-conversion.unityads.unity3d.com/v1/events` |
+| ユーザー ID | 以下のうち、いずれか一つ： <br><br> <ul><li>`ifa={iOS Identifier for advertising in iOS}`（iOS の場合は必須。IDFA も可）</li> <li>`aid={Google Play Advertising Identifier}`（Android の場合は必須）</li> <li>`android_id_md5={md5 hash of lowercase android id}`</li> <li>`gamer_id={Unity Ads gamer id}`（使用可能な場合）</li></ul> **注**：iOS と Android のどちらも大文字または小文字に関係なく広告 ID を使用できますが、iOS では大文字に、Android では小文字に変換されます。 |
+| 広告トラッキングの設定 | <code>tracking_enabled={1&#124;0}</code> または <code>tracking_limited={1&#124;0}</code> |
+| ゲーム ID | `game_id={Unity Ads Game ID}`（必須。[広告ダッシュボード](https://acquire.dashboard.unity3d.com)のメインページでゲームのタイトルの下に掲載されます）<br><br> さらに、以下のいずれか：<br><br> <ul><li><code>platform={ios&#124;android}&store_id={itunes id&#124;googleplay id}</code></li> <li><code>platform={ios&#124;android}&bundle_id={bundle id}</code></li> <li><code>platform={ios&#124;android}&project_id={Unity Project ID}</code></li></ul> iOS での許容値：`ios`、`itunes`、`iOS`、`iTunes`。<br><br>Android での許容値：`android`、`google`、`Android`、`Google`、`gplay`、`GooglePlay`。 |
+| 最初のインストールのタイムスタンプ | `install_ts={unix time in seconds or milliseconds}` |
+| イベント ID | ユーザーによってトリガーされたイベントを特定します。<br><br> `event={event name}`。この場合、イベント名は次のいずれかになります。<ul><li>`session`（ユーザーがゲームプレイセッションを開始したことを意味します。リテンション最適化キャンペーンの場合は**必須**）</li> <li>`purchase`（ユーザーが IAP を利用して何かを購入したことを意味します）および `value={amount}&currency={currency}`（収益最適化キャンペーンの場合、いずれも**必須**。金額は `1.23` のように小数点で指定します）</li></ul> |
+| 元のコンバージョンがアトリビュートされるか | このユーザーの元のコンバージョンがこのネットワークにアトリビュートされているかどうかを示します。<br><br> `was_conversion_attributed=1` |
 
-### Optional event parameters
-Include the following optional components with your event query to help improve campaign performance.
+### オプションのイベントパラメーター
+イベントクエリに以下のオプションコンポーネントを含めると、キャンペーンのパフォーマンスの改善に役立ちます。
 
-| **Component** | **Parameter** |
+| **コンポーネント** | **パラメーター** |
 | ------------- | ------------- |
-| Timestamp | `ts={unix time in seconds or milliseconds}` <br><br> When the event happened. By default, the event happened at (or near) the time it was fired to the endpoint. |
-| Event identification | If the event is not a session or purchase event: <br><br> `event={event name}`, where the event name is one of the following: <ul><li>`registration` (user registered to the app)</li> <li>`spent_credits` (user spent virtual currency to buy in-game items), along with `value={how many credits}` (optional) and `type={what type credits}` (optional)</li> <li>`invite` (user invited friends to the game)</li> <li>`share` (user shared the game with friends)</li> <li>`level_complete` (user completed a level), along with `value={level name}` (optional)</li> <li>`tutorial_complete` (user completed the tutorial)</li> <li>`achievement_unlocked` (user unlocked an achievement)</li> <li>`custom` (a custom event), along with `custom_event={custom_event_name}` and `value={value}&type={type}` (optional)</li></ul> |
-| Test mode | `test=1` <br><br> This is a test event being fired to the service. It does not count as a real event from end users. |
-| Tracking partner | `tracking_partner={tracking service name or other string to identify attribution provider}` |
-| App name | `app_name=Game+Name` |
-| Advertiser name | `advertiser_name=Advertiser+Name+In+Here` |
-| Original impression timestamp | `impression_ts=1234567890` <br><br> Formatted as a Unix timestamp. |
-| Original click timestamp | `click_ts=1234567890` <br><br> Formatted as a Unix timestamp. |
-| IP address | `ip=123.456.78.90` |
-| Ad network | `ad_network=UnityAds` |
-| Country | `country=GB` |
-| App version | `app_version=1.2.3` |
-| Device type | Device model string: <br><br> `device_type=iPhone6,2` <br><br> or <br><br> `device_type=samsung+GT-S7582` | 
-| OS version | `os_version=9.3.4` |
-| Language | `language=en_US` or `language=en` |
+| タイムスタンプ | `ts={unix time in seconds or milliseconds}` <br><br> イベントが発生した時刻。デフォルトでは、イベントはエンドポイントに送信された時刻（またはそれに近い時刻）に発生します。 |
+| イベント ID | イベントがセッションイベントまたは購入イベントではない場合：<br><br> `event={event name}`。この場合、イベント名は次のいずれかになります。<ul><li>`registration`（ユーザーがアプリに登録されたことを意味します）</li> <li>`spent_credits`（ユーザーがゲーム内通貨を使用してゲーム内アイテムを購入したことを意味します）および `value={how many credits}`（オプション）と `type={what type credits}`（オプション）</li> <li>`invite`（ユーザーがゲームに友達を招待したことを意味します）</li> <li>`share`（ユーザーがゲームを友達と共有したことを意味します）</li> <li>`level_complete`（ユーザーがステージを完了したことを意味します）および `value={level name}`（オプション）</li> <li>`tutorial_complete`（ユーザーがチュートリアルを完了したことを意味します）</li> <li>`achievement_unlocked`（ユーザーが実績を解除したことを意味します）</li> <li>`custom`（カスタムイベント）および `custom_event={custom_event_name}` と `value={value}&type={type}`（オプション）</li></ul> |
+| テストモード | `test=1` <br><br> これはサービスに送信されるテストイベントです。エンドユーザーからの実際のイベントとはみなされません。 |
+| トラッキングパートナー | `tracking_partner={tracking service name or other string to identify attribution provider}` |
+| アプリ名 | `app_name=Game+Name` |
+| 広告主名 | `advertiser_name=Advertiser+Name+In+Here` |
+| 最初のインプレッションのタイムスタンプ | `impression_ts=1234567890` <br><br> Unix タイムスタンプ形式です。 |
+| 最初のクリックのタイムスタンプ | `click_ts=1234567890` <br><br> Unix タイムスタンプ形式です。 |
+| IP アドレス | `ip=123.456.78.90` |
+| 広告ネットワーク | `ad_network=UnityAds` |
+| 国 | `country=GB` |
+| アプリバージョン | `app_version=1.2.3` |
+| デバイスタイプ | デバイスモデルを表す文字列：<br><br> `device_type=iPhone6,2` <br><br> または <br><br> `device_type=samsung+GT-S7582` | 
+| OS バージョン | `os_version=9.3.4` |
+| 言語 | `language=en_US`  または `language=en` |
 
-#### Session event example
-`https://ads-secondary-conversion.unityads.unity3d.com/v1/events?ifa=AE06DF78-CA5A-46C3-BD44-1D3B6AA4D6E9&tracking_enabled=1&campaign_id=546b9257365339e0031572bd&game_id=UNITY_ADS_GAME_ID&platform=ios&store_id=123456789&event=session&ts=1466637860812&install_ts=1466637800175&was_conversion_attributed=1`
+#### セッションイベントの例
+`https://ads-secondary-conversion.unityads.unity3d.com/v1/events?ifa=AE06DF78-CA5A-46C3-BD44-1D3B6AA4D6E9&tracking_enabled=1&game_id=UNITY_ADS_GAME_ID&platform=ios&store_id=123456789&event=session&ts=1466637860812&install_ts=1466637800175&was_conversion_attributed=1`
 
-#### Purchase event example
-`https://ads-secondary-conversion.unityads.unity3d.com/v1/events?ifa=AE06DF78-CA5A-46C3-BD44-1D3B6AA4D6E9&tracking_enabled=1&campaign_id=546b9257365339e0031572bd&game_id=UNITY_ADS_GAME_ID&platform=ios&store_id=123456789&event=purchase&value=1.0&currency=USD&ts=1466637860812&install_ts=1466637800175&was_conversion_attributed=1`
+#### 購入イベントの例
+`https://ads-secondary-conversion.unityads.unity3d.com/v1/events?ifa=AE06DF78-CA5A-46C3-BD44-1D3B6AA4D6E9&tracking_enabled=1&game_id=UNITY_ADS_GAME_ID&platform=ios&store_id=123456789&event=purchase&value=1.0&currency=USD&ts=1466637860812&install_ts=1466637800175&was_conversion_attributed=1`

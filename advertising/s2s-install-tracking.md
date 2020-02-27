@@ -1,145 +1,146 @@
-/*  
-Title: Server-to-Server (S2S) Install Tracking  
-Sort: 7 
-*/
+# サーバー間（S2S）のインストールトラッキング
 
-> **NOTE:**
-> A 3rd party or in-house attribution service provider is needed to correctly run campaigns in Unity Ads.
->
->
+**注：**
+Unity Ads でキャンペーンを正常に実行するには、サードパーティまたは自社のアトリビューションサービスのプロバイダーが必要です。
 
-To help launch CPI campaigns in Unity Ads, we allow developers to send install tracking information via a server-to-server integration, so the advertised applications do not need to be updated to include install tracking specifically for Unity Ads. This document instructs you to integrate a third party install tracking service or your own application servers to notify Unity Ads of new installs in your iOS and Android games.
+Unity Ads では、CPI キャンペーンの立ち上げを支援するため、開発者がサーバー間の統合を通じてインストールトラッキング情報を送信できるようにしています。そのため、宣伝対象のアプリケーションを更新して Unity Ads 専用のインストールトラッキングを組み込む必要がありません。このドキュメントでは、サードパーティのインストールトラッキングサービスまたは自前のアプリケーションサーバーを統合して、iOS と Android ゲームが新たにインストールされたら Unity Ads に通知する方法を説明します。
 
-### Winner-only Transmission Install Tracking
-If you already use an external mobile install tracking service, such as [Kochava][4] (a preferred Unity [Asset store partner](https://assetstore.unity.com/packages/add-ons/services/analytics/kochava-attribution-analytics-130522)), [AppsFlyer][10], [Adjust][11], or [Branch](https://branch.io) (formerly Tune), you can easily configure a Tracking URL in Unity Ads to notify your install tracking service the views (or clicks) and then configure an Unity Ads Postback URL in your install tracking service to notify Unity Ads about the install conversions.
+### ウィナーオンリートランスミッション（Winner-only Transmission）でのインストールトラッキング
+すでに、[Kochava][4]（推奨される Unity [アセットストアパートナー](https://assetstore.unity.com/packages/add-ons/services/analytics/kochava-attribution-analytics-130522)）、[AppsFlyer][10]、[Adjust][11]、[Tune 社の Mobile App Tracking][5] など、外部のモバイルインストールトラッキングサービスを利用している場合は Unity Ads のトラッキング URL で簡単に通知設定をすることができます。通知については、インストールトラッキングサービスのビュー（もしくはインストールトラッキングサービスのクリック）の通知を行うように、インストールコンバージョンについて Unity Ads へ通知するようにご利用のインストールトラッキングサービスで、Unity Ads ポストバック URLを設定すれば可能です。
 
-### Tracking URL
-The [Unity Ads Admin Panel][2] lets you define a Custom Tracking URL for your campaigns. This URL reports the user’s identification at impressions (or clicks) of the campaign to your install tracking service. This information is then used by the service to attribute any subsequent installs to the correct ad network and make a callback to that network with the proper user details.
+### トラッキング URL
+[Unity Ads 管理パネル][2]を使ってキャンペーン用のカスタムトラッキング URL を定義できます。この URL はキャンペーンのインプレッション（またはクリック）時にユーザーの識別情報をインストールトラッキングサービスにレポートします。サービスはこの情報を使用して、その後のインストールを適切な広告ネットワークに帰属させ、そのネットワークに当該ユーザーの詳細をコールバックします。
 
-#### Dynamic Custom Tracking URL Tokens
-The following dynamically replaced tokens are available in the Tracking URL:
+#### 動的カスタムトラッキング URL トークン
+トラッキング URL では、以下の動的置換トークンを利用できます。
 
-|Token|Description|
+|トークン|説明|
 |-----|-----------|
-|`{ifa}` (on iOS)|iOS [Identifier for Advertising (IDFA)][6] in plain text in its original (upper case) form: "33EB7AE0-2950-4A69-B290-88038EB4324D".|
-|`{ifa}` (on Android)|[Google Advertising ID][7] in its original (lower case) form: "b7cd3f27-8064-44b6-b9f6-a7657a5f399d4". This will replace the Android ID as the primary identification method on Android. During the transition phase, both identifiers need to be run in parallel.|
-|`{ifa_md5}` (on iOS)|iOS [Identifier for Advertising (IDFA)][6] in md5 hashed form, hashed from upper case form: "DE7A778EA2B8D2BCA909A860EC705090".|
-|`{ifa_md5}` (on Android)|[Google Advertising ID][7] in md5 hashed form, hashed from (lower case) form: "53E2A8B25482634D1EE14245330AF063".|
-|`{android_id_md5}`|MD5 hashed [Android ID][8] of the Android devices. This should only be used when the Google Advertising ID {ifa} is not available (when Google Play Services is not installed on the Android device). Only in MD5 hashed. For example: MD5 ("dc57ba135d7521d8") = "5e0572516f9657268ae0a7ef4f7a5bd1"|
-|`{ip}`|IP number of the user in the format “123.123.123.123″. This is provided as informational purposes only – not suitable for user identification in install tracking.|
-|`{country_code}`|User’s ISO 3166-1 alpha-2 country code in lower case (note: gb for the United Kingdom of Great Britain and Northern Ireland.)|
-|`{campaign_id}`|Unity Ads campaign ID, for example "546b9257365339e0031572bd"|
-|`{campaign_name}`|Unity Ads campaign name|
-|`{game_id}`|Unity Ads gameId of the advertised game, for example "11004"|
-|`{source_game_id}`|Unity Ads gameId of the publisher game where the user is seeing the ad, for example "11017"|
-|`{os}`| Operating system of the device, for example: "9.2.1" (iOS), "4.4.0" (Android)|
-|`{device_type}`| Device type, for example: "iPad4,1", "motorola XT1254", "samsung SM-G900F"|
-|`{creative_pack}`| Name of the creative pack, for example "Video Creatives Pack - EN - 15s"|
-|`{creative_pack_id}`| Unique identifier for the creative pack, for example “5beafbce74ed83001acb258c”.|
-|`{language}`| Device language, for example: "en-GB"|
-|`{user_agent}`| Device user agent, for example: "Mozilla/5.0 (iPhone; CPU iPhone OS 9_3_5 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Mobile/13G36" (iOS), "Mozilla/5.0 (Linux; Android 6.0.1; SM-G920V Build/MMB29K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.98 Mobile Safari/537.36" (Android) |
-|`{device_make}`| Device maker, for example: "Apple" (iOS), "samsung" (Android)|
-|`{device_model}`| Device model, for example: "iPhone7,2" (iOS), "SM-G900F" (Android) |
+|`{ifa}`（iOS の場合）|iOS の[広告識別子（IDFA）][6]。平文では、"33EB7AE0-2950-4A69-B290-88038EB4324D" のように、オリジナルの（大文字）形式で表されます。|
+|`{ifa}`（Android の場合）|[Google Advertising ID][7]。"b7cd3f27-8064-44b6-b9f6-a7657a5f399d4" のように、オリジナルの（小文字の）形式で表されます。これは将来、Android ID に置き換わり、Android における主要な識別手段となります。移行期間中は、両方の識別子を併用する必要があります。|
+|`{ifa_md5}`（iOS の場合）|iOS の[広告識別子（IDFA）][6]の md5 ハッシュ形式。"DE7A778EA2B8D2BCA909A860EC705090\ のように、大文字形式からハッシュされます。|
+|`{ifa_md5}`（Android の場合）|[Google Advertising ID][7] の md5 ハッシュ形式。"53E2A8B25482634D1EE14245330AF063" のように、小文字形式からハッシュされます。|
+|`{android_id_md5}`|Android デバイスの MD5 ハッシュされた [Android ID][8]。これは、Google Advertising ID {ifa} が使用できない場合（Google Play サービスが Android デバイスにインストールされていない場合）にのみ使用してください。MD5 ハッシュされた状態でのみ渡すことができます。例：MD5 ("dc57ba135d7521d8") = "5e0572516f9657268ae0a7ef4f7a5bd1"|
+|`{ip}`|「123.123.123.123」という形式のユーザーの IP アドレス。これは情報提供の目的でのみ提供されるものです。インストールトラッキングにおけるユーザー識別には適していません。|
+|`{country_code}`|ユーザーの ISO 3166-1 alpha-2 国コードで、小文字で表します（注：英国（グレートブリテンおよび北アイルランド連合王国）は gb で表します）。|
+|`{campaign_id}`|Unity Ads キャンペーン ID。例："546b9257365339e0031572bd"|
+|`{campaign_name}`|Unity Ads キャンペーン名|
+|`{game_id}`|宣伝対象のゲームの Unity Ads ゲーム ID。例："11004"|
+|`{source_game_id}`|パブリッシャーがユーザーに広告を見せるゲームの Unity Ads ゲーム ID。例："11017"|
+|`{os}`| デバイスのオペレーティングシステム。例："9.2.1"（iOS）、"4.4.0"（Android）|
+|`{device_type}`| デバイスタイプ。例："iPad4,1"、"motorola XT1254"、"samsung SM-G900F"|
+|`{creative_pack}`| クリエイティブパックの名前。例："Video Creatives Pack - EN - 15s"|
+|`{creative_pack_id}`| クリエイティブパックの一意識別子。例：“5beafbce74ed83001acb258c”|
+|`{language}`| デバイスの言語。例："en-GB"|
+|`{user_agent}`| デバイスユーザーのエージェント。例："Mozilla/5.0 (iPhone; CPU iPhone OS 9_3_5 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Mobile/13G36"（iOS）、"Mozilla/5.0 (Linux; Android 6.0.1; SM-G920V Build/MMB29K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.98 Mobile Safari/537.36"（Android） |
+|`{device_make}`| デバイスのメーカー。例："Apple"（iOS）、"samsung"（Android）|
+|`{device_model}`| デバイスモデル。例："iPhone7,2"（iOS）、"SM-G900F"（Android） |
 |`{cpi}`| Cost per install in $US for example: 2.85  |
-|`{video_orientation}`| Returns orientation of the creative that was shown: "portrait" or "landscape. Note: Only available on Unity Ads SDK 2.0 or above  |
-|`{screen_size}`| Only available on Android devices. Returns the screen size based on the targeting available in the advertising dashboard: small, normal, large or xlarge  |
-|`{screen_density}`| Only available on Android devices. Returns the screen density based on the targeting available in the advertising dashboard: ldpi, mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi  |
+|`{video_orientation}`| 表示されたクリエイティブの向き（"portrait" または "landscape）を返します。注：Unity Ads SDK 2.0 以降でのみ利用可  |
+|`{screen_size}`| Android デバイスでのみ利用可。広告ダッシュボードで利用できるターゲットを基にスクリーンのサイズ（small、normal、large、または xlarge）を返します。  |
+|`{screen_density}`| Android デバイスでのみ利用可。広告ダッシュボードで利用できるターゲットを基にスクリーンの密度（ldpi、mdpi、hdpi、xhdpi、xxhdpi、xxxhdpi）を返します。  |
 
 
 
-> **IMPORTANT**
+> **重要**
 >
-> Make sure **ALL** your tracking URLs comply with the following requirements, **otherwise the attribution will not work correctly**:
+> **すべて**のトラッキング URL が以下の要件に準拠していることを確認してください。**準拠していない場合、アトリビューションが正しく機能しません**。
 >
-> * URL and any redirection uses **HTTPS**
-> * URL contains at least the **{ifa}** dynamic custom token
-> * HTTP Redirections should be done via <a href="https://www.w3.org/Protocols/HTTP/HTRESP.html" target="_blank">HTTP 3XX codes</a> and not via HTML/Javascript
-> * URL does not redirect to the App Store or Google Play 
+> * URL とすべてのリダイレクトで **HTTPS** が使用されていること
+> * URL に少なくとも **{ifa}** の動的カスタムトークンが含まれていること
+> * HTTP リダイレクトが、HTML/Javascript ではなく <a href="https://www.w3.org/Protocols/HTTP/HTRESP.html" target="_blank">HTTP 3XX コード</a>を使用して行われていること
+> * URL が App Store または Google Play にリダイレクトしないこと
 > 
-> If you are using a tracking provider that does not support HTTPS, please contact us at adops-support@unity3d.com and we will help you. 
+> HTTPS をサポートしていないトラッキングプロバイダーを使用している場合は、adops-support@unity3d.com までご連絡ください。サポートいたします。
 
-For example for an AppsFlyer Tracking URL:
+たとえば、次の AppsFlyer のトラッキング URL を見てみましょう。
 
 ```
 https://app.appsflyer.com/id1063631875?idfa={ifa}&c={campaign_name}&af_sub2={source_game_id}&redirect=false
 ```
-will appear as:
+これは次のように表されます。
 
 ```
 https://app.appsflyer.com/id1063631875?idfa=9C528B70-E96D-4590-8766-2A40ED2B3573&c=Unity_Android_USA_Target&af_sub2=33333&redirect=false
 ```
 
-#### Server responses to Impressions or Clicks
-The Tracking URL can be fired either from an impression (i.e. when the user watched the campaign) or a click (when the user clicks the download link at the end screen after the video has ended). **In both cases the URL should not redirect to the Apple App Store or Google play and the server should respond with an HTTP 200 OK.** UnityAds SDK will load the respective store page in an app sheet to avoid directing the player outside of the game currently being player.
+#### サーバーがインプレッションまたはクリックに反応する
+トラッキング URL は、インプレッション（ユーザーがキャンペーンを見たとき）またはクリック（ユーザーが動画再生終了時に表示されるダウンロードリンクをクリックしたとき）のどちらの時点でも起動させることができます。**いずれの場合でも、この URL が Apple App Store または Google Play にリダイレクトされることはなく、サーバーは HTTP 200 OK で応答を返します。**UnityAds SDK は、それぞれのストアページをアプリシートにロードして、現在プレイ中のゲームの妨げにならないようにします。
 
-### Postback URL Request
-Reporting the converted users, i.e. the new installs of the campaign is done via a Postback URL. The installs can be reported with HTTP GET requests. The URL iOS is:
+### ポストバック URL リクエスト
+ユーザーのコンバージョン、つまりキャンペンで新しいインストールがあったことのレポートは、ポストバック URL を通して行われます。インストールは HTTP GET リクエストでレポートできます。この URL は、iOS の場合、次のようになります。
 ```
 https://postback.unityads.unity3d.com/games/[GAME_ID]/install?advertisingTrackingId=[YOUR_MACRO_FOR_IDFA]
 ```
-and in Android:
+Android の場合は次のようになります。
 ```
 https://postback.unityads.unity3d.com/games/[GAME_ID]/install?advertisingTrackingId=[YOUR_MACRO_FOR_GOOGLE_AD_ID]
 ```
-where `GAME_ID` is your Unity Ads Game ID. You can find this ID by logging into the [Unity Ads Admin Panel][2] and selecting Campaigns under ACQUIRE menu and looking at the Game list on the page. Note that, **the iTunes ID or Google Play ID of your game should not be used in the place of the Unity Ads Game ID currently**.
+ここでは、`GAME_ID` に実際の Unity Ads ゲーム ID が入ります。この ID を調べるには、[Unity Ads 管理パネル][2]にログインし、「ACQUIRE」メニューの下でキャンペーンを選択し、ページのゲームリストを参照します。**現時点では、Unity Ads ゲーム ID の代わりに自作のゲームの iTunes ID または Google Play ID を使うことはできない**ことにご注意ください。
 
-> Note: For existing users, the legacy **impact.applifier.com** domain will continue working in parallel with the new **postback.unityads.unity3d.com** domain, but we encourage you to migrate to the new one. 
+> 注：既存ユーザーの場合、引き続き旧 **impact.applifier.com** ドメインを新しい **postback.unityads.unity3d.com** ドメインと並行してご利用いただけますが、新しいドメインに移行することをおすすめします。
 
-#### Postback URL Parameters
-The following identification parameters must be relayed in the Postback URL request. The supported parameters are:
+#### ポストバック URL パラメーター
+ポストバック URL リクエストでは、以下の識別パラメーターを引き渡す必要があります。サポートされているパラメーターは以下のとおりです。
 
-|Key|Description|
+|キー|説明|
 |---|-----------|
-|`advertisingTrackingId` (on iOS)|[Identifier for Advertising (IDFA)][6] in the UPPERCASE form: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX". Compulsory for all installs (either raw form or md5 must be used).|
-|`advertisingTrackingIdMD5` (on iOS)|[Identifier for Advertising (IDFA)][6] in md5 hashed form, hashed from lowercase form. Compulsory for all installs  (either raw form or md5 must be used).|
-|`advertisingTrackingId` (on Android)|[Google Advertising ID][7] in the lowercase form: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx". Compulsory for all installs whenever available  (either raw form or md5 must be used).|
-|`advertisingTrackingIdMD5` (on Android)|[Google Advertising ID][7] in md5 hashed form, hashed from lowercase form. Compulsory for all installs whenever available  (either raw form or md5 must be used).|
-| `gamerId`| Unique Unity Ads identifier used for attributing users that has Limited Ad Tracking (LAT) ON, where the value of the advertising identifier is 00000000-0000-0000-0000-000000000000. GamerId form: 58c116080dbe250047a2a398 **Mandatory when attributing iOS fingerprinted users** |
-|`rawAndroidId`| [Android ID][8] (from its original lower case form). **Not recommended**. This parameter is not needed if the Android device has correctly integrated Google Play Services and has Google Play installed. It is compulsory for all Android installs which don't have Google Advertising ID (Devices that don't have Google Play Services and related integrated)|
-|`androidId`| [Android ID][8] (an MD5 hash from its original form). **Not recommended**. This parameter is not needed if the Android device has correctly integrated Google Play Services and has Google Play installed. It is compulsory for all Android installs which don't have Google Advertising ID (Devices that don't have Google Play Services and related integrated)|
-|`attributed`|Flag (1 or 0) denoting whether this install is attributed to Unity Ads and can be charged. The default is attributed=1. With attributed=0, the install will only be marked to the player and will not be charged. Note: this parameter should only used if using Blanket Transmission, i.e. all installs are sent instead of just attributed.|
+|`advertisingTrackingId`（iOS の場合）|[広告識別子（IDFA）][6]。大文字の "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" 形式で表されます。すべてのインストールに必須です（raw 形式または md5 を使用してください）。|
+|`advertisingTrackingIdMD5`（iOS の場合）|[広告識別子（IDFA）][6]の md5 ハッシュ形式。小文字形式からハッシュされます。すべてのインストールに必須です（raw 形式または md5 を使用してください）。|
+|`advertisingTrackingId`（Android の場合）|[Google Advertising ID][7]。小文字の "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx" 形式で表されます。利用できる場合は、すべてのインストールに必須です（raw 形式または md5 を使用してください）。|
+|`advertisingTrackingIdMD5`（Android の場合）|[Google Advertising ID][7] の md5 ハッシュ形式。小文字形式からハッシュされます。利用できる場合は、すべてのインストールに必須です（raw 形式または md5 を使用してください）。|
+| `gamerId`| Limited Ad Tracking（LAT）がオンになっているユーザーをアトリビュートするのに使用される一意の Unity Ads 識別子。この場合、広告識別子の値は 00000000-0000-0000-0000-000000000000 になります。GamerId 形式：58c116080dbe250047a2a398。**iOS のフィンガープリントに基づくユーザーをアトリビュートする場合は必須** |
+|`rawAndroidId`| [Android ID][8]（元の小文字形式）。**非推奨**です。このパラメーターは、Android デバイスに正しく Google Play サービスが統合され、Google Play がインストールされている場合は不要です。Google Advertising ID を持たない Android インストール（Google Play サービスや関連項目が統合されていないデバイス）では必須です。|
+|`androidId`| [Android ID][8]（元の形式からの MD5 ハッシュ）。**非推奨**です。このパラメーターは、Android デバイスに正しく Google Play サービスが統合され、Google Play がインストールされている場合は不要です。Google Advertising ID を持たない Android インストール（Google Play サービスや関連項目が統合されていないデバイス）では必須です。|
+|`attributed`|このインストールが Unity Ads に帰属していて、課金対象になるかどうかを示すフラグ（1 または 0）。デフォルトでは attributed =1 です。attributed=0 の場合、インストールはプレイヤーにのみマークされますが、課金対象にはなりません。注：このパラメーターはブランケットトランスミッション方式（帰属するものだけでなく、すべてのインストールを送信する）場合のみ使用してください。|
 
-### Postback URL Response Format
-Responses from Unity Ads' install tracking server are output as JSON. If the message was received successfully, the server will respond with a *status* field, with the value of *ok*. The server also always outputs it’s HTTP response code.
+### ポストバック URL 応答フォーマット
+Unity Ads のインストールトラッキングサーバーからの応答は JSON として出力されます。メッセージを正常に受信した場合、このサーバーは *status* フィールドに「*ok*」の値を入れて返します。また、このサーバーは常に HTTP レスポンスコードを出力します。
 
-The response includes a parameter `"install":true` if the postback initiated a successful conversion, i.e. a chargeable install. If this was not a valid conversion, for instance, the user had already installed the game or the lookback window has passed, the response will read `"install":false`.
+ポストバックによってコンバージョンが成功した場合、つまり課金対象となるインストールが生じた場合、レスポンスにはパラメーター `"install":true` が含まれます。これが有効なコンバージョンではなかった場合（たとえば、ユーザーがすでにそのゲームをインストール済みの場合や遡及期間が経過していた場合）、レスポンスは `"install":false` となります。
 
-In addition, in case the conversion was successful the source game id is displayed in a sourceGame parameter. Advertiser can use this parameter to block certain source games or publishers based on the quality of traffic they produce. If the conversion was not successful, the sourceGame parameter is omitted.
+さらに、コンバージョンが成功した場合には、ソースゲーム ID が sourceGame パラメーターに表示されます。広告主はこのパラメーターを使用して、特定のソースゲームやパブリッシャーを、生成するトラフィックの質に基づいてブロックできます。コンバージョンが成功しなかった場合は、sourceGame パラメーターが省略されます。
 
-Example:
+例：
 ```
 {"install":true,"sourceGame":"11007","responseCode":200,"status":"ok"}
 ```
-If the *status* field is not present, any available errors are available in the field error.
+*status* フィールドが存在しない場合は、エラーが発生するとエラーフィールドに表示されます。
 
-> Note: the status code does not indicate whether this postback call was actually recorded as a chargeable install in the Unity Ads. It onlys states that the message was successfully received and processed. For the chargeable install, use the "install":true instead.
+> 注：このステータスコードは、当該ポストバック呼び出しが課金対象のインストールとして Unity Ads に実際に記録されたのかどうか、その如何を示すものではありません。あくまでメッセージの受信と処理に成功したことで示すだけです。課金対象のインストールについては、代わりに "install":true を使用するようにしてください。
 
-### Instructions for 3rd party install tracking services
+### サードパーティのインストールトラッキングサービス向けインストラクション
+
 
 #### AppsFlyer
-[AppsFlyer][10] documentation:
-- <a href="https://support.appsflyer.com" target="_blank">AppsFlyer support</a>
-- <a href="https://support.appsflyer.com/hc/en-us/articles/208005086-Unity-Ads-campaign-configuration" target="_blank">UnityAds (formerly Applifier) integration</a>
+[AppsFlyer][10] に関するドキュメント：
+- <a href="https://support.appsflyer.com" target="_blank">AppsFlyer ヘルプセンター</a>
+- <a href="https://support.appsflyer.com/hc/en-us/sections/201695093-AppsFlyer-Ad-Network-Integration" target="_blank">UnityAds（旧 Applifier）統合</a>
+
 
 #### Adjust
-[Adjust][11] documentation:
-- <a href="https://docs.adjust.com/en/tracker-generation/" target="_blank">Adjust tracker generation</a>
-- <a href="https://docs.adjust.com/en/special-partners/unity-ads/" target="_blank">UnityAds integration</a>
+[Adjust][11] に関するドキュメント：
+- <a href="https://docs.adjust.com/en/tracker-generation/" target="_blank">Adjust トラッカーの生成</a>
+- <a href="https://docs.adjust.com/en/special-partners/unity-ads/" target="_blank">Unity Ads の組み込み</a>
 
-#### Branch (formerly Tune)
-[Branch](https://branch.io) documentation:
-- [Unity install tracking guide](https://docs.branch.io/deep-linked-ads/unity-mobile-tracking/)
+
+#### Tune（旧 HasOffers）提供の MobileAppTracking
+[MAT][5] に関するドキュメント：
+- <a href="https://help.tune.com/marketing-console/setting-up-an-integrated-advertising-partner/" target="_blank">統合広告パートナーの設定</a>
+- <a href="https://help.tune.com/marketing-console/attribution-analytics-getting-started-guide/" target="_blank">TUNE スターティングガイド</a>
+
 
 #### Kochava
-[Kochava][12] documentation:
-- <a href="https://support.kochava.com" target="_blank">Kochava support</a>
-- <a href="https://support.kochava.com/campaign-management/create-an-install-campaign" target="_blank">Create an install campaign</a>
+[Kochava][12] に関するドキュメント：
+- <a href="https://support.kochava.com" target="_blank">Kochava サポート</a>
+- <a href="https://support.kochava.com/campaign-management/create-an-install-campaign" target="_blank">インストールキャンペーンの作成</a>
 
 
 [1]: https://zencoder.com/en/formats
 [2]: https://unityads.unity3d.com/admin
 [3]: https://www.hasoffers.com/
 [4]: https://www.kochava.com/unity/
+[5]: https://www.tune.com/
 [6]: https://developer.apple.com/library/ios/#documentation/AdSupport/Reference/ASIdentifierManager_Ref/ASIdentifierManager.html
 [7]: https://developer.android.com/google/play-services/id.html
 [8]: https://developer.android.com/reference/android/provider/Settings.Secure.html#ANDROID_ID

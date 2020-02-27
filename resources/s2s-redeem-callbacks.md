@@ -1,21 +1,18 @@
-/*
-Title: Server-to-server redeem callbacks  
-Sort: 4
-*/
+# サーバー間のアイテム授受コールバック
 
-![S2S callback illustration](https://github.com/Applifier/unity-ads/wiki/resources/s2sIllustration.png)
+![S2S コールバックの図](https://github.com/Applifier/unity-ads/wiki/resources/s2sIllustration.png)
 
-Server-to-server callbacks are sent to your server when a user has watched an ad. You can use these callbacks to reward players with virtual goods and to e.g. detect and prevent cheating.
+サーバー間のコールバックは、ユーザーが広告の視聴を終えたときにあなたのサーバーに送信されます。これらのコールバックを使用すると、プレイヤーに報酬として仮想アイテムを与えたり、たとえばチートを検出して防いだりできます。
 
-Note: By default the server-to-server redeem callbacks are not available. If you want to enable them for your game, please [contact our support](mailto:unityads-support@unity3d.com). Provide your game ID(s) and their respective callback URL(s) in the message. Then we'll send you a secret hash used to sign and validate the callbacks.
+注：デフォルトでは、サーバー間のアイテム授受コールバックは利用できません。ゲームでこのコールバックを有効にするには、[サポートにお問い合わせ](mailto:ads-support@unity3d.co.jp)ください。メッセージにはゲーム ID とそれぞれのコールバック URL を記入してください。その後、コールバックの署名と検証に使用する秘密ハッシュをお送りします。
 
-After your player has completed the video view, the Unity Ads server will send a signed callback to the URL you've specified. This is done before the actual end of the video, so that the awarding cycle can be completed before user comes back to the game. Show the reward notification after the ad view is finished. This is to avoid any distraction for the user until the video has actually ended.
+プレイヤーが動画の視聴を完了すると、Unity Ads サーバーから、指定した URL に署名付きコールバックが送信されます。これは動画が実際に終了する前に行われるため、授与サイクルは、ユーザーがゲームに復帰する前に完了します。報酬の通知は、広告視聴が完了した後に表示します。これは、動画が実際に終了するまで、ユーザーの注意をそらさないようにするためです。
 
-Depending on the traffic, it can take some time for the callbacks to arrive. To ensure a smooth gameplay experience, reward the players immediately and use the S2S callbacks for sanity checks against cheating.
+トラフィックによっては、コールバックが届くまでに時間がかかる場合があります。スムーズなゲームプレイ体験を確実にするため、即座にプレイヤーに報酬を与え、チートに対するサニティチェックに S2S コールバックを使用してください。
 
-To use S2S callbacks, you need to set server ID (sid) before showing an ad.
+S2S コールバックを使用するには、広告を表示する前にサーバー ID（sid）を設定する必要があります。
 
-Unity example:
+Unity の例：
 
 ```
 using UnityEngine;
@@ -31,7 +28,7 @@ public class UnityAdsManager : MonoBehaviour {
         Monetization.Initialize (gameId, testing);
     }
 
-    // Call this method when a placement is ready
+    //  プレースメントの準備ができたら、このメソッドを呼び出す
     public void ShowAd () {
         ShowAdPlacementContent ad = Monetization.GetPlacementContent (placementId) as ShowAdPlacementContent;
         ad.gamerSid = "example";
@@ -40,68 +37,68 @@ public class UnityAdsManager : MonoBehaviour {
 }
 ```
 
-In the native Unity Ads SDKs, this is done with ```PlayerMetaData``` API class.
+ネイティブの Unity Ads SDK では、```PlayerMetaData``` API を使用してこれを行います。
 
-Android example:
+Android の例：
 ```
     if(UnityAds.isReady()) {
-        PlayerMetaData playerMetaData = new PlayerMetaData(context);
-        playerMetaData.setServerId("example");
-        playerMetaData.commit();
+            PlayerMetaData playerMetaData = new PlayerMetaData(context);
+            playerMetaData.setServerId("example");
+            playerMetaData.commit();
 
-        UnityAds.show(activity);
-    }
+            UnityAds.show(activity);
+        }
 ```
 
-iOS example:
+iOS の例：
 
 ```
     if([UnityAds isReady]) {
-        id playerMetaData = [[UADSPlayerMetaData alloc] init];
-        [playerMetaData setServerId:@"example"];
-        [playerMetaData commit];
+            id playerMetaData = [[UADSPlayerMetaData alloc] init];
+            [playerMetaData setServerId:@"example"];
+            [playerMetaData commit];
 
-        [UnityAds show:self];
-    }
+            [UnityAds show:self];
+        }
 ```
 
-#### Callback Origin
-The callback will come from the IP addresses/networks listed in [https://static.applifier.com/public_ips.json](https://static.applifier.com/public_ips.json). The list will be updated on the first of each month. Publisher can safely ignore or block callbacks from everywhere else.
+#### コールバックの発信元
+コールバックは、[https://static.applifier.com/public_ips.json](https://static.applifier.com/public_ips.json) に掲載されている IP アドレス/ネットワークから発信されます。このリストは毎月 1 日に更新されます。パブリッシャーはその他の場所からのコールバックを安全に無視またはブロックできます。
 
-#### Callback URL Format
-The request is a HTTP/1.1 ```GET``` request to an URL of the following format:
+#### コールバック URL のフォーマット
+このリクエストは、HTTP/1.1 ```GET``` リクエストで、以下のフォーマットの URL に送信されます。
 >
 > [CALLBACK_URL][SEPARATOR1]sid=[SID][SEPARATOR]oid=[OID][SEPARATOR]hmac=[SIGNATURE]
 >
 
-where the parameters and the contents can be explained as follows.
+上記の各パラメーターとその内容を以下に説明します。
 
-|Parameter|Content|
+|パラメーター|内容|
 |---------|-------|
-|CALLBACK_URL|The base URL of the callback URL, for example: `https://developer.example.com/award.php?productid=1234`. To configure this, contact unityads-support@unity3d.com |
-|SEPARATOR1|`&` or `?`: If `?` does not exist in the URL yet, `?` is used, otherwise `&` is used.|
-|SID|the User ID or any custom data you want to send to your endpoint. Above examples illustrate setting the Server ID on different platforms. For example `1234567890`|
+|CALLBACK_URL|コールバック URL のベース URL。例：`https://developer.example.com/award.php?productid=1234`。これを設定するには、unityads-support@unity3d.com までお問い合わせください。 |
+|SEPARATOR1|`&` または `?`。URL 内でこれより前に `?` が存在しない場合は `?` を使用します。それ以外の場合は `&` を使用します。|
+|SID|ユーザー ID、またはエンドポイントに送信するカスタムデータ。上の例では、各種プラットフォームでのサーバー ID の設定を示しています。例：`1234567890`|
 |SEPARATOR|`&`|
-|OID|The unique Offer ID generated by Unity Ads servers, for example `0987654321`|
+|OID|Unity Ads サーバーによって生成された一意のオファー ID。例：`0987654321`|
 |SEPARATOR|`&`|
-|SIGNATURE|a HDMAC-MD5 hash of a parameter string, as described below, for example `106ed4300f91145aff6378a355fced73`|
+|SIGNATURE|パラメーター文字列の HDMAC-MD5 ハッシュ。詳細は下記を参照。例：`106ed4300f91145aff6378a355fced73`|
 
-For example:
+例：
 https://developer.example.com/award.php?productid=1234&sid=1234567890&oid=0987654321&hmac=106ed4300f91145aff6378a355fced73
 
-### Signing the Callback URL
-The Callback URL request will have a signature attached to the URL parameters. The signature is a HDMAC-MD5 hash of a parameter string created by concatenating the all the URL parameters in key=value form except the hmac in alphabetical order separated by commas.
+### コールバック URL への署名
+コールバック URL リクエストでは、URL パラメーターに署名が付けられます。この署名は、hmac を除くすべての URL パラメーターを「キー=値」の形でカンマ区切りでアルファベット順に並べて連結して作成されたパラメータ文字列の HDMAC-MD5 ハッシュです。
 
-For example, a callback URL with SID and OID of `https://developer.example.com/award.php?productid=1234&sid=1234567890&oid=0987654321` will have a parameter string ‘`oid=0987654321,productid=1234,sid=1234567890`‘ which hashed with the secret hash key ‘`xyzKEY`‘ (you'll get the secret hash from one of our support engineers when they enable the callbacks for you) gives a hash of ‘`106ed4300f91145aff6378a355fced73`‘. As the result, the award callback will be fired to a URL:
+たとえば、SID と OID を持つコールバック URL `https://developer.example.com/award.php?productid=1234&sid=1234567890&oid=0987654321` のパラメーター文字列は「`oid=0987654321,productid=1234,sid=1234567890`」となり、これが、秘密ハッシュキー「`xyzKEY`」（この秘密ハッシュは Unity のサポートエンジニアがコールバックを有効にしたときに支給されます）でハッシュされ、「`106ed4300f91145aff6378a355fced73`」というハッシュが生成されます。この結果、授与コールバックは次の URL に対して送信されます。
 
 ```
 https://developer.example.com/award.php?productid=1234&sid=1234567890&oid=0987654321&hmac=106ed4300f91145aff6378a355fced73
 ```
 
-**Note:** All the parameters included in the callback url must be included in the signature calculation in alphabetical order. Otherwise the signatures will not match.
+**注：**コールバック URL に含まれるパラメーターはすべて、署名の算出にアルファベット順で含める必要があります。それ以外の方法では署名が一致しません。
 
-#### Response to the Callback
-If the request passes all the checks and user was awarded the item, the URL must reply with a HTTP/1.1 200 OK and include character “```1```″ in the body of the HTTP request:
+#### コールバックへの応答
+リクエストがすべてのチェックをパスし、ユーザーにアイテムが授与された場合、URL は HTTP/1.1 200 OK を返し、その HTTP リクエストの本文には「```1```」という文字が含まれます。
 
 ```
 HTTP/1.1 200 OK
@@ -110,7 +107,7 @@ Content-Length: 8
 
 1
 ```
-If there’s an error, the server should return an HTTP error in the 400- or the 500-range with a human readable error (for example, when the OID has already been used, or signature does not match, or any other error when user does not end up having the promised item):
+エラーが発生した場合、サーバーは HTTP エラー 400 番台または 500 番台の人間が判読可能なエラー付きで返します。たとえば、OID がすでに使用済みの場合や署名が一致しないなどのエラー場合、あるいはユーザーが最終的に約束のアイテムを受け取れなかった場合は次のようになります。
 
 ```
 HTTP/1.1 400 ERROR
@@ -120,11 +117,11 @@ Content-Length: 12
 Duplicate order
 ```
 
-#### Callback example in ```node.js```
-The following example shows how to verify the signature using ```node.js``` + express:
+####   でのコールバックの例```node.js```
+以下の例は、```node.js``` および express を使用して署名を検証する方法を示しています。
 
 ```
-// NODE.js S2S callback endpoint sample implementation
+// NODE.js S2S コールバックエンドポイントのサンプル実装
 // Unity Ads
 
 var express = require('express');
@@ -154,33 +151,33 @@ app.get('/', function (req, res) {
 	var oid = req.query.oid;
 	var hmac = req.query.hmac;
 
-	// Save the secret as an environment variable. If none is set, default to xyzKEY
+	// 秘密ハッシュキーを環境変数として保存します。何も設定されていない場合、デフォルトで xyzKEY になります
 	var secret = process.env.UNITYADSSECRET || 'xyzKEY';
 
 	var newHmac = getHMAC(req.query, secret);
 
 	if (hmac === newHmac) {
-		// Signatures match
+		// 署名が一致
 
-		// Check for duplicate oid here (player already received reward) and return 403 if it exists
+		// ここで重複 OID（プレイヤーが報酬をすでに受け取っていること）を確認し、存在する場合は 403 を返します
 
-		// If there's no duplicate - give virtual goods to player. Return 500 if it fails.
+		// 重複がない場合、仮想アイテムをプレイヤーに授与します。失敗した場合は 500 を返します。
 
-		// Save the oid for duplicate checking. Return 500 if it fails.
+		//重複チェックのため OID を保存します。失敗した場合は 500 を返します。
 
-		// Callback passed, return 200 and include '1' in the message body
+		//コールバックがチェックをパスしたら、200 を返し、メッセージ本文に「1」を含めます。
 		res.status(200).send('1');
 
 	} else {
-		// no match
+		// 一致なし
 		res.sendStatus(403);
 	}
 
 });
 ```
 
-#### Callback example in PHP
-The following example shows how to verify the signature in PHP:
+#### PHP でのコールバックの例
+以下の例は、PHP で署名を検証する方法を示しています。
 
 ```
 <?php
@@ -197,23 +194,23 @@ function generate_hash($params, $secret) {
 
 $hash = $_GET['hmac'];
 unset($_GET['hmac']);
-$signature = generate_hash($_GET, 'xyzKEY'); // insert here the secret hash key you received from Unity Ads support
+$signature = generate_hash($_GET, 'xyzKEY'); // ここで Unity Ads サポートから入手した秘密ハッシュキーを挿入します
 error_log("req hmac".$hash);
 error_log("sig hmac".$signature);
 
-// check signature
+// 署名を確認します
 if($hash != $signature) { header('HTTP/1.1 403 Forbidden'); echo "Signature did not match"; exit; }
 
-// check duplicate orders
+// オーダーが重複していないか確認します
 if(check_duplicate_orders($_GET['oid']) { header('HTTP/1.1 403 Forbidden'); echo "Duplicate order"; exit; }
 
-// if not then give the player the item and check that it succeeds.
+// 重複していなければ、プレイヤーにアイテムを授与し、成功したかどうかを確認します
 if(!give_item_to_player($_GET['sid'], $_GET['product']) { header('HTTP/1.1 500 Internal Server Error'); echo "Failed to give item to the player"; exit; }
 
-// save the order ID for duplicate checking
+// 重複確認用にオーダー ID を保存します
 if(save_order_number($_GET['oid']) { header('HTTP/1.1 500 Internal Server Error'); echo "Order ID saving failed, user granted item"; exit; }
 
-// everything OK, return "1"
+// すべて問題なければ、「1」を返します
 header('HTTP/1.1 200 OK');
 echo "1";
 ?>

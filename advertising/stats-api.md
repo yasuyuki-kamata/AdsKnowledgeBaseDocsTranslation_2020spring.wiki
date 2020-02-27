@@ -1,31 +1,25 @@
-/*
-Title: Advertising Statistics API
-Sort: 10
-*/
+# 広告の統計 API
 
-## Overview
-**Note**: The following documentation applies to the current API version; aspects of the domain and functionality are subject to change for general release.
+# 概要
+**注**：以下のドキュメントは、現行の API バージョンに適用されます。ドメインおよび機能の側面は一般リリースで変更される可能性があります。
 
-The Statistics API is an HTTP interface that allows advertisers to retrieve acquisition statistics data in CSV format.
+統計 API は、広告主が CSV 形式でユーザー獲得統計データを取得するのに使用できる HTTP インターフェースです。
 
-## Authentication
-Using the Unity Ads Statistics API requires an API key token. You can generate an API key
-token from [dashboard](https://acquire.dashboard.unity3d.com/) by selecting **Settings** from the left navigation bar.
+# 認証
+Unity Ads 統計 API を使用するには API キートークンが必要です。API キートークンは、[ダッシュボード](https://acquire.dashboard.unity3d.com/)で左のナビゲーションバーから「**Settings**」を選択することで生成できます。
 
-**Note**: The API key is generated for an specific username. If that username is removed
-from the organisation, that API key will be automatically revoked. Please be aware of this if you use the API key as part of an integration with a 3rd party or any other business intelligence solution.
+**注**：この API キーは、特定のユーザー名に対して生成されます。そのユーザー名が組織から削除されると、その API キーは自動的に無効になります。これは、サードパーティー製やその他のビジネスインテリジェンスソリューションとの統合の一環として API キーを使用する場合に注意してください。
 
-You can use the key token in two ways:
+キートークンの用途は 2 つあります。
 
-1. Place the key token in the GET request URL `apikey` parameter. For example:
+1.GET リクエスト URL の ```apikey``` パラメーターにキートークンを配置する。例を次に示します。
 
 ```
-https://stats.unityads.unity3d.com/organizations/:organization_id/reports/acquisiti
-ons?apikey=<token>
+https://stats.unityads.unity3d.com/organizations/:organization_id/reports/acquisitions?apikey=<token>
 ```
 
-2. Place the key token in the `Authorization` header of the GET request, prefixed with
-`Bearer`. For example:
+2.GET リクエストの ```Authorization``` ヘッダーに、プレフィックス
+```Bearer``` を付けてキートークンを配置する。例を次に示します。
 
 ```
 curl
@@ -33,93 +27,89 @@ https://stats.unityads.unity3d.com/organizations/:organization_id/reports/acquis
 ons -H "Authorization: Bearer <token>"
 ```
 
-## GET request
-Make a GET request to the following example URL:
+# GET リクエスト
+以下の例の URL に対して GET リクエストを行います。
 
 ```
-https://stats.unityads.unity3d.com/organizations/:organizationId/reports/acquisition
-s?splitBy=campaignSet,country&fields=timestamp,campaignSet,country,clicks,install
-s,spend&apikey=<token>
+https://stats.unityads.unity3d.com/organizations/:organizationId/reports/acquisitions?splitBy=campaignSet,country&fields=timestamp,campaignSet,country,clicks,installs,spend&apikey=<token>
 ```
 
-### Parameters
-The following parameters define the period and scope of requested data:
+## パラメーター
+以下のパラメーターは、リクエストされたデータの期間と範囲を定義します。
 
-| **Parameter** | **Description** | **Example** | 
+| パラメーター | 説明 | 例 | 
 | :---      | :---        |:---     |
-| `start` | Start time of the data query; required. | `start={ISO 8601 timestamp}` |
-| `end` | End time of the data query; required. | `end={ISO 8601 timestamp}` |
-| `scale` | Time resolution of the data (default is `all`). | <ul><li>`scale={all}`</li><li>`scale={hour}`</li><li>`scale={day}`</li><li>`scale={week}`</li><li>`scale={month}`</li><li>`scale={quarter}`</li><li>`scale={year}`</li></ul> |
+| **Start** | データの開始時刻。必須 | ```start={ISO 8601 timestamp}``` |
+| **End** | データの修了時刻。必須 | ```end={ISO 8601 timestamp}``` |
+| **スケール** | データの時間単位（初期値は ```all```） | ```scale={all}```<br>```scale={hour}```<br>```scale={day}```<br>```scale={week}```<br>```scale={month}```<br>```scale={quarter}```<br>```scale={year}``` |
 
-Example time format: `2017-06-01T00:00:00.000Z`
+時刻の形式の例：```2017-06-01T00:00:00.000Z```
 
-## Filters
-You can apply the following list of filters to your request:
+## フィルター
+リクエストに次のリストにあるフィルターを適用できます。
 
-| **Filter** | **Description** | **Example** |
+| フィルター | 説明 | 例 |
 | :---   | :---        |:---     |
-| `campaignSets` | A comma-separated list of campaign set IDs to filter. | `campaignSets=[:campaign_set_id]` |
-| `campaigns` | A comma-separated list of campaign IDs to filter. | `campaigns=[:campaign_id]` |
-| `targets` | A comma-separated list of target game IDs to filter. | `targets=[:target_id]` |
-| `sources` | A comma-separated list of source Game IDs to filter. The Game ID is a Unity-generated identifier. | `sources=[:source_id]` |
-| `adTypes` | A comma-separated list of ad types to filter. | `adTypes=[(video)]` |
-| `countries` | A comma-separated list of country codes to filter (for example, `US`, `FI`, `RU`). | `countries=[:country_code]` |
-| `stores` | A comma-separated list of app stores to filter. | `stores=[(apple)]` |
-| `platforms` | A comma-separated list of platforms to filter. | `platforms=[(ios)]` |
-| `osVersions` | A comma-separated list of operating system versions to filter (for example, `1.0.0`, `2.1.0`). | `osVersions=[:os_version]` |
-| `creativePacks` | A comma-separated list of creative packs to filter. | `creativePack=[:creativePack_id]` |
-| `sourceAppId` | A comma-separated list of source app IDs to filter. The app ID is an identifier derived from the game's app store page. | `sourceAppIds=[:source_app_id]` |
-| `exchange` | A comma-seperated list of ad exchanges to filter. | `exchange=[unity]` |
+| **キャンペーンセット** | フィルターするキャンペーンセット ID のカンマ区切りリスト | ```campaignSets=[:campaign_set_id]``` |
+| **キャンペーン** | フィルターするキャンペーン ID のカンマ区切りリスト | ```campaigns=[:campaign_id]``` |
+| **ターゲットゲーム** | フィルターするターゲットゲーム ID のカンマ区切りリスト | ```targets=[:target_id]``` |
+| **ソースゲーム** | フィルターするソースゲーム ID のカンマ区切りリスト | ```sources=[:source_id]``` |
+| **広告タイプ** | フィルターする広告タイプ ID のカンマ区切りリスト | ```adTypes=[(video)]```<br>```adTypes=[(playable)]```<br>```adTypes=[(graphic)]``` |
+| **国** | フィルターする国 ID のカンマ区切りリスト（例：US, FI, RU） | ```countries=[:country_code]``` |
+| **ストア** | フィルターするストアのカンマ区切りリスト | ```stores=[(apple)]```<br>```stores=[(google)]```<br>```stores=[(xiaomi)]``` |
+| **プラットフォーム** | フィルターするプラットフォームのカンマ区切りリスト | ```platforms=[(ios)]```<br>```platforms=[(android)]``` |
+| **OS バージョン** | フィルターするオペレーティングシステムバージョンのカンマ区切りリスト（例：```1.0.0```, ```2.1.0```） | ```osVersions=[:os_version]``` |
+| **クリエイティブパック** | フィルターするクリエイティブパックのカンマ区切りリスト | ```creativePack=[:creativePack_id]``` |
 
-In addition, you can specify a comma-separated list of dimensions by which to split data:
+さらに、次のように、データの分割に使用するディメンションのカンマ区切りリストを指定できます。
 
 ```
-splitBy=[(campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store|country|
-platform|osVersion|exchange)]
+splitBy=[(campaignSet|creativePack|adType|campaign|target|source|store|country|
+platform|osVersion)]
 ```
 
-The following allows you to specify comma-separated fields to display in your report:
+次のように記述すると、レポートに表示するカンマ区切りフィールドを指定できます。
 
 ```
-fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store
+fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|store
 |country|platform|osVersion|starts|views|clicks|installs|spend)] (default:all)
 ```
 
-**Note**: Omitting the fields parameter results in outputting all fields.
+**注**：fields パラメーターを省略すると、すべてのフィールドが出力されます。
 
-## Response
-The data returns in CSV format, with the following delimiters:
+# 応答
+データは、以下の区切り文字を使用して CSV 形式で返されます。
 
-* Commas (`,`) separate fields
-* Periods (`.`) indicate decimals
-* Double quotes (`" "`) indicate text fields
-* The newline character separates lines within a field
+* カンマ（```,```）はフィールドを区切ります。
+* ピリオド（```.```）は小数点を示します。
+* 二重引用符（```" " ```）はテキストフィールドを示します。
+* 改行文字は、フィールド内で行を区切ります。
 
-### Split data
-Split `campaignSet` data results in two fields:
+### データの分割
+```campaignSet``` データを分割すると、次の 2 つのフィールドが作成されます。
 
-* `campaign set id`
-* `campaign set name`
+* ```campaign set id```
+* ```campaign set name```
 
-Split `campaign` data results in two fields:
+```campaign``` データを分割すると、次の 2 つのフィールドが作成されます。
 
-* `campaign id`
-* `campaign name`
+* ```campaign id```
+* ```campaign name```
 
-Split `creativePack` data results in two fields:
+```creativePack``` データを分割すると、次の 2 つのフィールドが作成されます。
 
-* `creative pack id`
-* `creative pack name`
+* ```creative pack id```
+* ```creative pack name```
 
-Split `target` data results in three fields:
+```target``` データを分割すると、次の 3 つのフィールドが作成されます。
 
-* `target id`
-* `target store id`
-* `target name`
+* ```target id```
+* ```target store id```
+* ```target name```
 
-**Note**: Splitting data by too many dimensions may impact response times for querying the API. To avoid lagging or timeouts, we recommend querying 1 day of data at a time when splitting by `source`, `sourceAppId`, and `country`.
+**注**：データの分割に使用するディメンションが多すぎると、API を照会した場合の応答時間に影響する場合があります。遅延やタイムアウトを避けるため、```source``` と ```country``` を使用して分割する際は、一度に 1 日分のデータを照会することをおすすめします。
 
-### Example response
+### 応答の例
 ```
 $ curl -L
 "https://stats.unityads.unity3d.com/organizations/:organizationId/reports/acquisitions?split
@@ -131,10 +121,10 @@ timestamp,campaign set id,campaign set name,country,clicks,installs,spend
 CONFIDENTIAL, Unity Technologies 2017
 Advertiser Stats API
 2013-03-01T00:00:00.000Z,50ed569d57fe1f324a15fbf7,"Campaign set
-#5",US,1745,855,1282.5
+# 5",US,1745,855,1282.5
 2013-03-01T00:00:00.000Z,50eeb7339e10c9d21c0225cb,"Campaign set
-#6",AT,39,19,28.5
+# 6",AT,39,19,28.5
 2013-03-01T00:00:00.000Z,50eeb7339e10c9d21c0225cb,"Campaign set #6",AU,16,10,15
 2013-03-01T00:00:00.000Z,50eeb7339e10c9d21c0225cb,"Campaign set
-#6",BE,209,120,180
+# 6",BE,209,120,180
 ```

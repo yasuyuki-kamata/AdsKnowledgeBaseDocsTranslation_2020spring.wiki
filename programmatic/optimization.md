@@ -1,34 +1,29 @@
-/*
-Title: Optimization features
-Description: Optimize your bidding strategies
-Sort: 7
-*/
+# 最適化機能
 
-## Overview
-Unified Auction offers additional features that empower partners to optimize their buying strategies on the exchange. This article covers the following:
+## 概要
+ユニファイドオークションには、パートナーがエクスチェンジでの購入戦略を最適化するための追加機能があります。この記事では、以下の機能を取り上げます。
 
-* [Contextual data extensions](#contextual-data-extensions)
-* [Open Measurement (OM) extensions](#open-measurement-extensions)
-* [Loss notifications](#loss-notifications)
+* [コンテキストデータの拡張](#contextual-data-extensions)
+* [ビューアビリティ（MRC）データの拡張](#viewability-data-extensions)
+* [失札通知](#loss-notifications)
 
-## Contextual data extensions
-Unity offers additional metric signals on the app or user providing the impression, to help fine-tune your bidding strategies. Contact your account manager to enable the following data sets: 
+## コンテキストデータの拡張
+Unity はアプリやユーザーに配信されたインプレッションに関する追加の指標を提供しています。入札戦略の微調整にお役立てください。以下のデータセットを有効にするには、担当のアカウントマネージャーにお問い合わせください。
 
-| **Attribute** | **Data Type** | **Example** | **Description** |
+| **属性** | **データ型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `mediationOrdinal` | int | `"mediationOrdinal": 1` | The developer implements Mediation Ordinal. It signifies how many ads have been in the game session across other ad networks. |
-| `mute` | bool | `"mute": true` | The current state of mute on the device when the request is made. |
-| `gameCategory` | string | `"gameCategory": "Games"` | Google Play and Apple App Store category definitions |
-| `subGameCategory` | string | `"subGameCategory": "Simulation"` | Google Play and Apple App Store Sub-game category definitions. |
-| `sessionDepth` | int | `"sessionDepth": 1` | The number of times an ad has been delivered for the current session. |
-| `bAge` | string | `"bAge": "17+"` | Content age ratings that are blocked by the publisher. If your app's age rating (as defined on its store page) exceeds this value, your bid will be filtered out. |
+| ```mediationOrdinal``` | int | ```"mediationOrdinal": 1``` | 開発者が Mediation Ordinal を実装します。Mediation Ordinal は、他の広告ネットワークも含めてゲームセッション内にいくつの広告があるのかを表示します。 |
+| ```mute``` | bool | ```"mute": true``` | リクエストが作成された時点でのデバイスのミュート状態を示します。 |
+| ```gameCategory``` | string | ```"gameCategory": "Games"``` | Google Play と Apple App Store におけるカテゴリ定義です。 |
+| ```subGameCategory``` | string | ```"subGameCategory": "Simulation"``` | Google Play と Apple App Store におけるゲームのサブカテゴリ定義です。 |
+| ```sessionDepth``` | int | ```"sessionDepth": 1``` | 現在のセッションで広告が配信された回数です。 |
 
-**Note**: Unity will not pass any of these data signals if they are not present in the request. 
+**注**：リクエスト内に存在しない場合には、ここに挙げたデータ信号を Unity が渡すことはありません。
 
-### Bid request example with contextual data 
+### コンテキストデータを含む入札リクエストの例
 ```
 { 
-    "id": "ABCDEfghijkLMNOPqrstUV", 
+    "id": "ueBgFDxOdJ1Y9uairdIkVB", 
         "imp": [{ 
             "id": "1", 
                 "banner": { 
@@ -77,145 +72,137 @@ Unity offers additional metric signals on the app or user providing the impressi
         "mediationOrdinal": 1, 
         "mute": true, 
         "gameCategory": "Games", 
-        "subGameCategory": "Simulation", 
-        "sessionDepth": 1,
-        "bAge": "17+" 
+        "subGameCategory": "Simulation" 
+        "sessionDepth": 1 
     } 
-} 
-```
-
-[Back to top](#overview)
-
-## Open Measurement extensions 
-Unity Ads supports Open Measurement-capable creatives. [IAB’s Open Measurement SDK](https://s3-us-west-2.amazonaws.com/omsdk-files/docs/Open+Measurement+SDK+Onboarding_version_1.2.pdf) (OM SDK) offers common code and libraries for facilitating third-party access to measurement data. Sites and apps that integrate the OM SDK can send measurement signals to an Open Measurement Interface Definition (OMID) API. Measurement providers can place tags that collect these signals. In order to ingest and act on bid requests that support OM creatives, Unity has updated its OpenRTB specs to reflect related changes to the bid request and response fields.
-
-| **Parent object** | **Attribute** | **Type** | **Example** | **Description** |
-|:---|:---|:---|:---|:---| 
-| [`bid.source`](https://unityads.unity3d.com/help/programmatic/bid-requests#source-objects) | `omidpn` | string | `"omidpn": "Unity3d"` | An identifier for the Open Measurement SDK integration. This is the same as the `name` parameter of the OMID Partner object. |
-| [`bid.source`](https://unityads.unity3d.com/help/programmatic/bid-requests#source-objects) | `omidpv` | string | `"omidpv": "1.2.10"` | The version of the Open Measurement SDK integration. This is the same as the `versionString` parameter of the OMID Partner object. |
-| [`bid.imp.video`](https://unityads.unity3d.com/help/programmatic/bid-requests#video-objects) | `api` | int array | `"api": [7]` | Supported API frameworks for this impression. A value of `7` signifies Open Measurement support. |  
-| [`response.seatbid.bid`](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) | `api` | int | `"api":7` | The API framework supported for this impression. A value of `7` signifies Open Measurement (OM) support. For more information, see the **API Frameworks** section of the [IAB Open Measurement SDK manual](https://s3-us-west-2.amazonaws.com/omsdk-files/docs/Open+Measurement+SDK+Onboarding_version_1.2.pdf).<br><br>**Note**: Unity expects the OMID-1 API Framework value (`7`) for each bid inside the response. This allows the SDK to properly handle the OM creative. |
-
-See also [OM specs for creative formats](https://unityads.unity3d.com/help/programmatic/creative-formats#open-measurement-specs).
-
-#### Example bid request
-```
-{
-    "id": "ABCDEfghijkLMNOPqrstUV",
-    "imp": [{
-        "id": "1",
-        "video": {
-            "mimes": ["video/mp4"],
-            "minduration": 5,
-            "maxduration": 30,
-            "protocols": [2, 3, 5, 6],
-            "w": 320,
-            "h": 480,
-            "linearity": 1,
-            "sequence": 1,
-            "battr": [1, 3, 5, 6, 8, 9, 13],
-            "pos": 7,
-            "api": [7]
-        },
-        "pmp": {},
-        "displaymanager": "unity sdk",
-        "displaymanagerver": "3200",
-        "instl": 1,
-        "tagid": "com.example.enterprise-vast",
-        "secure": 1
-    }],
-    "app": {
-        "id": "1",
-        "publisher": {
-            "id": "12345"
-        }
-    },
-    "device": {
-        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 11_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E302",
-        "geo": {
-            "lat": 55.5555,
-            "lon": 11.1111,
-            "type": 2,
-            "country": "DNK",
-            "region": "84",
-            "metro": "0",
-            "city": "Copenhagen",
-            "utcoffset": 60
-        },
-        "ip": "111.222.111.222",
-        "devicetype": 4,
-        "model": "iPhone10,1",
-        "os": "ios",
-        "osv": "11.3.1",
-        "hwv": "iPhone10,1",
-        "h": 647,
-        "w": 375,
-        "language": "en",
-        "carrier": "Sprint",
-        "connectiontype": 2,
-        "ifa": "A123456B-7C89-01D2-3456-E7F890123GH4"
-    },
-    "at": 2,
-    "tmax": 500,
-    "source": {
-        "pchain": "11111:12345",
-        "omidpn": "Unity3d",
-        "omidpv": "1.2.10"
-    },
-    "regs": {
-        "ext": {}
-    },
-    "ext": {
-        "placementType": "",
-        "gameCategory": "Games",
-        "subGameCategory": "Casual",
-        "sessionDepth": 0
-    }
 }
 ```
 
-[Back to top](#overview)
+[トップに戻る](#overview)
 
-## Loss notifications 
-Unity strives to enable partner success on its exchange by providing real-time loss notifications. These notifications communicate the reason that the participating bid lost in the auction. Advertising partners can leverage real-time information to inform their bidding strategies effectively across Unity’s inventory. 
+##ビューアビリティデータの拡張
+ユニファイドオークションでは、[入札リクエスト](https://unityads.unity3d.com/help/programmatic/bid-requests)に含まれる特定のビューアビリティ指標が提供されます。Unity は、厳選したビューアビリティパートナー（[MOAT Analytics](https://moat.com/analytics)）との提携を通じて、各入札リクエスト内の [MRC](http://mediaratingcouncil.org/)（Media Rating Council）と [GroupM](https://www.groupm.com/about-groupm) の定義に基づくビューアビリティの測定履歴を提供します。
 
-### Integration  
-To receive loss notifications, include an optional ```lurl``` (loss URL) attribute in your response's [bid object](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) (for a complete guide on generating bid responses, see Unity's OpenRTB [bid responses](https://unityads.unity3d.com/help/programmatic/bid-responses) specs). This allows Unity to populate the [loss reason code](#loss-reason-codes) within the bid response.  
+### ビューアビリティの標準的な定義
+[MRC のビューアビリティ要件](http://www.mediaratingcouncil.org/063014%20Viewable%20Ad%20Impression%20Guideline_Final.pdf)では、動画広告がビューアブルであると判定されるためには、動画の 50% 以上が画面に 2 秒以上表示される必要があります。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+### metrics オブジェクト
+[OpenRTB v2.5 の仕様](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)のセクション 3.2.5 に基づいて、Unity はビューアビリティデータを入札リクエストの ```metrics``` オブジェクトを通じて送信します。
+
+| **属性** | **データ型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `lurl` | string | `"lurl": "http://example.com/?bid=123456&loss=${AUCTION_LOSS}"` | Loss notice URL called by the exchange when a bid loses in auction.  |
+| ```type``` | string | ```valid_and_viewable_perc``` | ビューアビリティパートナーが測定する指標です（今回の場合は MOAT Valid and Viewable Rate で、これは MRC の基準でビューアブルだった有効インプレッション数と定義されます）。 |
+| ```value``` | float | ```0.995``` | 数値で表された指標の値です（小数点以下 3 桁）。 |
+| ```vendor``` | string | ```MOAT``` | ビューアビリティ測定パートナーです。 |
 
-Unity will return the loss reason code within the `${AUCTION_LOSS}` macro. 
+### 入札リクエストの例
+```
+{ 
+    "id": "abCdEFgOdJ1Y9abcdeIkZB", 
+    "imp": [{ 
+        "id": "1", 
+        "video": { 
+            "mimes": [ 
+                "video/mp4" 
+            ], 
+            "minduration": 15, 
+            "maxduration": 30, 
+            "protocols": [2, 3, 5, 6], 
+            "w": 375, 
+            "h": 667, 
+            "linearity": 1, 
+            "sequence": 1, 
+            "battr": [1, 3, 5, 6, 8, 9, 13], 
+            "pos": 7 
+        }, 
+        "instl": 1, 
+        "tagid": "com.unity.example-vast", 
+        "secure": 1, 
+        "metrics": [{ 
+            "type": "valid_and_viewable_perc", 
+            "value": 0.994, 
+            "vendor": "MOAT" 
+        }], 
+        "app": { 
+            "id": "123abc4d5e6fg7890a80e9e1f43528d8", 
+            "name": "Example Game", 
+            "bundle": "123456789", 
+            "storeurl": "https://itunes.apple.com/us/app/ExampleGame/id123456789?mt=8" 
+        }, 
+        "device": { 
+            "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 11_2_5 like Mac OS X) AppleWebKit/604.5.6 (KHTML, like Gecko) Mobile/15D60", 
+            "geo": { 
+                "lat": 50.0144, 
+                "lon": -50.2772, 
+                "type": 2, 
+                "country": "USA", 
+                "city": "San Francisco", 
+                "utcoffset": -480 
+            }, 
+            "ip": "123.123.12.123", 
+            "devicetype": 4, 
+            "model": "iPhone7,2", 
+            "os": "ios", 
+            "osv": "11.2.5", 
+            "hwv": "iPhone 6", 
+            "h": 667, 
+            "w": 375, 
+            "language": "en", 
+            "carrier": "ATT", 
+            "connectiontype": 2, 
+            "ifa": "12345AB-C6789-DEFG-1234" 
+        }, 
+        "at": 2, 
+        "tmax": 200, 
+        "regs": { 
+            "ext": {} 
+        } 
+    }] 
+}
+```
 
-#### Loss reason codes 
-The following are loss reason codes Unity may return. Note that codes below `1001` are custom loss reasons that are not defined in the OpenRTB 2.5 spec. 
+[トップに戻る](#overview)
 
-| **Code** | **Reason** | **Description** |
+## 失札通知
+Unity はリアルタイムの失札通知を提供することで、パートナーの広告入札の成功を後押ししたいと考えています。失札通知では、落札できなかった要因もお伝えします。広告パートナーは、Unity のインベントリ全体を効率よくカバーする入札戦略に必要な情報をリアルタイムで入手することができます。
+
+### 統合
+失札通知を受信するには、オプションの ```lurl```（失札 URL）をレスポンスの [bid オブジェクト](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)に含めます（入札レスポンスの生成に関する完全版ガイドについては Unity の OpenRTB の[入札レスポンス](https://unityads.unity3d.com/help/programmatic/bid-responses)に関する仕様を参照してください）。これにより、Unity が入札レスポンス内に[失札理由コード](#loss-reason-codes)を入力できるようになります。
+
+| **属性** | **型** | **例** | **説明** |
+|:---|:---|:---|:---| 
+| ```lurl``` | string | ```"lurl": "http://example.com/?bid=123456&loss=${AUCTION_LOSS}"``` | 失札通知 URL です。オークションで落札できなかったときにエクスチェンジから呼び出されます。  |
+
+Unity は ```${AUCTION_LOSS}``` マクロ内に失札理由コードを返します。
+
+#### 失札理由コード
+以下は、Unity から返される可能性のある失札理由コードです。以下のコードのうち「```1001```」は、OpenRTB 2.5 仕様では定義されていない Unity 独自の失札理由です。
+
+| **コード** | **理由** | **説明** |
 |:---|:---|:---| 
-| `1` | Internal error | A Unity internal error. |
-| `2` | Impression opportunity expired | The impression took too long to show, such that the impression tracker was no longer valid. |
-| `3` | Invalid bid response | The partner responded with no fill, did not respond at all, or failed in Unity’s [OpenRTB validator](https://unityads.unity3d.com/help/programmatic/endpoint-test-tool). |
-| `4` | Invalid Deal ID | The [Deal ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) in the bid response does not match the deal(s) in the bid request. |
-| `5` | Invalid auction ID | The [ID](https://unityads.unity3d.com/help/programmatic/bid-requests#request-objects) in the bid request is not same as the ID in the bid response. |
-| `6` | Invalid (malformed) advertiser domain | The `adomain` (ad domain) [attribute field](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) in the bid response is an invalid format. |
-| `7` | Missing ad markup | The `adm` (ad markup) [attribute field](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) is empty. |
-| `8` | Missing creative ID | The `crid` (creative ID) [attribute field](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) is empty. |
-| `9` | Missing bid price | The `price` (bid price) [attribute field](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) is empty. |
-| `101` | Bid below deal floor | The bid price was below the [bid floor](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) set in the request.  |
-| `102` | Lost to higher bid | The bid lost the auction because to a higher bid price. |
-| `104` | Buyer seat blocked | The publisher has blocked the buyer or partner. |
-| `200` | Creative filtered (reason unknown) | A catch-all for creatives that were filtered when the reason is unknown. |
-| `201` | Creative filtered (pending approval) | The creative’s status is pending approval for the exchange. |
-| `202` | Creative filtered (approval denied) | The creative was disapproved by Unity’s exchange review. |
-| `203` | Creative filtered (invalid size) | The [width and height](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects) of the creative does not match the dimensions defined in the request. |
-| `205` | Creative filtered (advertiser exclusions) | The publisher has excluded the advertiser. |
-| `206` | Creative filtered (app bundle exclusions) | The publisher has blocked the app bundle. |
-| `209` | Creative filtered (category exclusions) | The publisher has blocked the advertising content category. |
-| `212` | Creative filtered (video length) | The [video length](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-ext-objects) exceeds 30 seconds. |
-| `1000` | Failed Unity validator | The bid failed validation due to compliance with Unity’s OpenRTB standards described in the request-response integration guides. |
-| `1001` | Invalid JSON format | The bid response is a malformed JSON. |
-| `1002` | General marketplace rule block | A catch-all error for marketplace blocks that occur in the Unity Auction. |
-| `1003` | Max age rating exceeded | The publisher blocked the bid due to the advertised app's age rating. |
+| `1` | 内部エラー | Unity の内部エラーです。 |
+| `2` | インプレッション獲得期限切れ | インプレッションの表示に時間がかかりすぎていて、インプレッショントラッカーが無効になっています。 |
+| `3` | 無効な入札レスポンス | パートナーが入力のない状態のレスポンスを送信したり、そもそもレスポンスを送信しなかったり、レスポンスが Unity の [OpenRTB 検証ツール](https://unityads.unity3d.com/help/programmatic/endpoint-test-tool)で不合格になったりした場合です。 |
+| `4` | 無効な取引 ID | 入札レスポンスの [取引 ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) が入札リクエストの取引と一致していません。 |
+| `5` | 無効なオークション ID | 入札リクエストの [ID](https://unityads.unity3d.com/help/programmatic/bid-requests#request-objects) が入札レスポンスの ID と一致していません。 |
+| `6` | 無効な（不正な）広告主のドメイン | 入札レスポンスの ```adomain```（広告ドメイン）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)のフォーマットが無効です。 |
+| `7` | 広告マークアップの欠落 | ```adm```（広告マークアップ）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
+| `8` | クリエイティブ ID の欠落 | ```crid```（クリエイティブ ID）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
+| `9` | 入札価格の欠落 | ```price```（入札価格）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
+| `101` | 最低取引価格を下回る入札 | 入札価格がリクエストに設定されている[最低入札価格](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects)を下回っています。  |
+| `102` | 高額入札者の存在 | より高い入札価格の入札者がいて落札できませんでした。 |
+| `104` | 購入者シートのブロック | パブリッシャーが購入者またはパートナーをブロックしています。 |
+| `200` | フィルタリングされたクリエイティブ（不明な理由） | クリエイティブがフィルタリングされたものの、その原因が不明の場合に使用する汎用コードです。 |
+| `201` | フィルタリングされたクリエイティブ（承認待ち） | クリエイティブのステータスが承認待ちの場合です。 |
+| `202` | フィルタリングされたクリエイティブ（承認却下） | クリエイティブが Unity のレビューで承認されなかった場合です。 |
+| `203` | フィルタリングされたクリエイティブ（無効なサイズ） | クリエイティブの[幅と高さ](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)がリクエストで定義されているサイズに合っていません。 |
+| `205` | フィルタリングされたクリエイティブ（除外広告主） | パブリッシャーが広告主を除外しています。 |
+| `206` | フィルタリングされたクリエイティブ（除外アプリバンドル） | パブリッシャーがアプリバンドルをブロックしています。 |
+| `209` | フィルタリングされたクリエイティブ（除外カテゴリ） | パブリッシャーが広告コンテンツのカテゴリをブロックしています。 |
+| `212` | フィルタリングされたクリエイティブ（動画の長さ） | [動画の長さ](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-ext-objects)が 30 秒を超えています。 |
+| `1000` | Unity 検証ツール不合格 | 入札がリクエスト - レスポンス統合ガイドで指定されている Unity の OpenRTB 基準に従っていないため、検証の結果不合格になりました。 |
+| `1001` | 無効な JSON 形式 | 入札レスポンスの JSON 形式が不正です。 |
+| `1002` | 市場ルールによるブロック全般 | Unity オークションで何らかの市場ルールによるブロックが発生した場合の汎用エラーコードです。 |
+| `1003` | 対象年齢上限の超過 | 宣伝対象のアプリの対象年齢が原因でパブリッシャーが入札をブロックしました。 |
 
-[Back to top](#overview)
+[トップに戻る](#overview)
