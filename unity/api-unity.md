@@ -1,82 +1,63 @@
-/*  
-Title: Unity API reference
-Description: 
-Sort: 5
-*/
+# Unity API リファレンス
 
-## Overview
-This article documents API for the following namespaces:
+## 概要
+この記事は、以下の名前空間の API に関するドキュメントです。
 
 * [UnityEngine.Advertisements](#advertisements)
   * [UnityEngine.Advertisements.Banner](#banner)
 * [UnityEngine.Monetization](#monetization)
 
 ## Advertisements
-Use this namespace to implement basic ad content, such as rewarded or non-rewarded video, interstitial, or banner ads.  
+この名前空間は、リワード型動画広告、非リワード型動画広告、インタースティシャル広告、バナー広告などの基本的な広告コンテンツを実装するために使用します。
 
 ```
 using UnityEngine.Advertisements;
 ```
 
 ### Initialize
-Initializes the ads service, with a specified Game ID, test mode status, and Placement load setting.
+指定したゲーム ID とテストモードのステータスで広告サービスを初期化します。
 
 ```
-public static void Initialize(string gameId, bool testMode, bool enablePerPlacementLoad)
+static void Initialize (string gameId, bool testMode)
 ```
-
-| **Parameter** | **Description** |
-| ------------- | --------------- |
-| `gameId` | The platform-specific Unity game identifier for your Project, found on the developer dashboard. |
-| `testMode` | Test mode allows you to test your integration without serving live ads. Use true to initialize in test mode. |
-| `enablePerPlacementLoad` | Enables the [`Load` API](#load) lifecycle. |
-
-### Load
-Loads ad content for a specified Placement. If you initialized the SDK with `enablePerPlacementLoad` enabled, you must call `Load` before calling [`Show`](#show).
-
-```
-public static void Load (string placementId)
-```
-
-**Note**: The `Load` API is in closed beta and available upon invite only. If you would like to be considered for the beta, please [contact Unity Ads support](mailto:ads-support@unity3d.com).
 
 ### IsReady
-Returns whether an ad is ready to be shown for the specified Placement. 
+広告が指定したプレースメントに表示できる状態かどうかを返します。
 
 ```
-static bool IsReady (string placementId) 
+static bool IsReady (string placementId)
 ```
 
 #### PlacementState
-The enumerated states of a Unity Ads Placement.
+Unity Ads プレースメントのステートを列挙したものです。
 
 ```
 enum UnityEngine.Advertisements.PlacementState
 ```
 
-| **Value** | **Description** |
+| **値** | **説明** |
 | --------- | --------------- |
-| `Ready` | The Placement is ready to show ads. |
-| `NotAvailable` | The Placement is not available. |
-| `Disabled` | The Placement has been disabled. |
-| `Waiting` | The Placement is waiting to be ready. |
-| `NoFill` | The Placement has no advertisements to show. |
+| `Ready` | プレースメントは広告を表示できる状態です。 |
+| `NotAvailable` | プレースメントは利用できません。 |
+| `Disabled` | プレースメントが無効になっています。 |
+| `Waiting` | プレースメントは準備中です。 |
+| `NoFill` | プレースメントに表示する広告がありません。 |
 
-Retrieve the `PlacementState` value with the following function: 
+`PlacementState` の値を取り出す関数は以下のとおりです。
 
 ```
 static PlacementState GetPlacementState (string PlacementId)
 ```
 
 ### Show
-Shows content in the specified Placement, if it is ready.
+コンテンツを指定したプレースメントに表示します（準備ができている場合）。
 
 ```
-static void Show (string placementId) 
+static void Show (string placementId)
 ```
 
 ### IUnityAdsListener
-An interface for handling various states of an ad. Implement this listener in your script to define logic for rewarded ads. The interface has the following methods: 
+広告の各種ステートを扱うためのインターフェースです。リワード型広告のロジックを定義するには、このリスナーをスクリプトに実装します。インターフェースには、以下のメソッドがあります。
 
 ```
 public interface IUnityAdsListener {
@@ -87,10 +68,10 @@ public interface IUnityAdsListener {
 }
 ```
 
-**Note**: Unity recommends implementing them all of these methods in your code, even if you don’t use them all.
+**注**：Unity では、仮にまったく使う予定がない場合でも、これらのメソッドをすべてコードに実装することをお勧めします。
 
 #### OnUnityAdsReady
-An `IUnityAdsListener` method that handles logic for ad content being ready to display through a specified Placement. For example:
+指定されたプレースメントを通じて広告コンテンツを表示する準備ができている場合のロジックを処理する `IUnityAdsListener` メソッドです。例を次に示します。
 
 ```
 void OnUnityAdsReady (string placementId) {
@@ -99,7 +80,7 @@ void OnUnityAdsReady (string placementId) {
 ```
 
 #### OnUnityAdsDidError
-An `IUnityAdsListener` method that handles logic for ad content failing to display because of an error. For example:
+エラーが原因で広告コンテンツを表示できていない場合のロジックを処理するための `IUnityAdsListener` メソッドです。例を次に示します。
 
 ```
 void OnUnityAdsDidError (string errorMessage) {
@@ -108,7 +89,7 @@ void OnUnityAdsDidError (string errorMessage) {
 ```
 
 #### OnUnityAdsDidStart
-An `IUnityAdsListener` method that handles logic for the player triggering an ad to play. For example:
+プレイヤーが広告の再生をトリガーした場合のロジックを処理する `IUnityAdsListener` メソッドです。例を次に示します。
 
 ```
 void OnUnityAdsDidStart (string placementId) {
@@ -117,14 +98,14 @@ void OnUnityAdsDidStart (string placementId) {
 ```
 
 #### OnUnityAdsDidFinish
-An `IUnityAdsListener` method that handles logic for an ad finishing. Define conditional behavior for different finish states by accessing the `ShowResult` result from the listener (documented below). For example:
+広告の終了に関するロジックを処理する `IUnityAdsListener` メソッドです。リスナーから `ShowResult` の結果にアクセスして、さまざまな終了ステートの条件付き動作を定義します（後述）。例を次に示します。
 
 ```
 void OnUnityAdsDidFinish (string placementId, ShowResult showResult) {
     If (showResult == ShowResult.Finished) {
-        // Reward the user for watching the ad to completion.
+        // 広告を最後まで見たユーザーに報酬を与えます。
     } else if (showResult == ShowResult.Skipped) {
-        // Do not reward the user for skipping the ad.
+        //広告をスキップしたユーザーには、報酬は与えられません。
     } else if (showResult == ShowResult.Failed) {
         Debug.LogWarning (“The ad did not finish due to an error.);
     }
@@ -132,44 +113,44 @@ void OnUnityAdsDidFinish (string placementId, ShowResult showResult) {
 ```
 
 #### ShowResult
-The enumerated states of the end-user’s interaction with the ad. The SDK passes this value to the `OnUnityAdsDidFinish` callback method when the ad completes.
+エンドユーザーと広告とのやり取りのステートを列挙したものです。広告が完了すると、SDK がこの値を `OnUnityAdsDidFinish` コールバックメソッドに渡します。
 
 ```
 enum UnityEngine.Advertisements.ShowResult
 ```
 
-| **Value** | **Description** |
+| **値** | **説明** |
 | --------- | --------------- |
-| `Failed` | Indicates that the ad failed to complete due to a Unity service error. |
-| `Skipped` | Indicates that the user skipped the ad. |
-| `Finished` | Indicates that the user successfully finished watching the ad. |
+| `Failed` | Unity サービスのエラーにより広告を最後まで表示できなかったことを示します。 |
+| `Skipped` | ユーザーが広告をスキップしたことを示します。 |
+| `Finished` | ユーザーが最後まで広告を見たことを示します。 |
 
 #### AddListener
-SDK versions 3.1+ allow you to register multiple listeners. This is especially helpful for mediation customers.
+SDK バージョン 3.1 以上では、複数のリスナーを登録できます。メディエーションの顧客にとっては特に便利です。
 
 ```
 public static void AddListener (IUnityAdsListener listener)
 ```
 
 #### RemoveListener
-Allows you to remove an active listener.
+アクティブなリスナーを削除できます。
 
 ```
-public static void RemoveListener (IUnityAdsListener listener) 
+public static void RemoveListener (IUnityAdsListener listener)
 ```
 
 ### Banner
-A static class for implementing banner ads.
+バナー広告を実装するための静的クラスです。
 
 #### SetPosition
-Sets the position of the banner ad, using the `BannerPosition` enum.
+`BannerPosition` 列挙型を使用してバナー広告の位置を設定します。
 
 ```
 public void SetPosition (BannerPosition bannerPosition)
 ```
 
 #### BannerPosition
-The enumerated positions you can set as an anchor for banner ads.
+バナー広告のアンカーとして設定可能な位置を列挙したものです。
 
 ```
 public enum BannerPosition {
@@ -184,132 +165,132 @@ public enum BannerPosition {
 ```
 
 #### Load
-The basic method for loading a banner with ad content. You can adjust this function with several parameters, depending on your needs.
+バナーに広告コンテンツをロードするための基本メソッドです。この関数は、必要に応じて、いくつかのパラメーターを使用して調整できます。
 
-| **Method** | **Description** |
+| **メソッド** | **説明** |
 | ---------- | --------------- |
-| `public static void Load ()` | Loads the banner ad with the default Placement ID and no callbacks. |
-| `public static void Load (BannerLoadOptions options)` | Loads the banner ad with the default Placement ID, but fires the `loadCallback` callback on successful load, and the `errorCallback` callback on failure to load. |
-| `public static void Load (string placementID)` | Loads the banner ad with a specific Placement ID, with no callbacks. |
-| `public static void Load (string placementID, BannerLoadOptions options)` | Loads the banner ad with a specific Placement ID, but fires the `loadCallback` callback on successful load, and the `errorCallback` callback on failure to load. |
+| `public static void Load ()` | デフォルトのプレースメント ID を持つバナー広告をロードします。コールバックはありません。 |
+| `public static void Load (BannerLoadOptions options)` | デフォルトのプレースメント ID を持つバナー広告をロードします。ロードに成功した場合は `loadCallback` コールバックを発生させ、ロードに失敗した場合は `errorCallback` コールバックを発生させます。 |
+| `public static void Load (string placementID)` | 特定のプレースメント ID を持つバナー広告をロードします。コールバックはありません。 |
+| `public static void Load (string placementID, BannerLoadOptions options)` | 特定のプレースメント ID を持つバナー広告をロードします。ロードに成功した場合は `loadCallback` コールバックを発生させ、ロードに失敗した場合は `errorCallback` コールバックを発生させます。 |
 
-To check if the content successfully loaded and is ready to display, use the following method:
+コンテンツのロードに成功し、表示する準備ができているかどうかを確認するには、以下のメソッドを使用します。
 
 ```
-public static bool isLoaded ()	
+public static bool isLoaded ()
 ```
 
 #### Show
-The basic method for displaying banner ad content. You can adjust this function with several parameters, depending on your needs.
+バナー広告コンテンツを表示するための基本メソッドです。この関数は、必要に応じて、いくつかのパラメーターを使用して調整できます。
 
-| **Method** | **Description** |
+| **メソッド** | **説明** |
 | --------- | --------------- |
-| `public static void Show ()` | Shows the banner ad with the default Placement ID and no callbacks. |
-| `public static void Show (BannerOptions options)` | Shows the banner ad with the default Placement ID, but fires the `showCallback` callback when the content is visible, and the `hideCallback` callback when the content is hidden. |
-| `public static void Show (string placementID)` | Shows the banner ad with a specific Placement ID, with no callbacks. |
-| `public static void Show (string placementID, BannerLoadOptions options)` | Shows the banner ad with a specific Placement ID, but fires the `showCallback` callback when the content is visible, and the `hideCallback` callback when the content is hidden. |
+| `public static void Show ()` | デフォルトのプレースメント ID を持つバナー広告を表示します。コールバックはありません。 |
+| `public static void Show (BannerOptions options)` | デフォルトのプレースメント ID を持つバナー広告を表示します。コンテンツが表示可能な場合は `showCallback` コールバックを発生させ、コンテンツが非表示の場合は `hideCallback` コールバックを発生させます。 |
+| `public static void Show (string placementID)` | 特定のプレースメント ID を持つバナー広告を表示します。コールバックはありません。 |
+| `public static void Show (string placementID, BannerLoadOptions options)` | 特定のプレースメント ID を持つバナー広告を表示します。コンテンツが表示可能な場合は `showCallback` コールバックを発生させ、コンテンツが非表示の場合は `hideCallback` コールバックを発生させます。 |
 
 #### BannerOptions
-Pass these options back to the SDK to notify it of events within the banner.
+これらのオプションを SDK に渡して、バナー内でイベントを通知します。
 
-| **Callback** | **Description** |
+| **コールバック** | **説明** |
 | ------------ | --------------- |
-| `public BannerCallback showCallback { get; set; }` | This callback fires when the banner ad is visible to the player. |
-| `public BannerCallback hideCallback { get; set; }` | This callback fires when the banner ad is hidden from the player. |
+| `public BannerCallback showCallback { get; set; }` | このコールバックは、バナー広告がプレイヤーに表示されたときに発生します。 |
+| `public BannerCallback hideCallback { get; set; }` | このコールバックは、バナー広告がプレイヤーに対して非表示になったときに発生します。 |
 
 #### BannerLoadOptions
-Pass these options back to the SDK to notify it of events when loading the banner.
+これらのオプションを SDK に渡して、バナーをロードしたときにイベントを通知します。
 
-| **Callback** | **Description** |
+| **コールバック** | **説明** |
 | ------------ | --------------- |
-| `public LoadCallback loadCallback [get, set]` | Fires when the banner ad is loaded and available to show. |
-| `public ErrorCallback errorCallback [get, set]` | This callback fires when an error occurs during the banner ad loading process. If this callback is invoked, assume the banner did not load. You may attempt to call Load again at a later time. |
+| `public LoadCallback loadCallback [get, set]` | バナー広告がロードされ、表示できる状態になったときに発生します。 |
+| `public ErrorCallback errorCallback [get, set]` | このコールバックは、バナー広告のロードプロセス中にエラーが発生した場合に発生します。このコールバックが呼び出された場合は、バナーがロードされなかったとみなされます。後でもう一度 Load の呼び出しを試行することができます。 |
 
 #### Hide
-This function allows you to hide a banner ad, instead of destroying it altogether.
+この関数を使用すると、バナー広告を除去する代わりに非表示にすることができます。
 
 ```
 public static void Hide (bool destroy = false);
 ```
 
-### Service properties
+### サービスのプロパティー
 #### isInitialized
-Returns whether the advertisement system is successfully initialized.
+広告システムが問題なく初期化されたかどうかを返します。
 
 ```
-static bool isInitialized [get, set] 
+static bool isInitialized [get, set]
 ```
 
 #### isSupported
-Returns whether the current platform is supported by the SDK.
+現在のプラットフォームが SDK でサポートされているかどうかを返します。
 
 ```
-static bool isSupported [get] 
+static bool isSupported [get]
 ```
 
 #### debugMode
-Controls the amount of logging output from the SDK.
+SDK からのログ出力数を制御します。
 
 ```
 static bool debugMode [get, set]
 ```
 
 #### version
-Returns the active Unity Ads SDK version.
+アクティブな Unity Ads SDK のバージョンを返します。
 
 ```
 static string version [get]
 ```
 
 #### isShowing
-Returns whether an ad is currently showing.
+広告が現在表示されているかどうかを返します。
 
 ```
-static bool isShowing [get, set] 
+static bool isShowing [get, set]
 ```
 
 
-[Back to top](#advertisements)
+[トップに戻る](#advertisements)
 
 
 ## Monetization
-Use the Monetization namespace to implement [Personalized Placements](https://unityads.unity3d.com/help/unity/personalized-placements-unity).
+[Personalized Placements](https://unityads.unity3d.com/help/unity/personalized-placements-unity) を実装するには、この Monetization 名前空間を使用します。
 
 ```
 using UnityEngine.Monetization;
 ```
 
 ### Initialize
-Initializes the SDK for your Project.
+プロジェクト用に SDK を初期化します。
 
 ```
 public static void Initialize (string gameID, bool testMode)
 ```
 
-The `gameId` parameter is the Project’s Game ID, which you can [find on the Developer Dashboard](#initializing-the-sdk). The `testMode` parameter indicates whether the game is in test mode. When `testMode` is `true`, you will only see test ads. When `testMode` is `false`, you will see live ads. It is important to use test mode prior to launching your game, to avoid being flagged for fraud.
+`gameId` パラメーターは、[Developer Dashboard で確認](#initializing-the-sdk)できる、プロジェクトのゲーム ID です。`testMode` パラメーターはゲームがテストモードであるかどうかを示します。`testMode` が `true` の場合、表示されるのはテスト広告のみです。`testMode` が `false` の場合、公開中の広告が表示されます。詐欺としてフラグが設定されないよう、ゲームのローンチ前にテストモードを使用することが重要です。
 
 ### IsReady
-Checks if `PlacementContent` is ready for the given Placement. 
+`PlacementContent` が特定のプレースメントに対して準備ができているかどうかをチェックします。
 
 ```
 public static boolean IsReady (string placementId);
 ```
 
-The `placementId` parameter is the [Placement ID as configured in the Developer Dashboard](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements). The function returns `true` if the `PlacementContent` is ready, or `false` if it isn’t.
+`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements) です。この関数は、`PlacementContent` の準備が完了している場合は `true`、それ以外の場合は `false` を返します。
 
 ### GetPlacementContent
-Returns the `PlacementContent` object for the given Placement.
+特定のプレースメントに対する `PlacementContent` オブジェクトを返します。
 
 ```
 public static PlacementContent GetPlacementContent (string placementId);
 ```
 
-The `placementId` parameter is the [Placement ID as configured in the Developer Dashboard](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements). The function returns a `PlacementContent` object if one is available, or null if it isn’t.
+`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements) です。この関数は、`PlacementContent` オブジェクトが利用可能な場合はそのオブジェクトを返し、それ以外の場合は null を返します。
 
-**Note**: When setting the `PlacementContent` as a variable, you must cast it as the correct type ([`ShowAdPlacementContent`](#showadplacementcontent) or [`PromoAdPlacementContent`](#promoadplacementcontent)). For more information, see documentation on [content types](https://unityads.unity3d.com/help/monetization/content-types).
+**注**：`PlacementContent` を変数として設定した場合は、それを正しいタイプ（[`ShowAdPlacementContent`](#showadplacementcontent) または [`PromoAdPlacementContent`](#promoadplacementcontent)）としてキャストする必要があります。詳細については、[コンテンツタイプ](https://unityads.unity3d.com/help/monetization/content-types)に関するドキュメントを参照してください。
 
 ### IMonetizationListener
-An interface that you implements and pass to the SDK.
+実装して SDK に渡すインターフェースです。
 
 ```
 public interface IMonetizationListener {   
@@ -319,36 +300,36 @@ public interface IMonetizationListener {
 ```
 
 #### OnPlacementContentReady
-Takes a Placement ID and `PlacementContent` object, and dictates how the SDK handles content that is ready to show.
+プレースメント ID と `PlacementContent` オブジェクトを受け取り、表示する準備ができたコンテンツを SDK でどのように処理するかを指示します。
 
 #### OnPlacementContentStateChange
-Dictates how the SDK handles a state change in the passed `PlacementContent`.  
+渡された `PlacementContent` における状態の変更を SDK でどのように処理するかを指示します。
 
 #### SetListener
-Sets the listener for `PlacementContent` events. The listener parameter is the listener for event callbacks.
+`PlacementContent` イベントのリスナーを設定します。この listener パラメーターは、イベントコールバックのリスナーです。
 
 ```
 public static void SetListener (IMonetizationListener listener);
 ```
 
 #### GetListener
-Returns the current Monetization listener. The listener object is the listener for event callbacks.
+現在の収益化リスナーを返します。listener オブジェクトは、イベントコールバックのリスナーです。
    
 ```
 public static IMonetizationListener GetListener ();
 ```
 
 ### PlacementContent
-An object representing monetization content that your Placement can display. 
+プレースメントで表示できる収益化コンテンツを表すオブジェクトです。
 
-#### RewardablePlacementContent 
-Extends the `PlacementContent` class, providing extensions for rewardable content.
+#### RewardablePlacementContent
+`PlacementContent` クラスを拡張し、報酬の付与が可能なコンテンツに拡張機能を提供します。
 
 #### ShowAdPlacementContent
-Extends the `RewardablePlacementContent` class, providing functionality for video ad content.
+`RewardablePlacementContent` クラスを拡張し、動画広告コンテンツに機能性を提供します。
 
 #### Show
-When `PlacementContent` is cast as `ShowAdPlacementContent`, display it using the `Show` function. You may pass a [callback method](#showadcallbacks) indicating whether the ad was finished, skipped, or failed to display, in order to handle in-game rewards.
+`PlacementContent` を `ShowAdPlacementContent` としてキャストすると、その表示には `Show` 関数が使用されます。ゲーム内報酬を処理するために、広告が最後まで視聴されたか、スキップされたか、表示できなかったかを示す[コールバックメソッド](#showadcallbacks) を渡すことができます。
 
 ```
 public void Show (ShowAdCallbacks showAdCallbacks)
@@ -356,16 +337,16 @@ public void Show (ShowAdCallbacks showAdCallbacks)
 public void Show (ShowAdFinishCallback finishCallback)
 ```
 
-For rewarded `PlacementContent`, use listeners to check if the content completes and handle the desired behavior.
+リワード型 `PlacementContent` の場合、リスナーを使用してコンテンツが完了したかどうかを確認し、目的の動作を処理します。
 
 #### ShowAdCallbacks
-A `ShowResult` enum is passed to `[[ShowOptions.resultCallback]]` after the ad runs.
+広告の実行後、`ShowResult` 列挙型で `[[ShowOptions.resultCallback]]` に渡されます。
 
-| Value | Description |
+| 値 | 説明 |
 | ----- | ----------- |
-| `Finished` | Indicates that the player watched the ad to completion. |
-| `Skipped` | Indicates that the player did not allow the ad to complete. |
-| `Failed` | Indicates that the ad failed to display. |
+| `Finished` | プレイヤーが広告を最後まで視聴したことを示します。 |
+| `Skipped` | プレイヤーが広告を最後まで視聴しなかったことを示します。 |
+| `Failed` | 広告の表示が失敗したことを示します。 |
 
 ```
 public delegate void ShowAdFinishCallback (ShowResult finishState);
@@ -378,14 +359,14 @@ public struct ShowAdCallbacks {
 }
 ```
 
-#### PromoAdPlacementContent 
-Extends the `ShowAdPlacementContent` class, providing functionality for [IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) content. For more information, see documentation on [**Native Promo**](https://unityads.unity3d.com/help/beta/native-promo).
+#### PromoAdPlacementContent
+`ShowAdPlacementContent` クラスを拡張し、[IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) コンテンツに機能性を提供します。詳細については、「[**Native Promo**](https://unityads.unity3d.com/help/beta/native-promo)」のドキュメントを参照してください。
 
 #### gamerSid
-A unique server identifier used in [server-to-server redeem callbacks](https://unityads.unity3d.com/help/resources/s2s-redeem-callbacks).
+[サーバー間のアイテム授受コールバック](https://unityads.unity3d.com/help/resources/s2s-redeem-callbacks)で使用される一意のサーバー識別子です。
 
 ```public string gamerSid```
 
 
 
-[Back to top](#overview)
+[トップに戻る](#overview)
