@@ -1,108 +1,104 @@
-/*  
-Title: Advertising FAQs  
-Sort: 100  
-*/
+# 広告出稿に関する FAQ
+##  クイックリンク
+### 新しいキャンペーンダッシュボードに関する FAQ
+* [新しいダッシュボードの変更点は何ですか？](#what-has-changed-in-the-new-dashboard-)
+* [新しいダッシュボードはいつから有効になりますか？](#when-is-the-new-dashboard-live-)
+* [既存のキャンペーンを新しいダッシュボードに移行するために必要な作業はありますか？](#do-i-need-to-do-anything-to-move-my-existing-campaigns-to-the-new-dashboard-)
+* [キャンペーンのセットアップ方法に変更はありますか？](#has-the-way-i-set-up-campaigns-changed-)
+* [キャンペーンの承認プロセスに変更はありますか？](#has-the-campaign-approval-process-changed-)
 
-# Quick links
-### New Campaigns dashboard FAQs
-* [What has changed in the new dashboard?](#what-has-changed-in-the-new-dashboard-)
-* [When is the new dashboard live?](#when-is-the-new-dashboard-live-)
-* [Do I need to do anything to move my existing campaigns to the new dashboard?](#do-i-need-to-do-anything-to-move-my-existing-campaigns-to-the-new-dashboard-)
-* [Has the way I set up campaigns changed?](#has-the-way-i-set-up-campaigns-changed-)
-* [Has the campaign approval process changed?](#has-the-campaign-approval-process-changed-)
+### 広告アカウントに関する FAQ
+* [以前と同じログイン資格情報を使用して新しいダッシュボードにアクセスすることはできますか？](#can-i-access-the-new-dashboard-with-the-same-login-credentials-as-before-)
+* [自分の組織にユーザーを追加する方法を教えてください。](#how-do-i-add-users-to-my-organization-)
+* [アプリが表示されないのはなぜですか？](#why-can-t-i-see-my-apps-)
 
-### Advertising account FAQs
-* [Can I access the new dashboard with the same login credentials as before?](#can-i-access-the-new-dashboard-with-the-same-login-credentials-as-before-)
-* [How do I add users to my organization?](#how-do-i-add-users-to-my-organization-)
-* [Why can’t I see my apps?](#why-can-t-i-see-my-apps-)
+### キャンペーンのパフォーマンスに関する FAQ
+* [自分のキャンペーンのパフォーマンスを改善する方法を教えてください。](#how-can-i-improve-my-campaign-s-performance-)
+* [自分の他のゲームをプロモーションするようにキャンペーンを設定できますか？](#can-i-configure-campaigns-to-promote-my-other-games-)
+* [特定のアプリに自分のキャンペーンが表示されないようにすることはできますか？](#can-i-block-specific-apps-from-showing-my-campaign-)
+* [インストール数が増減します。なぜですか？](#why-did-my-install-volume-change-)
 
-### Campaign performance FAQs
-* [How can I improve my campaign’s performance?](#how-can-i-improve-my-campaign-s-performance-)
-* [Can I configure Campaigns to promote my other games?](#can-i-configure-campaigns-to-promote-my-other-games-)
-* [Can I block specific apps from showing my campaign?](#can-i-block-specific-apps-from-showing-my-campaign-)
-* [Why did my install volume change?](#why-did-my-install-volume-change-)
+# 新しいキャンペーンダッシュボードに関する FAQ
+[新しい広告主用ダッシュボード](https://acquire.dashboard.unity3d.com)は、ユーザー獲得キャンペーンを素早く、スムーズに管理できるように UI が改良されたセルフサービス式のシステムです。手慣れた操作性を保証するために、以前のバージョンと類似したインターフェースと機能を使用していますが、新機能も複数追加しております（今後も追加予定です）。
 
-# New Campaigns dashboard FAQs
-The [new advertiser dashboard](https://acquire.dashboard.unity3d.com) is a self-serve system with improved UI to enable faster, smoother user acquisition campaign management. To ensure familiarity, it uses a similar interface and functionality to the previous version, but includes several new features (with more on the way in the coming months).
+### 新しいダッシュボードの変更点は何ですか？
+* **キャンペーンの構造**：1 つのキャンペーンの下で複数のクリエイティブパックを実行できるようになりました。つまり、キャンペーン名の中にビデオの名前を入れる必要がなくなりました。各クリエイティブパックのパフォーマンスを追跡するには、トラッキング URL に動的な ```{creative_pack}``` マクロを追加するか、ダッシュボードか更新された[統計 API](https://unityads.unity3d.com/help/advertising/stats-api) からレポートを取得します。
 
-### What has changed in the new dashboard?
-* **Campaign structure**: You can now run multiple creative packs under the same campaign. This means you no longer need the video name in the campaign name. You can track each creative pack’s performance by adding the dynamic ```{creative_pack}``` macro in your tracking URL, or by pulling reports from the dashboard or updated [Statistics API](https://unityads.unity3d.com/help/advertising/stats-api).
+* **柔軟なキャンペーン管理ツール**：一括 CPI 編集など、キャンペーンを設定するための便利なツールを新しく追加しました。
 
-* **Flexible campaign management tools**: We’ve added convenient new tools for configuring campaigns, such as bulk CPI editing.
+* **データモデルとアルゴリズム**：新しいダッシュボードでは、アルゴリズムの動作は以前とまったく同じままに、各キャンペーンに含まれるすべてのクリエイティブパック間のパフォーマンスを自動的に最適化します。
 
-* **Data model and algorithm**: With the new dashboard, our algorithm works exactly the same as it did before, while automatically optimizing performance between all creative packs included in each campaign.
+* **レポート**：新しい、強化された統計 API があります。他の特徴に加え、コストデータを使用して、クリエイティブパック別やソース ID 別のレポートを生成できるようになりました。詳細については、[統計 API ガイド](https://unityads.unity3d.com/help/advertising/stats-api)の更新版を参照してください。
 
-* **Reporting**: There is a new, enhanced Statistics API. You can now generate reports by creative pack or Source ID, with cost data in addition to other features. Be sure to check out the updated [Statistics API guide](https://unityads.unity3d.com/help/advertising/stats-api) for more details.
+* **アクセス**：1 回ログインするだけで、自分の組織全体のキャンペーンを管理できます。
 
-* **Access**: Manage campaigns across all of your organizations with a single login.
+### 新しいダッシュボードはいつから有効になりますか？
+新しい広告主用ダッシュボードは、新しいキャンペーンや移行されたキャンペーンで**現在**ご利用いただくことができます。現在 Unity の広告オペレーションチームは、既存の広告主キャンペーンをすべて移行しているところで、3 月末までに完了する予定です。
 
-### When is the new dashboard live?
-The new advertiser dashboard is available **now** for new and migrated campaigns. Our Ad Ops team is currently migrating all existing advertiser campaigns, and expect them to be fully available by end of March.
+### 既存のキャンペーンを新しいダッシュボードに移行するために必要な作業はありますか？
+移行に必要な作業はありません。Unity は皆様に代わり、一般的なキャンペーン構造とマッピングを保持しながら移行を行っています。また新しいダッシュボードでは、ターゲティングは同じであるもののクリエイティブパックが異なる複数のキャンペーンを 1 つのキャンペーンに統合する予定です。
 
-### Do I need to do anything to move my existing campaigns to the new dashboard?
-No! We will handle it for you, maintaining the general campaign structure and mapping. We will also consolidate multiple campaigns with the same targeting but different creative packs into one campaign in the new dashboard. 
+### キャンペーンのセットアップ方法に変更はありますか？
+変更はありません。使い慣れた UI で操作できるよう、新しい UI には以前の UI と類似した機能を持たせています。新しいダッシュボードでキャンペーンをセットアップするための大まかなチュートリアルを、こちらの[デモビデオ](https://drive.google.com/open?id=1ZQGmrgfi5ZM0YoViI7eIxAK5bZkTuHPp)で紹介しています。
 
-### Has the way I set up campaigns changed?
-No. To ensure familiarity, the new UI has similar functionality to the previous version. Watch this [demo video](https://drive.google.com/open?id=1ZQGmrgfi5ZM0YoViI7eIxAK5bZkTuHPp) for a high-level walkthrough of setting up a campaign in the new dashboard. 
+### キャンペーンの承認プロセスに変更はありますか？
+変更はありません。Unity では、キャンペーンを有効化するためには、今後も以下の構成要素を審査する必要があります。
 
-### Has the campaign approval process changed?
-No. We still need to review the following components of your campaign prior to activating it live:
+* クリエイティブパックの内容が適切な形式になっているかどうか。
+* クリエイティブパックの内容に過度に露骨な性描写が含まれていないかどうか。
+* 予算と入札が最小要件を満たしているかどうか。
+* Google Play アイコンが iOS のクリエイティブパックに表示されていないかどうか。
+* サーバー間のトラッキングリンクが検証済みかどうか。
 
-* Creative pack content is in the correct format.
-* Creative pack content is not overly graphic or sexually explicit.
-* Budgets and bids meet the minimum requirements.
-* Google Play icons do not appear in iOS creative packs.
-* Server-to-server tracking links are validated.
+審査プロセスを迅速に進めるには、「**キャンペーンの設定**」ドキュメントの「[**クリエイティブパック**](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)」セクションに記載されている要件に従うようにしてください。
 
-To expedite the review process, please be sure to follow the requirements detailed in the [**Creative packs**](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs) section of the **Configuring campaigns** documentation.
+48 営業時間を経過してもキャンペーンがモデレーションを受けない場合は、[広告オペレーションチームに問い合わせて](https://unityads.unity3d.com/help/help/contact)ステータスを確認してください。
 
-If your campaign hasn’t received moderation after 48 business hours, please [contact the Ad Ops team](https://unityads.unity3d.com/help/help/contact) to follow up on its status.
+## 広告アカウントに関する FAQ
+### 以前と同じログイン資格情報を使用して新しいダッシュボードにアクセスすることはできますか？
+はい、できます。新しい[ダッシュボード](https://acquire.dashboard.unity3d.com)にも、以前と同じ資格情報を使用してログインしてください。
 
-# Advertising account FAQs
-### Can I access the new dashboard with the same login credentials as before?
-Yes. Please log in to the new [dashboard](https://acquire.dashboard.unity3d.com) with the same credentials that you used before. 
+### 自分の組織にユーザーを追加する方法を教えてください。
+組織に新しいメンバーを追加するには、オーナーかマネージャーの権限が必要です。この操作の手順は次のとおりです。
 
-### How do I add users to my organization?
-You must have owner or manager privileges to add new members to an organization. To do so, follow these steps:
+1.[Unity アカウントにサインインします。](https://id.unity.com/)
+2.左のナビゲーションバーで「**Organizations**」を選択します。これにより、自分のアカウントに関連付けられている組織のリストが表示されます。
+3.新しいメンバーを追加する組織に移動し、「**Manage**」設定アイコンを選択します。
+4.組織のプロフィールページで、左のナビゲーションバーから「**Members & Groups**」を選択します。
+5.「**+ Add members**」を選択します。
+6.メールアドレスを手入力するか、メールアドレスのリストからコピーアンドペーストします。複数のメンバーを追加するには、メールアドレスをスペースかカンマで区切るか、メールアドレスごとに改行します。
+7.追加する新しいメンバーの役割を選択したら、「**Next**」を選択します。割り当てることができるのは、自分の役割と同等、またはそれよりも下の役割のみです。
+8.設定を確認したら、「**Invite members**」を選択します。
 
-1. [Sign in to your Unity account](https://id.unity.com/)
-2. Select **Organizations** on the left navigation bar. This displays a list of organizations associated with your account. 
-3. Navigate to the organization you wish to add a new member to, then select the **Manage** settings icon. 
-4. On the organization profile page, select **Members & Groups** from the left navigation bar.
-5. Select **+ Add members**.
-6. Enter emails manually or copy paste from a list of emails. To add multiple members, separate email addresses with a space or comma, or enter each email on a new line.
-7. Select a role for the new members you’re adding, then select **Next**. Note that you can only assign roles that are equal or less than your role.  
-8. Review the settings, then select **Invite members**.
+### アプリが表示されないのはなぜですか？
+最も一般的な理由として考えられるのが、間違った組織を表示しているケースです。新しい UDN アカウントを作成すると新しい組織も作成されますが、メールアドレスにデフォルトの組織として自動的に設定されるわけではありません。ダッシュボードの右上隅で正しい組織が選択されていることを確認してください。正しい組織にアクセスできない場合は、組織のオーナーに自分を追加するよう依頼します。それでも問題が解決しない場合は、[広告オペレーションチームまでご連絡ください](https://unityads.unity3d.com/help/help/contact)。
 
-### Why can’t I see my apps?
-The most common cause of this is viewing the wrong organization. When you create a new UDN account, it also creates a new organization for you, but does not automatically set that organization as the default for that email. Verify that the correct organization is selected in the top-right corner of the dashboard. If you do not have access to the correct organization, you may request that the organization’s owner adds you. If the problem persists, please [contact Ad Ops](https://unityads.unity3d.com/help/help/contact). 
+##  キャンペーンのパフォーマンスに関する FAQ
+### 自分のキャンペーンのパフォーマンスを改善する方法を教えてください。
+Unity Ads の機械学習アルゴリズムは最適なユーザーを検索するよう常に動作していますが、広告キャンペーンを成功に導くための主な要因として、以下の 2 つがあります。
 
-# Campaign performance FAQs
-### How can I improve my campaign’s performance?
-Our machine learning algorithm will always work to find the best users for you. However, there are two main factors that contribute to a successful ad campaign: 
+* コンバージョン率を高める魅力的なクリエイティブを使用する。
+* 競争力のある CPI 入札を行う。
 
-* Use engaging creatives that drive conversion rate.
-* Make competitive CPI bids. 
+成功の鍵は、ユーザーのエンゲージメントを高めることです。さらに多くのヒントを「[キャンペーンの最適化](https://unityads.unity3d.com/help/advertising/campaign-optimization)」のドキュメントで紹介しています。広告を最大限に活用していただけるように、この記事は継続的に更新していく予定です。
 
-The key to success is high user engagement. For more tips, please see documentation on [Optimizing campaigns](https://unityads.unity3d.com/help/advertising/campaign-optimization). We will continue updating this article to help you get the most out of your advertisements!
+### 自分の他のゲームをプロモーションするようにキャンペーンを構成できますか？
+もちろんです！クロスプロモーションはオープンベータ版の機能で、パブリッシャーはこの機能を使用すると、自社のゲームのプロモーションを広告プレースメントのバックフィルとして表示できます。クロスプロモーションは通常の広告と同じように動作しますが、トラフィックを自分のアプリに誘導します。クロスプロモーションキャンペーンのセットアップの詳細については、[こちら](https://unityads.unity3d.com/help/beta/cross-promotions)をクリックしてください。
 
-### Can I configure Campaigns to promote my other games?
-Yes! Cross-Promotion is an open beta feature that allows publishers to backfill ad Placements with promotions for their own games. A Cross-Promotion works just like regular advertisements, but drives traffic to your own apps. For more information on setting up a cross-promotional Campaign, click [here](https://unityads.unity3d.com/help/beta/cross-promotions).
+### 特定のアプリに自分のキャンペーンが表示されないようにすることはできますか？
+はい、できます。[広告オペレーションチームに連絡して](https://unityads.unity3d.com/help/help/contact)、ID によって特定のアプリをブロックする方法についてお問い合わせください。
 
-### Can I block specific apps from showing my campaign?
-Yes. Please [contact the Ad Ops team](https://unityads.unity3d.com/help/help/contact) to inquire about blocking specific apps by their ID.
+### インストール数が変化しました。なぜですか？
+キャンペーン期間中、パフォーマンスに多少の変動が出るのは自然なことです。キャンペーンによっても異なりますが、1 週間で 10%～15% 程度の増減であれば、通常の変動幅のうちと考えられます。しかし、それを超える大きな変動が起きた場合は、何らかの問題が生じている可能性があります。
 
-### Why did my install volume change?
-During the course of a campaign, it is natural to see some performance fluctuations. Though the figure may vary from campaign to campaign, a 10-15% variation from week to week is considered normal. However, a greater spike than this might indicate a deeper issue.
+インストール数減少の原因には以下のようなものがあります。
 
-Some factors contributing to a decrease in volume include:
+* **クリエイティブのパフォーマンスが低い**：インストール数が徐々に減少している場合、広告に新鮮さがなくなってきた可能性があります。新しいクリエイティブを導入したものの、以前のクリエイティブほどユーザーの反響を呼べなかったという場合も、コンバージョン率の低下、ひいてはインストール数の低下を招くことがあります。
+* **広告主側の競争状況が変化した**：Unity Ads の広告在庫は常に入れ替わり、増加しています。ときには、新しく開始された広告キャンペーンが他を圧するパフォーマンスを示し、パブリッシャーの広告在庫がそちらに集中することがあります。この場合の対策としては、入札額を上げてこの広告在庫との競争力を高めることが考えられます。
+* **パブリッシャー側に変化があった**：まれに、パブリッシャーが広告在庫からトラフィックをすべて引き上げてしまう場合があります。
+* **トラッキングに問題がある**：利用中のサードパーティのトラッキングサービスがダウンしている、または予告なくポストバック URL やトラッキング URL が変更されている場合もあります。
 
-* **Underperforming creatives**: A gradual decrease in volume over time can suggest ad fatigue. The introduction of a new creative that resonates less with your audience can also cause decreased conversion rates, and thus a decrease in volume.
-* **A change in the competitive advertiser-side landscape**: Our inventory is constantly changing and growing. Occasionally new campaigns vastly outperform the rest of our platform, thus receiving preferential publisher inventory. If this happens, you can raise your bids to compete for this inventory.
-* **A change in publishers**: Rarely, a publisher will remove their traffic from the inventory altogether.
-* **A tracking issue**: This could be due to an outage in your third-party tracking service, or an uncommunicated change to the postback or tracking URLs.
+逆にパフォーマンスが上昇した場合は、上記とは逆の要因が考えられます。
 
-On the other side of the coin, the inverse reasons can cause increases in volume:
-
-* **The addition of a well-matched publisher**: We constantly add new publishers. If we happen to add a publisher whose users are particularly engaged with your ads, you may see volume suddenly skyrocket.
-* **High-performing new creatives**: Advertisers often see noticeable volume increases after conducting a trailer refresh. Rotating in new trailers approximately once per quarter is a best practice if resources permit.
+* **相性のいいパブリッシャーが出現した**：Unity Ads は常に新しいパブリッシャーの増加に努めています。自分の広告に特に高いエンゲージメントを示すユーザー層を抱えるパブリッシャーが参加した場合、パフォーマンスが急上昇することがあります。
+* **新しいクリエイティブのパフォーマンスが高い**：新しいトレイラーを導入した後は、顕著にインストール数が増えることがよくあります。リソースに余裕があれば、四半期に一度程度は新しいトレイラーを投入することをおすすめします。
