@@ -1,99 +1,86 @@
-/*  
-Title: Audience Pinpointer  
-Sort: 6 
-*/
+# Audience Pinpointer
 
-## Overview
-Audience Pinpointer is a powerful user acquisition service that uses machine learning to help you find the players most likely to have value beyond the app install. Using dynamic pricing, Audience Pinpointer allows you to bid more for predicted high-value users and less for easy to find users.
+## 概要
+Audience Pinpointer は強力なユーザー獲得サービスです。機械学習により、アプリをインストールする以上の行動をする可能性が格段にあるプレイヤーを見つけ出してくれます。動的価格設定を使用して、品質の高いユーザーにはより高く、簡単に見つかるユーザーにはより低く入札を行えるようにします。
 
-![Target high-value users with Audience Pinpointer.](https://github.com/Applifier/unity-ads/wiki/advertising/APP.png)
+![キャンペーンを利用したユーザーターゲティングを最大限に活用しましょう。](https://github.com/Applifier/unity-ads/wiki/advertising/APP.png)
 
-### How it works
-Unity’s machine-learning model utilizes real-time valuation of the user at the point of an ad request. The algorithm decides on a bid for each user based on individual valuation. The system updates constantly based on actual user behavior and the preferences of millions of users across Unity’s platform.
+### 仕組み
+Unity の機械学習モデルは、広告のリクエストがあった時点でユーザーのリアルタイム査定を実行します。このアルゴリズムは、各ユーザーに対し個々の査定に基づいて入札額を決定します。このシステムは、実際のユーザーの行動と Unity のプラットフォーム全体における数百万のユーザーの好みを基に常時アップデートされます。
 
-![Audience Pinpointer's machine learning model.](https://github.com/Applifier/unity-ads/wiki/advertising/APPmodel.png)
+![Audience Pinpointer の仕組み](https://github.com/Applifier/unity-ads/wiki/advertising/APPmodel.png)
 
-Audience Pinpointer offers two models to choose from:
+### アプリインストール以後の目標を達成する
+Audience Pinpointer では、以下に示す 2 つのモデルから選択できます。
 
-* [**Retention**](#optimizing-for-retention): Optimize for retention to acquire users who are more likely to play your game for 7 or more days.
-* [**ROAS**](#optimizing-for-revenue): Optimize for revenue to acquire users based on their predicted spend and maximize return on ad spend (ROAS) during their first 7 days in your game.
+* リテンションのための最適化。これにより、7 日間以上ゲームを続ける可能性が高いユーザーを獲得します。
+* 収益のための最適化。これにより、予測された支出値に基づいてユーザーを獲得し、ゲームを始めてから最初の 7 日間で広告の費用対効果（ROAS）を最大化します。
 
-#### Optimizing for retention
-This campaign strategy targets users that are likely to remain in your game 7 days after install. Audience Pinpointer uses dynamic pricing so you can pay the right price across the entire user base. This approach has proven to be most successful for games that mainly monetize from ads.
+## スタートガイド
+Audience Pinpointer は、簡単な 3 つのステップで実装することができます。
 
-For example:
+1.インストール後のセッションと購入イベントを Unity に渡せるようにする。
+2.Unity がイベントの取り込みと検証を確認する。
+3.Unity に問い合わせてキャンペーンの有効化を依頼する。
 
-* Your game’s median D7 Retention is 10%.
-* Potential User 1's predicted D7 Retention for your game is 20%, or twice the median.
-    * The bid for Potential User 1 is base CPI x2
-* Potential User 2's predicted D7 Retention for your game is 5%, or half the median.
-    * The bid for Potential User 2 is base CPI x0.5.
+## 実装
+動的な Audience Pinpointer キャンペーンは、標準のキャンペーンとうまく連動します。それぞれが最適化のためにデータを異なるレベルで見ているためです。
 
-#### Optimizing for revenue
-This campaign strategy targets users that are predicted to spend, and uses dynamic bids to acquire them at the right price. Revenue optimization campaigns help you achieve your return on ad spend (ROAS) goals, which is expressed as the revenue a player generates in their first 7 days playing your game, divided by your cost to acquire them.
+Audience Pinpointer では、インストール後の（リテンションを示す）セッションイベントとアプリ内課金イベントを渡すことが求められます。これにより Unity が適切なユーザーを動的に検索することが可能になります。必要な情報は、動的なキャンペーンの戦略に応じて異なります。
 
-For maximum impact, Unity recommends running revenue-optimized campaigns alongside retention-optimized campaigns and standard CPI campaigns that optimize towards the best install conversion rates.
+### リテンションのための最適化
+このキャンペーン戦略は、インストール後に 7 日間ゲームに留まる可能性が高いユーザーをターゲットにしています。Audience Pinpointer は動的価格設定を使用するため、ユーザーベース全体で適切な価格を支払うことが可能になります。このアプローチは、主に広告からマネタイズするゲームには最も効果が高いことが証明されています。
 
-For example:
+例：
 
-* Your target 7-day ROAS is 10%, meaning a user should spend 10% of the amount you bid to acquire them during their first 7 days in the game.
-* Your maximum CPI bid is $20.
-* Audience Pinpointer predicts Potential User 1 will generate $1 of revenue during their first 7 days in the game. 
-    * The CPI bid for Potential User 1 is $10 ($1 / 0.1 = $10, which is within your maximum bid range).
-* Audience Pinpointer predicts Potential User 2 will generate $5 of revenue during their first 7 days in the game.
-    * The CPI bid for Potential User 2 is $20 ($5 / 0.1 = $50, which exceeds the $20 maximum bid cap).
+* ゲームの Day 7 （D7）リテンションの中央値が 10%。
+* ゲームの潜在ユーザー 1 の予測された D7 リテンションは 20% で、中央値の 2 倍となる。
+  * 潜在ユーザー 1 の入札額は基本 CPI x 2。
+* ゲームの潜在ユーザー 2 の予測された D7 リテンションは 5% で、中央値の半分となっている。
+  * 潜在ユーザー 2 の入札額は基本 CPI x 0.5 となる。
 
-## Getting started
-Dynamic Audience Pinpointer campaigns work very well alongside standard ones, because they each look at different levels of data to optimize. Implement Audience Pinpointer campaigns in three basic steps:
+#### Audience Pinpointer キャンペーンを実行するために Unity に必要なもの
+このような評価を行うため、Unity にはプレイヤーのインストール後ゲームセッションからのデータが必要になります。データを渡す方法の詳細については、「[**Unity にインストール後のイベントを渡す**](https://unityads.unity3d.com/help/advertising/post-install-events)」のドキュメントを参照してください。
 
-1. Enable the passing of post-install session and purchase events to Unity.
-2. Unity confirms ingestion and validation of events.
-3. Configure a retention or ROAS campaign in the [Acquire dashboard](https://acquire.dashboard.unity3d.com/).
+インストール後のイベントを渡す準備が完了したら、担当のアカウントマネージャーか、[Unity Ads チーム](mailto:unityads-sales@unity3d.com)に以下の情報を添えてご連絡ください。
 
-### Passing post-install events
-Audience Pinpointer requires you to pass post-install session events (indicating retention) and in-app purchase events, which allows Unity to dynamically find the right users. For instructions on how to do this, see documentation on [passing post-install events to Unity](https://unityads.unity3d.com/help/advertising/post-install-events#required-audience-pinpointer-event-parameters).
+* ターゲットとなる国
+* 国ごとの基本入札額（動的入札の底値となります）
+* 新しいキャンペーンの名前（標準のキャンペーンと同様の名前に「Retention」を付けたものなど）とその予算
 
-After Unity validates your post-install events, you will be able to create Audience Pinpointer campaigns in the dashboard.
+これらの情報を確認し次第、Unity は既存の標準のキャンペーン（クリエイティブとトラッキングリンク含む）から動的なキャンペーンを作成し、[ダッシュボード](https://acquire.dashboard.unity3d.com)で監視できるようにします。
 
-### Creating Audience Pinpointer campaigns
-To create a new Audience Pinpointer campaign:
+### 収益のための最適化
+このキャンペーン戦略がターゲットにするのは、支払いが見込まれるユーザーです。これらのユーザーを適切な価格で獲得するために動的入札を使用します。収益の最適化キャンペーンは、ROAS 目標の達成に役立ちます。ROAS は、プレイヤーがゲームを始めてから最初の 7 日間で生み出す収益を、プレイヤー獲得にかかったコストで割ったものです。
 
-1. From the [Acquire dashboard](https://acquire.dashboard.unity3d.com/), navigate to the game you want to advertise and click **Create campaign**.
-2. In the campaign creation dialogue, give the campaign a name, then select **Retention** or **ROAS**.
+効果を最大限に高めるため、収益に最適化されたキャンペーンを、リテンションに最適化されたキャンペーンおよび標準の CPI キャンペーンと同時に実行することを推奨しています。これにより、インストールのコンバージョン率を最高にするための最適化が行われます。
 
-**Note**: If Unity has not validated post-install event data for your game, these options will be unavailable.
+例：
 
-![Creating a new Audience Pinpointer campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/CreateAPPCampaign.png)
+* 7 日間の ROAS 目標は 10% なので、ユーザーを獲得するために入札した額の 10% を、ゲームを始めてから最初の 7 日間にユーザーが支払う必要がある。
+* 最大の CPI 入札額は 20 米ドル。
+* Audience Pinpointer は潜在ユーザー 1 がゲーム開始後 7 日間の間に 1 米ドルの収益を生み出すと予測している。
+  * 潜在ユーザー 1 の CPI 入札額は 10 米ドル（1 米ドルを 0.1 で割ると 10 米ドル、最大入札額の範囲内に収まっている)。
+* Audience Pinpointer は潜在ユーザー 2 がゲーム開始後 7 日間の間に 5 米ドルの収益を生み出すと予測している。
+  * 潜在ユーザー 2 の CPI 入札額は 20 米ドル（5 米ドルを 0.1 で割ると 50 米ドル、最大入札額の上限である 20 米ドルを超えている）。
 
-### Configuring campaign parameters
-Scroll to the **Countries and Bids** section of the campaign configuration menu to view eligible countries to target for retention. Click **Adjust** to edit the parameters of each geo. 
+#### Audience Pinpointer キャンペーンを実行するために Unity に必要なもの
+このような評価を行うため、Unity にはプレイヤーのインストール後購入アクティビティからのデータが必要になります。データを渡す方法の詳細については、「[**Unity にインストール後のイベントを渡す**](https://unityads.unity3d.com/help/advertising/post-install-events)」のドキュメントを参照してください。
 
-#### Retention campaigns
-Specify **Base** and **Max** bids for each geo you want to target. The base bid is the CPI you are willing to pay for the average user eligible for this campaign, and the max bid is the highest CPI you are willing to pay for a user who is likely to stay in your game. The bidding algorithm uses this information to dynamically set your bid for each user based on their predicted retention. While the bid may fluctuate slightly above our below the base bid, it will never exceed the max bid. 
+インストール後のイベントを渡す準備が完了したら、担当のアカウントマネージャーに以下の情報を添えてご連絡ください。
 
-You can edit these values individually, or check multiple geos to execute bulk changes (increase or decrease by value, increase or decrease by percent, or set to a value).  
+* 現実的な 7 日間の ROAS 目標
+* プラットフォームと国ごとの実際の 7 日間の ROAS
+* 最大入札額（品質の高いユーザーを獲得するために支払っても構わない最大額）
+* 新しいキャンペーンの名前（標準のキャンペーンと同等の名前に「ROAS」を付けたものなど）とその予算
 
-![Configuring a retention campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/APPRetentionCampaign.png)
+この情報を確認し次第、Unity は既存の標準のキャンペーン（クリエイティブとトラッキングリンク含む）を複製して動的なキャンペーンを作成し、[ダッシュボード](https://acquire.dashboard.unity3d.com)で監視できるようにします。Audience Pinpointer は、推定ユーザー価値と 7 日間の ROAS 目標に基づいて入札額を計算します。レポートに関して変更はなく、各インストールのユーザーごとの CPI 値を確認することができます。インストールへの支払いは、インストールが実行されてから発生します。
 
-For more information, see section on [optimizing for retention](#optimizing-for-retention). 
+#### ROAS 目標と最大 CPI の設定
+類似した標準の CPI キャンペーンで以前に達成した、7 日間の ROAS を参照してください。ROAS 目標は、これまでのものと同じ程度に設定する必要があります。目標を高く設定しすぎると、非現実的なユーザー基準によってスケールが制限され、トラフィックの減少につながるおそれがあります。概して、ROAS 目標が高いほど CPI 入札額が低くなるので、ROAS 目標を極端に高く設定すると CPI 入札額が非常に低くなります。これにより、多くのインプレッションを獲得する可能性が少なくなります。同様に、Audience Pinpointer は予測値に基づいて入札額を動的に決定するため、最大 CPI 入札を低く設定すると、品質の高いユーザーを逃す可能性があります。CPI の上限を低くすると、通常はインストール数が減り、インストールの質が低くなります。
 
-#### Revenue campaigns
-Specify the **D7 ROAS goal** and your **Max** bid for each geo you want to target. The **D7 ROAS goal** is a realistic return on ad spend (%) you’d like to see for a new user after 7 days in your game, while the **Max** bid is the absolute most you are willing to spend to acquire a high-quality user. You can edit these values individually, or check multiple geos to execute bulk changes (increase or decrease by value, increase or decrease by percent, or set to a value).
+Audience Pinpointer は D7 リテンションと ROAS を予測します。このため、キャンペーンのパフォーマンスに基づいて目標を上げ下げする前に、少なくとも丸 1 ～ 2 週間は提供されたガイドラインを使用してデータを発達させてください。
 
-![Configuring a revenue campaign.](https://github.com/Applifier/unity-ads/wiki/advertising/APPRevenueCampaign.png)
+#### ホワイトリストとブラックリスト
+ホワイトリストやブラックリストに登録されている動的なキャンペーンのゲームは、最適化が純粋にユーザー向けとなっていることから、すべてクリアされることになります。これはベストプラクティスと見なされていますが、動的なキャンペーンにこれらのリストを保持する必要がある場合は、アカウントマネージャーにご連絡ください。
 
-**Tip**: Base your D7 ROAS goal on a gross revenue figure to achieve realistic RAS performance with Audience Pinpointer. 
-
-Audience Pinpointer calculates bids based on estimated user value and your day-7 ROAS goal. Nothing changes on the reporting side, as you still get the CPI value per user for each install. You will not pay for the install until it takes place. 
-
-#### Setting ROAS targets and max CPI
-Look at the 7-day ROAS you’ve historically achieved with similar static CPI campaigns. The ROAS target should be similar to what you’ve observed so far. If you set the target too high, unrealistic user criteria may limit scale and lead to reduced traffic. In general, the higher your ROAS target, the lower your CPI bids, so setting extremely high ROAS targets yields very low CPI bids that are unlikely to win many impressions. Similarly, because Audience Pinpointer dynamically prices bids based on predicted value, setting low maximum CPI bids can cause you to miss out on high-value users. Low CPI caps typically yield less installs and lower value installs.
-
-Audience Pinpointer predicts 7-day retention and ROAS, so allow at least a full week or two using the provided guidelines to let the data mature before adjusting the target up or down based on campaign performance.
-
-**Note**: Unity has lowered the data requirements threshold to create an Audience Pinpointer campaign. While lowering these data limits enables you to start and expand these campaigns faster, new campaigns and new geos still require time to mature and collect more data to improve their prediction accuracy. For new campaigns or eligible geos, Unity recommends starting with a lower max CPI and observing performance before increasing it.
-
-You will also be able to view suggested D7 ROAS goals based on the last 30 days from all campaigns of this storeId. Lastly, you will be able to view the D7 ROAS Last 30 Days which is the GEO-specific D7 ROAS of the past 30 days for that campaign under the campaign-view.
-
-### Whitelists and Blacklists
-Note that Unity recommends that you clear any whitelisted or blacklisted games for dynamic campaigns, as they are purely optimized towards users. This is considered a best practice, but you may speak to your Unity representative if you wish to retain these lists for your dynamic campaign(s).
