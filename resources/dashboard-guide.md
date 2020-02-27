@@ -1,297 +1,229 @@
-/*
-Title: Dashboard guide  
-Sort: 1
-*/
+# ダッシュボードガイド
 
+[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブには、Unity プロジェクト全体の収益化を管理するためのツールが用意されています。このダッシュボードから[プレースメント](https://unityads.unity3d.com/help/monetization/placements)、フィルター、テストデバイス、IAP プロモーション、収益レポートを設定して予想収益を最大化できます。
 
-The **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/) provides tools to manage monetization across your Unity Projects. From the dashboard, you can configure [Placements](https://unityads.unity3d.com/help/monetization/placements), filters, test devices, IAP Product Catalogs, and revenue reports to maximize your earning potential.
+# 組織レベルの操作
+デフォルトでは、ダッシュボードへの入力は組織レベルで行います（詳細については、「[Unity Organizations](https://docs.unity3d.com/2018.1/Documentation/Manual/OrgsUnityOrganizations.html)」を参照してください）。「**Operate**」ランディングページ上の情報は、特定のプロジェクトではなく、組織全体に適用されます。
 
-## Organization-level navigation
-By default, you enter the dashboard at the Organization level (for more information, see [Unity Organizations](https://docs.unity3d.com/2018.1/Documentation/Manual/OrgsUnityOrganizations.html)). The information on the **Operate** landing page applies to your entire Organization, rather than a specific Project. 
+![ダッシュボードの「Operate」タブの組織レベルの操作](https://github.com/Applifier/unity-ads/wiki/resources/OperateNav.png)
 
-![Org-level navigation for the Operate dashboard](https://github.com/Applifier/unity-ads/wiki/resources/OrgNav.png)
+左のナビゲーションバーを使用して目的のオプションを選択します。
 
-Use the left navigation bar to select your desired option.
+## Dashboard
+左のナビゲーションバーから「**Dashboard**」を選択すると、組織の収益化レポートが一目で分かる形で表示されます。組織の全プロジェクトの「**Total Revenue**」（合計収益）、「**Total [DAU](https://en.wikipedia.org/wiki/Daily_active_users)**」（合計 DAU）、「**Total New Users**」（合計新規ユーザー）に関する統計情報を参照できます。また、プラットフォームまたは日付範囲でデータをフィルタリングできます。
 
-### Dashboard
-Select Dashboard from the left navigation bar to display your Organization’s at-a-glance revenue report. The overview shows the following performance metrics across your Organization’s entire Project portfolio:
+![組織の収益化の概要](https://github.com/Applifier/unity-ads/wiki/resources/OrgOverview.png)
 
-* Ad revenue over the last 24 hours
-* Ad revenue over the last 30 days
-* Average daily active users (DAU)
-* Total unpaid earnings (see documentation on [automated payouts](http://unityads.unity3d.com/help/resources/revenue-and-payment#automated-payouts))
+## Projects
+左のナビゲーションバーから「**Projects**」を選択すると、組織のプロジェクトのリストが表示されます。このリスト表示には、各プロジェクトの「**Total Revenue**」（合計収益）、「**Ad Revenue**」（広告収益）、「**New Users**」（新規ユーザー）、「**DAU**」（1 日あたりアクティブユーザー）、および「**ARPDAU**」（1 日あたりアクティブユーザーごとの平均収益）に関する情報が一目で分かるよう示されます。
 
-![An overview of the Organization's performance metrics.](https://github.com/Applifier/unity-ads/wiki/resources/OrgDashOverview.png)
+![組織のプロジェクトのリスト表示](https://github.com/Applifier/unity-ads/wiki/resources/ProjectsList.png)
 
-A more detailed dashboard appears below the overview. Here you can filter metrics for favorite Projects, ad revenue, and total revenue by date range and platform.
+リストからプロジェクトを選択し、そのプロジェクトの操作設定を管理します（「[**プロジェクトレベルの操作**](#project-level-navigation)」セクションを参照）。
 
-![A detailed view of the Organization's performance metrics.](https://github.com/Applifier/unity-ads/wiki/resources/OrgDashDetails.png)
+詳細については、「[**プロジェクトの管理**](#managing-projects)」セクションも参照してください。
 
-#### Favorite projects
-Specify Projects to highlight in your Organization dashboard by clicking **Add favorites** (or navigating to the **Projects** menu), then clicking the star icon next to desired Projects.
+## Ads Data Export
+### Email & CSV
+左のナビゲーションバーから「**Ads Data Export**」>「**Email & CSV**」を選択すると、組織の収益化レポートがエクスポートされます。
 
-#### Ads performance
-Ads performance tracks the following ad revenue metrics across your Organization’s portfolio:
+![組織の収益化データのエクスポート](https://github.com/Applifier/unity-ads/wiki/resources/ExportCSV.png)
 
-* Ads Revenue 
-* eCPM (effective cost per mille)
-* Impressions
-* Fill Rate 
+レポートの設定の詳細については、「[**収益化の統計**](https://unityads.unity3d.com/help/resources/statistics)」のドキュメントを参照してください。
 
-Each metric displays the performance delta over the previous reporting period. Positive improvements appear green, while negative changes appear red. 
+### Test Devices
+左のナビゲーションバーから「**Ads Data Export**」 > 「**Test Devices**」を選択すると、iOS または Android デバイスを、デバイスを収益化せずに Unity Ads または IAP 組み込みのテスト用に登録できます。未公開のゲームで詐欺としてフラグが設定されないように組み込みをテストするために、これは重要です。
 
-For more information on each metric, see documentation on [Monetization statistics](http://unityads.unity3d.com/help/resources/statistics#terminology). To view a more detailed report, click **See more** or navigate to the **Ad Revenue** menu.
+![テストデバイスの登録](https://github.com/Applifier/unity-ads/wiki/resources/RegisterDevice.png)
 
-**Note**: Metrics in this section do not include revenue from IAP or Promotions.
+最初の入力フィールドにデバイスの名前を入力し、2 番目の入力フィールドに IDFA（広告用の識別子）を入力します。デバイスの IDFA を特定する方法の詳細については、[モバイルデバイス識別子を見つける方法](http://blog.mparticle.com/how-to-find-your-mobile-device-identifiers/)に関するドキュメントを参照してください。
 
-#### Total Revenue
-This chart displays your Organization’s total revenue over the course of the specified period, broken down into top performing Projects.
+### API Access
+左のナビゲーションバーから「**Ads Data Export**」 > 「**API Access**」を選択すると、組織の API キーがあります。このキーは[収益化の統計 API](https://unityads.unity3d.com/help/resources/statistics#using-the-monetization-stats-api) を通じてレポートを生成するのに必要です。
 
-### Projects
-Select **Projects** from the left navigation bar to view a list of your Organization’s Projects. The list view provides at-a-glance information about each Project’s **Total Revenue**, **Ad Revenue**, **New Users**, **DAU** (daily active users), and **ARPDAU** (average revenue per daily active user).
+## Invoicing
+左のナビゲーションバーの「**Invoicing**」を選択して、[自動支払](https://unityads.unity3d.com/help/resources/revenue-and-payment#automated-payouts)を設定します。詳細については、「[**収益と支払**](https://unityads.unity3d.com/help/resources/revenue-and-payment)」のドキュメントを参照してください。
 
-![List view of your Organization's Projects](https://github.com/Applifier/unity-ads/wiki/resources/ProjectsList.png)
+# プロジェクトレベルの操作
+プロジェクトを選択すると、そのプロジェクトのダッシュボード設定が詳細に表示されます。
 
-Select any Project from the list to manage that Project’s operations settings (see section on [**Project-level navigation**](#project-level-navigation)).
+![ダッシュボードの「Operate」タブでのプロジェクトレベルの操作](https://github.com/Applifier/unity-ads/wiki/resources/ProjectNav.png)
 
-For more information, also see section on [**Managing Projects**](#managing-projects).
+左のナビゲーションバーを使用して目的のオプションを選択します。
 
-### Ad Revenue
-The Ad Revenue report gives you detailed ad performance metrics for your Organization. 
+## 概要
+左のナビゲーションバーから「**Overview**」を選択すると、プロジェクトの収益レポートが一目で分かる形で表示されます。組織の全プロジェクトの「**Total Revenue**」（合計収益）、「**Average [DAU](https://en.wikipedia.org/wiki/Daily_active_users)**」（平均 DAU）、「**Day 1 Retention**」（Day 1 のリテンション）を参照できます。また、プラットフォームまたは日付範囲でデータをフィルタリングできます。
 
-![Detailed performance metrics for your Organization](https://github.com/Applifier/unity-ads/wiki/resources/OrgAdRevenue.png)
+## Reporting
+### Ad Revenue Report
+左のナビゲーションバーから「**Reporting**」 > 「**Ad Revenue**」を選択すると、プロジェクトの広告収益の詳細が表示されます。
 
-Use the filters to isolate data by date range, platform, country, Project, or [content type](http://unityads.unity3d.com/help/monetization/content-types). 
+![個々のプロジェクトの収益レポート](https://github.com/Applifier/unity-ads/wiki/resources/ProjectRevenueReport.png)
 
-The chart (top) provides a visualization of each performance metric. Use the dropdown menu to plot results by date, platform, country, Placement, or Project. Click the chart icons to toggle between bar and line graphs.
+レポートの調整方法は、次のとおりいくつかあります。
 
-The table (bottom) provides performance metric data as an exportable CSV file. Click the tabs to parse results by date, Project, platform, country, Placement, or [content type](http://unityads.unity3d.com/help/monetization/content-types). Click the download icon to export the data into a CSV file.
+1.プラットフォームまたは日付範囲でデータをフィルタリングします。
+2.目的のメトリックを選択してデータをチャートとして視覚化します。
+3.比較フィールドを変更して、様々なカテゴリでデータを分割し、分割されたデータどうしを比較します。
+    * 「**Compare Date**」：選択された日付範囲の各日付ごとに広告収益をプロットします。
+    * 「**Compare Platform**」：プラットフォームごとに広告収益をプロットします（「**Google Play Store**」、「**Apple App Store**」、「**Others**」）。
+    * 「**Compare Country**」：国（**オーストラリア**、**カナダ**、**中国**、**ドイツ**、**フランス**、**英国**、**日本**、**韓国**、**ロシア**、**台湾**、**米国**、**その他**）ごとに広告収益をプロットします。
+    * 「**Compare to previous period**」：現在の日付範囲の広告収入を、その前の同等の日付範囲の広告収入に比較してプロットします。
+    * 「**Compare Placements**」：[プレースメント](https://unityads.unity3d.com/help/monetization/placements)ごとの広告収益をプロットします。
+    * 「**Compare All Projects**」：現在のプロジェクトの広告収益を、組織の他の Unity Ads 適用プロジェクトと比較できるようプロットします。
+4.データをスプライングラフまたは棒グラフとして表示するか、もしくは CSV ファイルとしてエクスポートするかを選択します。
 
-### Ads Data Export
-#### Email & CSV
-Select **Ads Data Export** > **Email & CSV** from the left navigation bar to export a monetization report for your Organization. 
+### IAP Purchases
+左のナビゲーションバーから「**Reporting**」 > 「**IAP Purchases**」を選択すると、プロジェクトのアプリ内課金（[IAP](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityIAP.html)）の収益の詳細が表示されます。
 
-![Export monetization data for your Organization](https://github.com/Applifier/unity-ads/wiki/resources/ExportCSV.png)
+![個々のプロジェクトの IAP 収益レポート](https://github.com/Applifier/unity-ads/wiki/resources/IAPRevenue.png)
 
-For more information on configuring reports, see documentation on [**Monetization statistics**](https://unityads.unity3d.com/help/resources/statistics).
+日付範囲でデータをフィルタリングし、これをスプライングラフ、棒グラフ、積み上げグラフとして表示できます。
 
-#### Test Devices
-Select **Ads Data Export** > **Test Devices** from the left navigation bar to register an iOS or Android device for testing your Unity Ads or IAP integration without monetizing the device. This is important for testing integration in unpublished games, to avoid being flagged for fraud.  Click **Add New Device** to register a new test device.
+### IAP Promotions
+左のナビゲーションバーから「**Reporting**」 > 「**IAP Promotions**」を選択すると、プロジェクトの [IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) のパフォーマンスの分析情報を表示できます。プロモーション設定の詳細については、「[**IAP Promo のインテグレーション**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoIntegration.html)」のドキュメントを参照してください。
 
-![Registering a test device](https://github.com/Applifier/unity-ads/wiki/resources/OrgTestDevices.png)
+![個々のプロジェクトの IAP Promo 収益](https://github.com/Applifier/unity-ads/wiki/resources/PromoRevenue.png)
 
-Enter your device's name in the first input field, and your IDFA (ID for advertising) in the second input field. For more information on locating your device's IDFA, see documentation on [How to find your mobile device identifiers](https://www.mparticle.com/resources/how-to-find-your-mobile-device-identifiers).
+以下のメトリックをプロモーションおよび日付範囲でフィルタリングできます。
 
-#### API Access
-Select **Ads Data Export** > **API Access** from the left navigation bar to locate your Organization’s API key. This key is required for generating reports through the [Monetization statistics API](https://unityads.unity3d.com/help/resources/statistics#using-the-monetization-stats-api).
+* **IAP Revenue**：プロモーションオファーから生成された累計収益。
+* **Users**：プロモーションオファーが露出されたユーザーの数。
+* **ARPPU**：[課金ユーザーあたりの平均収益](https://en.wikipedia.org/wiki/Average_revenue_per_user)。
+* **Conversions**：オファーを購入した露出ユーザーの割合。
+* **Return Rate (7 days)**：プロモーションオファーが表示された後の 7 日間のユーザーのリテンション。
 
-### Finance
-Select **Finance** from the left navigation bar to configure [automated payouts](https://unityads.unity3d.com/help/resources/revenue-and-payment#automated-payouts) and view payout transaction history. For more information, see documentation on [revenue and payment](https://unityads.unity3d.com/help/resources/revenue-and-payment).
+タイムラインでメトリック分析の上にカーソルを乗せると、その日のデータ全体が表示されます。
 
-#### Revenue transfers
-Unity allows you to allocate a portion of your ad revenue into an advertising budget on the [Acquire dashboard](https://acquire.dashboard.unity3d.com/). For more information, see documentation on [transferring revenue](https://unityads.unity3d.com/help/resources/revenue-and-payment#revenue-transfers).   
+## Monetization
+### Placements
+左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択すると、プロジェクトのプレースメントの作成および管理を行うことができます。詳細については、「[**プレースメント**](https://unityads.unity3d.com/help/monetization/placements)」のドキュメントを参照してください。
 
-[Learn more](https://blogs.unity3d.com/2020/01/08/7-steps-to-grow-your-game-with-paid-user-acquisition/) about driving user acquisition with Unity advertising.
+### 広告フィルター
+「**Monetization**」 > 「**Ad Filters**」を選択すると、特定のデモグラフィックを対象として特定のコンテンツを表示することで、広告戦略を調整することができます。
 
-### Settings
-The Settings menu contains information pertinent to your Organization and related services.
+**注**：広告フィルターは通常は効果的ですが、コンテンツカテゴリのブロックや年齢制限の適用によって、入札者プールが小さくなり、収益にマイナスの影響を及ぼす可能性があります。このバランスの詳細については、「[ベストプラクティスガイド](https://unityads.unity3d.com/help/resources/best-practices)」を参照してください。
 
-#### Organization info
+![広告コンテンツフィルター](https://github.com/Applifier/unity-ads/wiki/resources/ContentFilters.png)
 
-* **Organization name** is your Organization’s identifier on the developer dashboard.
-* **Organization Core ID** is required to pull data from the [Monetization Statistics API](http://unityads.unity3d.com/help/resources/statistics#using-the-monetization-stats-api).
-* **Developer ID** is required for implementing the `app-ads.txt` spec for Unified Auction Exchange’s [Authorized Sellers for Ads](https://unityads.unity3d.com/help/resources/monetization-faq#authorized-sellers-for-apps-faqs) certification. 
+#### Category filtering
+編集アイコンをクリックして、各プラットフォームで除外するカテゴリを編集します。追加するカテゴリをオンにして、「**Save**」をクリックして設定を確定します。
 
-#### app-ads.txt
+#### Age limits
+編集アイコンをクリックして、各プラットフォームでゲームに適用する年齢制限を指定します。この制限を超えた年齢のオーディエンスを対象とする広告は、インプレッションに対する入札が禁止されます。「**Save**」をクリックして設定を確定します。
 
-Game Developers should implement `app-ads.txt` as directed in order to optimize potential for revenue from Brand advertising. By the first half of 2020, many DSPs will start to only buy inventory properly authorized in the app-ads.txt. For more information about how to implement `app-ads.txt`, please see this [FAQ](https://unityads.unity3d.com/help/resources/monetization-faq?#authorized-sellers-for-apps-faqs). 
+広告のフィルタリングに関してその他不明な点や独自のリクエストがある場合は、[Unity Ads サポートにご連絡](mailto:unityads-support@unity3d.com)ください。
 
-## Project-level navigation
-Select a Project to drill down into that Project’s dashboard settings. 
+### In-App Purchases
+左のナビゲーションバーから「**Monetization**」 > 「**In-App Purchases**」を選択すると、プロジェクトの IAP プロダクトカタログのインポートおよび管理を行うことができます。完全なガイドについては、[**プロダクトカタログ**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoProducts.html)に関するドキュメントを参照してください。
 
-![Project-level navigation in the Operate dashboard](https://github.com/Applifier/unity-ads/wiki/resources/ProjectNav.png)
+### IAP Promotions
+左のナビゲーションバーから「**Monetization**」 > 「**IAP Promotions**」を選択すると、プロジェクトの IAP Promo の作成および管理を行うことができます。完全なガイドについては、[**プロモーション**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoPromotions.html)に関するドキュメントを参照してください。
 
-Use the left navigation bar to select your desired option.
+## 最適化
+[Unity Analytics](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalytics.html) の独自の機能を使用して、ゲームを微調整しましょう。
 
-### Overview
-Select **Overview** from the left navigation bar to display your Project’s at-a-glance revenue report. You can view statistics on **Total Revenue**, **Average DAU** (daily active users), or **Day 1 Retention** across all the Organization’s Projects. You can also filter the data by platform or date range.
+### Tutorial Manager（ベータ）
+Tutorial Manager は、ゲームのチュートリアルを個々のプレイヤーに適応させます。プレイヤーが経験豊富であっても初心者であっても、Unity はそのプレイヤーにぴったりの体験を提供します。これは、ゲームのリテンションの向上につながります。
 
-![Project-level navigation in the Operate dashboard](https://github.com/Applifier/unity-ads/wiki/resources/ProjectOverview.png)
+Tutorial Manager の使用の詳細については、「**CONTACT US TO LEARN MORE**」をクリックして Web フォームに入力してください。
 
-### Reporting
-#### Ad Revenue Report
-Select **Reporting** > **Ad Revenue** from the left navigation bar to view a breakdown of ad revenue for the selected Project. 
+### LiveTune（ベータ）
+LiveTune を使用すると、コンテンツの複雑さが動的に調整されるため、どのデバイスでも最適な品質とフレームレートパフォーマンスを実現できます。LiveTune では、パフォーマンスと品質の設定をスケーラブルな層にグループ化すると、デバイスごとに最適な品質レベルが自動的に判断され、数千規模のデバイスでパフォーマンスと品質の最適化が可能になります。
 
-![Ad revenue report for an individual Project](https://github.com/Applifier/unity-ads/wiki/resources/ProjectAdRevenue.png)
+詳細については、[LiveTune](https://unitytech.github.io/livetune-plugin/)に関するベータドキュメントを参照してください。
 
-Use the filters to isolate data by date range, platform, country, [Placement](http://unityads.unity3d.com/help/monetization/placements), or [content type](http://unityads.unity3d.com/help/monetization/content-types). 
+### A/B テスト（ベータ）
+A/B テストを実施することでゲームを改良できます。データに基づいて最適な設定を選択します。より良い意思決定に必要な洞察を得ることができます。
 
-The chart (top) provides a visualization of each performance metric. Use the dropdown menu to plot results by date, platform, country, Placement, or Project. Click the chart icons to toggle between bar and line graphs.
+詳細については、[**A/B テスト**](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsABTesting.html)に関するドキュメントを参照してください。
 
-The table (bottom) provides performance metric data as an exportable CSV file. Click the tabs to parse results by date, Project, platform, country, Placement, or [content type](http://unityads.unity3d.com/help/monetization/content-types). Click the download icon to export the data into a CSV file.
+### Remote Settings
+ダッシュボードからゲームのプロパティを制御するには、Remote Settings を使用します。アプリケーションアップデートをリリースする必要なく、ゲームの外観や動作を変更できます。
 
-#### IAP Purchases
-Select **Reporting** > **IAP Purchases** from the left navigation bar to view a breakdown of In-App Purchasing ([IAP](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityIAP.html)) revenue for your Project. 
+詳細については、「[**Remote Settings**](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsRemoteSettings.html)」のドキュメントを参照してください。
 
-![IAP revenue report for an individual Project](https://github.com/Applifier/unity-ads/wiki/resources/IAPRevenue.png)
+## Analytics
+データを利用してゲームを評価および改良するには、[Unity Analytics](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalytics.html) を使用します。
 
-You can filter data by date range, and display it as a spline chart, bar chart, or stacked chart.
+詳細な分析については、[Analytics ダッシュボード](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsDashboard.html)に関するドキュメントを参照してください。
 
-#### IAP Promotions
-Select **Reporting** > **IAP Promotions** from the left navigation bar to view analytic insights for your Project’s [IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) performance. For more information on configuring Promos, see documentation on  [**IAP Promo integration**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoIntegration.html).
-
-![IAP Promo revenue for an individual Project](https://github.com/Applifier/unity-ads/wiki/resources/PromoRevenue.png)
-
-You can filter the following metrics by Promotion and date range: 
-
-* **IAP Revenue**: The cumulative revenue generated from Promo offers.
-* **Users**: The number of users exposed to Promo offers.
-* **ARPPU**: The [average revenue per paying user](https://en.wikipedia.org/wiki/Average_revenue_per_user).
-* **Conversions**: The percent of exposed users that purchased the offer.
-* **Return Rate (7 days)**: The 7-day retention of users after exposure to a Promo offer.
-
-**Note**: The IAP Promo feature is deprecated. However, if you have implemented Promotions in your game, the dashboard will continue reporting revenue until March 31, 2020. For more information, see the [FAQ](https://unityads.unity3d.com/help/resources/monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-).
-
-### Monetization
-#### Placements
-Select **Monetization** > **Placements** from the left navigation bar to create and manage Placements for your Project. For more information, see documentation on [Placements](https://unityads.unity3d.com/help/monetization/placements).
-
-You can also find your Project’s [Game IDs](#game-ids) for iOS and Android here. 
-
-#### eCPM Pricing
-[eCPM](https://en.wikipedia.org/wiki/Cost_per_mille) (effective cost per mille) is the average amount your game earns from advertisers per thousand impressions. Your game’s eCPM affects how advertisers bid on your ad space. The eCPM pricing tool allows you to set desired eCPM thresholds for ads to be served. Unity will target that price and optimize to deliver the desired CPM. 
-
-**Important**: While this can help drive your desired eCPM, implementing these restrictions will limit delivery and potentially impact your overall revenue. Higher targets have higher risks of lowering potential revenue.
-
-![IAP Promo revenue for an individual Project](https://github.com/Applifier/unity-ads/wiki/resources/ProjectECPM.png)
-
-Use the dashboard interface to set eCPM targets by app store, region, and Placement. To set a new target, click **Add**.
-
-![IAP Promo revenue for an individual Project](https://github.com/Applifier/unity-ads/wiki/resources/ProjectNewECPM.png) 
-
-You can also update targets by uploading a CSV file. You can download the template from the dashboard, or export your existing targets by clicking **Download**. Click **Upload** to import your updated file.
-
-#### Ad filters
-Select **Monetization** > **Ad Filters** to refine your ad strategy by targeting specific demographics with specific content. 
-
-**Note**: While ad filters are often advantageous, blocking content categories or applying age limits can negatively impact your revenue by creating a smaller pool of bidders. For more information on this trade off, please read our [best practices guide](https://unityads.unity3d.com/help/resources/best-practices).
-
-![Ad content filters](https://github.com/Applifier/unity-ads/wiki/resources/ContentFilters.png)
-
-* **Category filtering**: Click the edit icon to edit category exclusions for each platform. Check the categories you wish to include, then click **Save** to confirm your settings.
-* **Age limits**: Click the edit icon to specify the appropriate age limit for your game on each platform. Advertisements targeting older audiences will not be allowed to bid on your impressions. Click **Save** to confirm your settings. 
-
-If you have additional questions or unique requests regarding ad filtering, [contact Unity Ads support](mailto:unityads-support@unity3d.com).
-
-#### In-App Purchases
-Select **Monetization** > **In-App Purchases** from the left navigation bar to import and manage IAP Product Catalogs for your Project. For a complete guide, see documentation on [**Product Catalogs**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoProducts.html). 
-
-#### IAP Promotions
-The IAP Promo feature is deprecated. For more information, see the [FAQ](https://unityads.unity3d.com/help/resources/monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-).
-
-### Optimization
-Use unique analytics and machine learning features to fine-tune your games. 
-
-#### A/B Testing (Beta)
-Conduct A/B tests to improve your game. Choose the best settings based on data. Gain the insight you need to make superior decisions.
-
-For more information, see documentation on [A/B testing](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsABTesting.html).
-
-**Note**: This feature differs from [Unity Remote Config](https://docs.unity3d.com/Packages/com.unity.remote-config@latest/index.html), which can also be used for A/B testing.
-
-#### Remote Settings
-Use Remote Settings to control properties in your game from the dashboard. You can change game appearance and behavior without needing to release an application update.
-
-For more information, see documentation on [**Remote Settings**](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsRemoteSettings.html).
-
-**Note**: This feature differs from [Unity Remote Config](https://docs.unity3d.com/Packages/com.unity.remote-config@latest/index.html), which can also be used to dynamically change game settings without requiring an application update.
-
-#### GameTune
-[GameTune](https://unity.com/unity/features/gametune) leverages machine learning to automatically optimize and improve elements like game progression speed or monetization opportunities. Read the [documentation](http://docs.gametune.unity3d.com/) to learn more about the beta. 
-
-### Analytics
-Use [Unity Analytics](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalytics.html) to evaluate and improve your game through data.
-
-For a detailed breakdown, see documentation on the [Analytics dashboard](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsDashboard.html).
-
-### Project Settings
-From the left navigation bar, select **Settings** > **Project Settings** to view and configure operational settings for your Project.
+## 設定
+### プロジェクト設定
+左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択すると、プロジェクトの動作設定を表示および設定できます。
 
 #### Game IDs
-You need the __Game ID__ for each platform to [initialize the Unity Ads](https://unityads.unity3d.com/help/unity/integration-guide-unity#initializing-the-sdk) and [Unity IAP](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityIAPInitialization.html) SDKs in your code. You cannot edit these IDs.
+コード内で [Unity Ads](https://unityads.unity3d.com/help/unity/integration-guide-unity#initializing-the-sdk) SDK および [Unity IAP](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityIAPInitialization.html) SDK を初期化するには、各プラットフォームの__ゲーム ID__ が必要です。これらの ID は編集できません。
 
-![Locating your platform-specific Game IDs.](https://github.com/Applifier/unity-ads/wiki/resources/GameID.png)
+![プラットフォーム固有のゲーム ID の確認](https://github.com/Applifier/unity-ads/wiki/resources/GameID.png)
 
 #### Project info
-Find the following properties for your Project here:
+プロジェクトの次のプロパティーは、ここにあります。
 
-- **Project name** is the name of your Project. Though you cannot edit this setting here, Organization __owners__ can do so by navigating to the [Develop dashboard tab](https://developer.cloud.unity3d.com/), then selecting **Settings** > **General**, and following the prompts to rename your Project. 
-- __Project ID__ is a unique identifier for your Project. 
-- **Age designation** indicates whether your Project is directed at children under the age of 13 in the United States (required for [COPPA](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) compliance). If you need to change your COPPA compliance designation, please [contact Unity Ads support](mailto:unityads-support@unity3d.com).
+- 「**Project name**」：プロジェクトの名前。この設定をここで編集することはできませんが、組織の__オーナー__は[ダッシュボードの「Develop」タブ](https://developer.cloud.unity3d.com/)に移動し、「**Settings**」 > 「**General**」を選択してプロンプトに従うことでプロジェクトの名前を変更できます。
+- 「__Project ID__」：プロジェクトの一意の識別子。
+- 「**Age designation**」：米国において 13歳未満の子供を対象としたプロジェクトかどうかを示します（[COPPA](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) 準拠に必要です）。COPPA への準拠の方法を変更する必要がある場合は、[Unity Ads サポートにご連絡](mailto:unityads-support@unity3d.com)ください。
 
-![Locating your Project-specific information.](https://github.com/Applifier/unity-ads/wiki/resources/ProjectInfo.png)
+![プロジェクト固有の情報の確認](https://github.com/Applifier/unity-ads/wiki/resources/ProjectInfo.png)
 
 #### Store IDs
-Optionally link your Project to live Store IDs for the game’s Apple or Google Play app page. Skipping this step does not prevent you from showing ads, however, some of Unity's advertising partners require this information. In order to maximize revenue opportunities, please make sure you include it when your game is live.
+必要に応じて、プロジェクトをゲームの Apple または Google Play アプリページの実際のストア ID にリンクします。この手順をスキップしても広告は表示されますが、Unity の広告パートナーからこの情報を求められる場合があります。収益の機会を最大にするため、ゲームがライブになっているときは必ずこの情報を含めるようにしてください。
 
-![Linking your Project to live Store IDs.](https://github.com/Applifier/unity-ads/wiki/resources/StoreIDs.png)
+![プロジェクトを実際のストア ID にリンクする](https://github.com/Applifier/unity-ads/wiki/resources/StoreIDs.png)
 
-Extract the **Apple App Store ID** from your game’s URL, as shown in the highlighted section of the following URL:
+以下の URL のハイライト部分に示されているように、ゲームの URL から **Apple アプリストア ID** を抽出します。
 
-![Locating your game's Apple Store ID](https://github.com/Applifier/unity-ads/wiki/resources/AppleStoreID.png)
+![ゲームの Apple ストア ID を見つける](https://github.com/Applifier/unity-ads/wiki/resources/AppleStoreID.png)
 
-Extract the **Google Play Store ID** from your game’s URL, as shown in the highlighted section of the following URL:
+以下の URL のハイライト部分に示されているように、ゲームの URL から **Google Play ストア ID** を抽出します。
 
-![Locating your game's Google Store ID](https://github.com/Applifier/unity-ads/wiki/resources/GoogleStoreID.png)
+![ゲームの Google ストア ID を見つける](https://github.com/Applifier/unity-ads/wiki/resources/GoogleStoreID.png)
 
-**Note**: If you recently published your app, Unity may be unable to look up its ID. Should you encounter this error, please try again 5-7 days after the publish date.
+**注**：最近公開したばかりのアプリについては、その ID を Unity が検出できない可能性があります。このエラーが発生した場合は、公開日から 5 ～ 7 日後にもう一度試してください。
 
 #### Test mode
-Test mode allows you to test your integration without serving live ads. Use this setting to override programmatic settings on a device, by toggling **Override client test mode**, then checking **Force test mode ON (i.e. use test ads) for all devices**. It is important to enable test mode before testing integration to avoid getting flagged for fraud.
+テストモードでは、実際の広告を表示することなく、組み込みをテストできます。「**Override client test mode**」を切り替え、「**Force test mode ON (i.e. use test ads) for all devices**」をオンにすることで、テストモードを使用してデバイス上のプログラム設定をオーバーライドできます。詐欺としてフラグが設定されないよう、組み込みをテストする前にテストモードを有効にすることが重要です。
 
-![Overriding test mode for your game.](https://github.com/Applifier/unity-ads/wiki/resources/TestMode.png)
-
-#### Unity Analytics Optimization
-Toggle whether Unity can collect revenue-optimizing data, including time that users spend in your application, application updates, and transaction events.
+![ゲームのテストモードのオーバーライド](https://github.com/Applifier/unity-ads/wiki/resources/TestMode.png)
 
 #### Ad delivery status
-The **Enable ad delivery** toggle allows you to temporarily stop serving ads to your application.
+「**Enable ad delivery**」トグルを使用すると、アプリケーションへの広告の配信を一時的に停止できます。
 
-![Temporarily suspending live ads to your game.](https://github.com/Applifier/unity-ads/wiki/resources/AdDeliveryStatus.png)
+![ゲームへのライブ広告を一時的に中断する](https://github.com/Applifier/unity-ads/wiki/resources/AdDeliveryStatus.png)
 
-### Analytics Settings
-From the left navigation bar, select **Settings** > **Analytics Settings** to view and configure settings that are specific to managing your Unity Analytics data. 
+### Analytics の設定
+Unity Analytics データの管理に固有の設定にアクセスします。
 
-For more information, see documentation on [Analytics settings](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsDashboardConfigure.html).
+詳細については、[Analytics の設定](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalyticsDashboardConfigure.html)に関するドキュメントを参照してください。
 
-## Managing Projects
-To manage Projects, navigate to the **Operate** tab of the [Developer Dashboard](https://operate.dashboard.unity3d.com/organizations), and ensure no Projects are selected. Select **Projects** from the left navigation bar to view a list of your Organization’s Projects.
+# プロジェクトの管理
+プロジェクトを管理するには、[Developer Dashboard](https://operate.dashboard.unity3d.com/organizations) の「**Operate**」タブに移動し、いずれのプロジェクトも選択されていないことを確認します。左のナビゲーションバーから「**Projects**」を選択すると、組織のプロジェクトのリストが表示されます。
 
-### Adding Projects
-Click **NEW PROJECT** to create a Project under your selected Organization.
+## プロジェクトの追加
+「**NEW PROJECT**」をクリックすると、選択している組織の下にプロジェクトが作成されます。
 
-![Creating a new Project in the dashboard](https://github.com/Applifier/unity-ads/wiki/resources/NewProject.png)
+![ダッシュボードで新しいプロジェクトを作成する](https://github.com/Applifier/unity-ads/wiki/resources/NewProject.png)
 
-Enter the following information in the **Add new project** prompt:
+「**Add new project**」プロンプトに以下の情報を入力します。
 
-![New Project configuration menu](https://github.com/Applifier/unity-ads/wiki/resources/AddNewProject.png)
+![新規プロジェクト設定メニュー](https://github.com/Applifier/unity-ads/wiki/resources/AddNewProject.png)
 
-1. **Project name** acts as the title by which your Project is identified in the dashboard UI.
-2. **Apple App Store ID** is optional, but recommended for published games to maximize access to third-party advertising partners.
-3. **Google Play Store ID** is optional, but recommended for published games to maximize access to third-party advertising partners.<br><br>**Note**: You can always add store IDs later by selecting the Project, then **Monetization** > **Platforms** > **ADD STORE DETAILS**. For more information on locating the relative store IDs, see section on Adding store details.<br><br>
-4. Check the COPPA compliance designation if your game will target an audience under 13 years old in the United States. 
+1.「**Project name**」は、ダッシュボード UI でプロジェクトを識別するタイトルとして機能します。
+2.「**Apple App Store ID**」はオプションですが、公開したゲームでは、サードパーティの広告パートナーへのアクセスを最大化するため推奨されます。
+3.「**Google Play Store ID**」はオプションですが、公開したゲームでは、サードパーティの広告パートナーへのアクセスを最大化するため推奨されます。<br><br>**注**：ストア ID は後からいつでも追加できます。それには、プロジェクトを選択し、「**Monetization**」 > 「**Platforms**」 > 「**ADD STORE DETAILS**」を順に選択します。関連するストア ID を調べる方法の詳細については、ストア詳細の追加に関するセクションを参照してください。<br><br>
+4.ゲームの対象を米国の 13 歳未満のオーディエンスにする場合は、COPPA への準拠を指定していることを確認します。
 
-Click **ADD PROJECT** to create your Project. Projects created in the Developer Dashboard automatically enable the Operate services.
+「**ADD PROJECT**」をクリックしてプロジェクトを作成します。Developer Dashboard に作成されたプロジェクトでは、自動的に Operate サービスが有効になります。
 
-### Enabling an existing Project
-Projects created in the Unity Editor do not enable Operate services by default. If a Project’s Operate services are not enabled, selecting them on the dashboard Projects list will prompt you to do so. 
+## 既存のプロジェクトの有効化
+Unity エディターで作成されたプロジェクトは、デフォルトでは Operate サービスが有効ではありません。プロジェクトの Operate サービスが有効になっていない場合は、ダッシュボードのプロジェクトリストでこれらのサービスを選択すると、有効にするよう求められます。
 
-![Enabling Operate services for an existing Project](https://github.com/Applifier/unity-ads/wiki/resources/EnableServices.png)
+![既存プロジェクトの Operate サービスを有効にする](https://github.com/Applifier/unity-ads/wiki/resources/EnableServices.png)
 
-Click **TURN ON OPERATE**, then set the app store IDs and COPPA compliance designation appropriately to enable services.  
+「**TURN ON OPERATE**」をクリックし、アプリストア ID と COPPA 準拠指定を適切に設定してサービスを有効化します。
 
-### Editing Projects
-To edit your Project name or [transfer it to a different organization](https://support.unity3d.com/hc/en-us/articles/213524303-How-do-I-transfer-my-Project-to-a-different-Unity-Organization-), navigate to the **Develop** tab of the [Developer Dashboard](https://developer.cloud.unity3d.com/), then select **Settings** > **General** from the left navigation bar.
+## プロジェクトの編集
+プロジェクト名を編集したり、[プロジェクト名を別の組織に転送](https://support.unity3d.com/hc/en-us/articles/213524303-How-do-I-transfer-my-Project-to-a-different-Unity-Organization-)したりするには、[Developer Dashboard](https://developer.cloud.unity3d.com/) の「**Develop**」タブに移動し、左のナビゲーションバーから「**Settings**」 > 「**General**」を選択します。
 
-### Archiving Projects
-This [help article](https://support.unity3d.com/hc/en-us/articles/115000075126-How-do-I-archive-a-Project-) details how to archive old Projects that are cluttering your dashboard, and how to view or change the status of archived Projects.
+## プロジェクトのアーカイブ
+この[ヘルプ記事](https://support.unity3d.com/hc/en-us/articles/115000075126-How-do-I-archive-a-Project-)でハ、ダッシュボードで邪魔になった古いプロジェクトをアーカイブする方法およびアーカイブされたプロジェクトのステータスを表示または変更する方法について詳しく説明しています。
