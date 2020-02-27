@@ -1,7 +1,4 @@
-/*  
-Title: app-ads.txt support  
-Sort: 6  
-*/
+# app-ads.txt サポート
 
 ## Overview
 app-ads.txt is an [IAB](https://www.iab.com/) initiative to combat fraud and create transparency in the advertising ecosystem. App developers host the _app-ads.txt_ file on their site, which lists the developer’s authorized sellers. Brand advertisers and demand-side platforms (DSPs) scrape the file and cross-reference it when they buy ad inventory programmatically via exchanges, supply-side platforms (SSPs), and ad networks to verify the legitimacy of the sellers they bought the app inventory from. 
