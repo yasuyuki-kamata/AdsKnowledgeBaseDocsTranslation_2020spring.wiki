@@ -1,33 +1,33 @@
 # 収益化に関する FAQ
 
 ## 組み込みに関する FAQ
-#### [どのバージョンの Unity を使用すべきですか？](https://unityads.unity3d.com/help/monetization/getting-started)
+#### [どのバージョンの Unity を使用すべきですか？](getting-started)
 #### [ゲーム中にどの広告も表示されないのはなぜですか？](https://support.unity3d.com/hc/en-us/articles/217262566-Why-don-t-I-see-ads-in-my-game-)
-#### [一度に表示される広告が 2 つか 3 つしかないのは何故ですか？](https://unityads.unity3d.com/help/resources/statistics#fill-rate)
-#### [現在 Unity Ads が使用されているゲームにはどのようなものがありますか？](https://unityads.unity3d.com/help/resources/best-practices#case-studies-and-references)
+#### [一度に表示される広告が 2 つか 3 つしかないのは何故ですか？](statistics#fill-rate)
+#### [現在 Unity Ads が使用されているゲームにはどのようなものがありますか？](best-practices#case-studies-and-references)
 #### [広告プレースメントを使用して自分の他のゲームをプロモーションできますか？](https://unityads.unity3d.com/help/beta/cross-promotions)
-#### [特定の種類の広告をゲームに表示されないようブロックできますか？](https://unityads.unity3d.com/help/resources/dashboard-guide#ad-content-filters)
-#### [特定の開発者の広告をブロックできますか？](https://unityads.unity3d.com/help/resources/dashboard-guide#ad-content-filters)
-#### [1 日に使用できる広告の数を制限できますか？](https://unityads.unity3d.com/help/resources/statistics#fill-rate)
-#### [メディエーションを通じて Unity Ads を実装できますか？](https://unityads.unity3d.com/help/monetization/getting-started)
+#### [特定の種類の広告をゲームに表示されないようブロックできますか？](dashboard-guide#ad-content-filters)
+#### [特定の開発者の広告をブロックできますか？](dashboard-guide#ad-content-filters)
+#### [1 日に使用できる広告の数を制限できますか？](statistics#fill-rate)
+#### [メディエーションを通じて Unity Ads を実装できますか？](getting-started)
 
 ## 統計情報に関する FAQ
-#### [収益化した際の統計レポートの各フィールドは何を意味しますか？](https://unityads.unity3d.com/help/resources/statistics#understanding-unity-ads-metrics)
-#### [統計レポートは自動生成できますか？](https://unityads.unity3d.com/help/resources/statistics#configuring-an-automated-report)
-#### [収益化の統計の更新頻度を教えてください。](https://unityads.unity3d.com/help/resources/statistics#understanding-unity-ads-metrics)
+#### [収益化した際の統計レポートの各フィールドは何を意味しますか？](statistics#understanding-unity-ads-metrics)
+#### [統計レポートは自動生成できますか？](statistics#configuring-an-automated-report)
+#### [収益化の統計の更新頻度を教えてください。](statistics#understanding-unity-ads-metrics)
 
 ## 収益に関する FAQ
-#### [インプレッション数が 100 にもかかわらず、収益が表示されていないようにみえます](https://unityads.unity3d.com/help/resources/revenue-and-payment#analyzing-revenue)
-#### [収益のベースは動画再生完了回数ですか、それともインストール数ですか？](https://unityads.unity3d.com/help/resources/best-practices#understanding-how-ads-generate-revenue)
-#### [自分のゲームでどの程度の収益が見込めますか？](https://unityads.unity3d.com/help/resources/revenue-and-payment#monetization-factors)
+#### [インプレッション数が 100 にもかかわらず、収益が表示されていないようにみえます](revenue-and-payment#analyzing-revenue)
+#### [収益のベースは動画再生完了回数ですか、それともインストール数ですか？](best-practices#understanding-how-ads-generate-revenue)
+#### [自分のゲームでどの程度の収益が見込めますか？](revenue-and-payment#monetization-factors)
 
 ## 支払に関する FAQ
-#### [収益が支払われるプロセスを教えてください。](https://unityads.unity3d.com/help/resources/revenue-and-payment#payment)
-#### [個人の場合、収益に対して税金を納める必要がありますか？](https://unityads.unity3d.com/help/resources/revenue-and-payment#requesting-payment-as-an-individual)
-#### [付加価値税登録番号（VAT）を提出する必要はありますか？](https://unityads.unity3d.com/help/resources/revenue-and-payment#tax-information)
-#### [いつ収益を受け取ることができますか？](https://unityads.unity3d.com/help/resources/revenue-and-payment#minimum-payout-amount-and-fulfillment)
-#### [収益残高から請求された金額から差し引かれましたが、支払いをまだ受けていません。その理由は何ですか？](https://unityads.unity3d.com/help/resources/revenue-and-payment#minimum-payout-amount-and-fulfillment)
-
+#### [収益が支払われるプロセスを教えてください。](revenue-and-payment#payment)
+#### [個人の場合、収益に対して税金を納める必要がありますか？](revenue-and-payment#requesting-payment-as-an-individual)
+#### [付加価値税登録番号（VAT）を提出する必要はありますか？](revenue-and-payment#tax-information)
+#### [いつ収益を受け取ることができますか？](revenue-and-payment#minimum-payout-amount-and-fulfillment)
+#### [収益残高から請求された金額から差し引かれましたが、支払いをまだ受けていません。その理由は何ですか？](revenue-and-payment#minimum-payout-amount-and-fulfillment)
+<!--
 ## IAP Promo に関する FAQ
 #### [ダッシュボードでプレースメントを削除できますか？](https://support.unity3d.com/hc/en-us/articles/360000326546-Can-I-delete-Placements-in-the-dashboard-)
 #### [頻繁に呼び出されるプレースメント（ロビー帰還時など）の頻度はどのように制限できますか？](https://support.unity3d.com/hc/en-us/articles/360000326526-How-can-I-cap-the-frequency-of-Placements-that-get-called-often-e-g-return-to-lobby-)
@@ -39,10 +39,10 @@
 
 ## Personalized Placements に関する FAQ
 #### Personalized Placements はメディエーションと連携しますか？
-はい、連携します。__メディエーション__と併用するには、通常の__プレースメント__と同じように、メディエーションパートナーの Unity アダプターに __Personalized Placements__ を組み込む必要があります。実際の組み込み方法はパートナーごとに異なります。詳細については、[メディエーション](https://unityads.unity3d.com/help/resources/mediation)に関するドキュメントを参照してください。
+はい、連携します。__メディエーション__と併用するには、通常の__プレースメント__と同じように、メディエーションパートナーの Unity アダプターに __Personalized Placements__ を組み込む必要があります。実際の組み込み方法はパートナーごとに異なります。詳細については、[メディエーション](mediation)に関するドキュメントを参照してください。
 
 #### Personalized Placements でサポートされている広告フォーマットを教えてください。
-__Personalized Placements__ では、インタースティシャル広告または動画リワード広告、プレイアブル広告、ディスプレイ広告をサポートしています（詳細については、「[**収益化のコンテンツタイプ**](https://unityads.unity3d.com/help/monetization/content-types)」を参照してください）。
+__Personalized Placements__ では、インタースティシャル広告または動画リワード広告、プレイアブル広告、ディスプレイ広告をサポートしています（詳細については、「[**収益化のコンテンツタイプ**](content-types)」を参照してください）。
  
 * Basic (interstitial) ad integration: [Unity (C#)](https://unityads.unity3d.com/help/unity/integration-guide-unity) | [iOS (Objective-C)](https://unityads.unity3d.com/help/ios/integration-guide-ios) | [Android (Java)](https://unityads.unity3d.com/help/android/integration-guide-android) 
 * Rewarded video ad integration: [Unity (C#)](https://unityads.unity3d.com/help/unity/integration-guide-unity#implementing-rewarded-ads) | [iOS (Objective-C)](https://unityads.unity3d.com/help/ios/integration-guide-ios#implementing-rewarded-ads) | [Android (Java)](https://unityads.unity3d.com/help/android/integration-guide-android#implementing-rewarded-ads)   
@@ -55,3 +55,4 @@ __Personalized Placements__ では、インタースティシャル広告また�
 
 #### Unity は最適な表示コンテンツをどのように決定していますか？
 __Personalized Placements__ はリテンションと持続可能な収益のため顧客生涯価値（__LTV__）を目指して最適化します。Unity はプレイヤーの LTV を算出するために、期限を定めずにプレイヤーの潜在的価値の合計を予測します。このモデルは、入札値以外にも多数の要因を考慮します。詳細については、[Personalized Placements の仕組み](https://unityads.unity3d.com/help/unity/personalized-placements-unity#how-it-works)に関するドキュメントを参照してください。
+-->

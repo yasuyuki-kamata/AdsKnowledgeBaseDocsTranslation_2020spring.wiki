@@ -254,7 +254,7 @@ static bool isShowing [get, set]
 
 
 ## Monetization
-[Personalized Placements](https://unityads.unity3d.com/help/unity/personalized-placements-unity) を実装するには、この Monetization 名前空間を使用します。
+[Personalized Placements](monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-) を実装するには、この Monetization 名前空間を使用します。
 
 ```
 using UnityEngine.Monetization;
@@ -276,7 +276,7 @@ public static void Initialize (string gameID, bool testMode)
 public static boolean IsReady (string placementId);
 ```
 
-`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements) です。この関数は、`PlacementContent` の準備が完了している場合は `true`、それ以外の場合は `false` を返します。
+`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](placements#creating-new-placements) です。この関数は、`PlacementContent` の準備が完了している場合は `true`、それ以外の場合は `false` を返します。
 
 ### GetPlacementContent
 特定のプレースメントに対する `PlacementContent` オブジェクトを返します。
@@ -285,9 +285,9 @@ public static boolean IsReady (string placementId);
 public static PlacementContent GetPlacementContent (string placementId);
 ```
 
-`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements) です。この関数は、`PlacementContent` オブジェクトが利用可能な場合はそのオブジェクトを返し、それ以外の場合は null を返します。
+`placementId` パラメーターは、[Developer Dashboard で設定されたプレースメント ID](placements#creating-new-placements) です。この関数は、`PlacementContent` オブジェクトが利用可能な場合はそのオブジェクトを返し、それ以外の場合は null を返します。
 
-**注**：`PlacementContent` を変数として設定した場合は、それを正しいタイプ（[`ShowAdPlacementContent`](#showadplacementcontent) または [`PromoAdPlacementContent`](#promoadplacementcontent)）としてキャストする必要があります。詳細については、[コンテンツタイプ](https://unityads.unity3d.com/help/monetization/content-types)に関するドキュメントを参照してください。
+**注**：`PlacementContent` を変数として設定した場合は、それを正しいタイプ（[`ShowAdPlacementContent`](#showadplacementcontent) または [`PromoAdPlacementContent`](#promoadplacementcontent)）としてキャストする必要があります。詳細については、[コンテンツタイプ](content-types)に関するドキュメントを参照してください。
 
 ### IMonetizationListener
 実装して SDK に渡すインターフェースです。
@@ -363,10 +363,7 @@ public struct ShowAdCallbacks {
 `ShowAdPlacementContent` クラスを拡張し、[IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) コンテンツに機能性を提供します。詳細については、「[**Native Promo**](https://unityads.unity3d.com/help/beta/native-promo)」のドキュメントを参照してください。
 
 #### gamerSid
-[サーバー間のアイテム授受コールバック](https://unityads.unity3d.com/help/resources/s2s-redeem-callbacks)で使用される一意のサーバー識別子です。
+[サーバー間のアイテム授受コールバック](s2s-redeem-callbacks)で使用される一意のサーバー識別子です。
 
 ```public string gamerSid```
 
-
-
-[トップに戻る](#overview)

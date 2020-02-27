@@ -81,7 +81,7 @@ Unity はアプリやユーザーに配信されたインプレッションに�
 [トップに戻る](#overview)
 
 ##ビューアビリティデータの拡張
-ユニファイドオークションでは、[入札リクエスト](https://unityads.unity3d.com/help/programmatic/bid-requests)に含まれる特定のビューアビリティ指標が提供されます。Unity は、厳選したビューアビリティパートナー（[MOAT Analytics](https://moat.com/analytics)）との提携を通じて、各入札リクエスト内の [MRC](http://mediaratingcouncil.org/)（Media Rating Council）と [GroupM](https://www.groupm.com/about-groupm) の定義に基づくビューアビリティの測定履歴を提供します。
+ユニファイドオークションでは、[入札リクエスト](bid-requests)に含まれる特定のビューアビリティ指標が提供されます。Unity は、厳選したビューアビリティパートナー（[MOAT Analytics](https://moat.com/analytics)）との提携を通じて、各入札リクエスト内の [MRC](http://mediaratingcouncil.org/)（Media Rating Council）と [GroupM](https://www.groupm.com/about-groupm) の定義に基づくビューアビリティの測定履歴を提供します。
 
 ### ビューアビリティの標準的な定義
 [MRC のビューアビリティ要件](http://www.mediaratingcouncil.org/063014%20Viewable%20Ad%20Impression%20Guideline_Final.pdf)では、動画広告がビューアブルであると判定されるためには、動画の 50% 以上が画面に 2 秒以上表示される必要があります。
@@ -167,7 +167,7 @@ Unity はアプリやユーザーに配信されたインプレッションに�
 Unity はリアルタイムの失札通知を提供することで、パートナーの広告入札の成功を後押ししたいと考えています。失札通知では、落札できなかった要因もお伝えします。広告パートナーは、Unity のインベントリ全体を効率よくカバーする入札戦略に必要な情報をリアルタイムで入手することができます。
 
 ### 統合
-失札通知を受信するには、オプションの ```lurl```（失札 URL）をレスポンスの [bid オブジェクト](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)に含めます（入札レスポンスの生成に関する完全版ガイドについては Unity の OpenRTB の[入札レスポンス](https://unityads.unity3d.com/help/programmatic/bid-responses)に関する仕様を参照してください）。これにより、Unity が入札レスポンス内に[失札理由コード](#loss-reason-codes)を入力できるようになります。
+失札通知を受信するには、オプションの ```lurl```（失札 URL）をレスポンスの [bid オブジェクト](bid-responses#bid-objects)に含めます（入札レスポンスの生成に関する完全版ガイドについては Unity の OpenRTB の[入札レスポンス](bid-responses)に関する仕様を参照してください）。これにより、Unity が入札レスポンス内に[失札理由コード](#loss-reason-codes)を入力できるようになります。
 
 | **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
@@ -182,24 +182,24 @@ Unity は ```${AUCTION_LOSS}``` マクロ内に失札理由コードを返しま
 |:---|:---|:---| 
 | `1` | 内部エラー | Unity の内部エラーです。 |
 | `2` | インプレッション獲得期限切れ | インプレッションの表示に時間がかかりすぎていて、インプレッショントラッカーが無効になっています。 |
-| `3` | 無効な入札レスポンス | パートナーが入力のない状態のレスポンスを送信したり、そもそもレスポンスを送信しなかったり、レスポンスが Unity の [OpenRTB 検証ツール](https://unityads.unity3d.com/help/programmatic/endpoint-test-tool)で不合格になったりした場合です。 |
-| `4` | 無効な取引 ID | 入札レスポンスの [取引 ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) が入札リクエストの取引と一致していません。 |
-| `5` | 無効なオークション ID | 入札リクエストの [ID](https://unityads.unity3d.com/help/programmatic/bid-requests#request-objects) が入札レスポンスの ID と一致していません。 |
-| `6` | 無効な（不正な）広告主のドメイン | 入札レスポンスの ```adomain```（広告ドメイン）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)のフォーマットが無効です。 |
-| `7` | 広告マークアップの欠落 | ```adm```（広告マークアップ）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
-| `8` | クリエイティブ ID の欠落 | ```crid```（クリエイティブ ID）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
-| `9` | 入札価格の欠落 | ```price```（入札価格）[属性フィールド](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)が空欄になっています。 |
-| `101` | 最低取引価格を下回る入札 | 入札価格がリクエストに設定されている[最低入札価格](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects)を下回っています。  |
+| `3` | 無効な入札レスポンス | パートナーが入力のない状態のレスポンスを送信したり、そもそもレスポンスを送信しなかったり、レスポンスが Unity の [OpenRTB 検証ツール](endpoint-test-tool)で不合格になったりした場合です。 |
+| `4` | 無効な取引 ID | 入札レスポンスの [取引 ID](bid-requests#deal-objects) が入札リクエストの取引と一致していません。 |
+| `5` | 無効なオークション ID | 入札リクエストの [ID](bid-requests#request-objects) が入札レスポンスの ID と一致していません。 |
+| `6` | 無効な（不正な）広告主のドメイン | 入札レスポンスの ```adomain```（広告ドメイン）[属性フィールド](bid-responses#bid-objects)のフォーマットが無効です。 |
+| `7` | 広告マークアップの欠落 | ```adm```（広告マークアップ）[属性フィールド](bid-responses#bid-objects)が空欄になっています。 |
+| `8` | クリエイティブ ID の欠落 | ```crid```（クリエイティブ ID）[属性フィールド](bid-responses#bid-objects)が空欄になっています。 |
+| `9` | 入札価格の欠落 | ```price```（入札価格）[属性フィールド](bid-responses#bid-objects)が空欄になっています。 |
+| `101` | 最低取引価格を下回る入札 | 入札価格がリクエストに設定されている[最低入札価格](bid-requests#deal-objects)を下回っています。  |
 | `102` | 高額入札者の存在 | より高い入札価格の入札者がいて落札できませんでした。 |
 | `104` | 購入者シートのブロック | パブリッシャーが購入者またはパートナーをブロックしています。 |
 | `200` | フィルタリングされたクリエイティブ（不明な理由） | クリエイティブがフィルタリングされたものの、その原因が不明の場合に使用する汎用コードです。 |
 | `201` | フィルタリングされたクリエイティブ（承認待ち） | クリエイティブのステータスが承認待ちの場合です。 |
 | `202` | フィルタリングされたクリエイティブ（承認却下） | クリエイティブが Unity のレビューで承認されなかった場合です。 |
-| `203` | フィルタリングされたクリエイティブ（無効なサイズ） | クリエイティブの[幅と高さ](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-objects)がリクエストで定義されているサイズに合っていません。 |
+| `203` | フィルタリングされたクリエイティブ（無効なサイズ） | クリエイティブの[幅と高さ](bid-responses#bid-objects)がリクエストで定義されているサイズに合っていません。 |
 | `205` | フィルタリングされたクリエイティブ（除外広告主） | パブリッシャーが広告主を除外しています。 |
 | `206` | フィルタリングされたクリエイティブ（除外アプリバンドル） | パブリッシャーがアプリバンドルをブロックしています。 |
 | `209` | フィルタリングされたクリエイティブ（除外カテゴリ） | パブリッシャーが広告コンテンツのカテゴリをブロックしています。 |
-| `212` | フィルタリングされたクリエイティブ（動画の長さ） | [動画の長さ](https://unityads.unity3d.com/help/programmatic/bid-responses#bid-ext-objects)が 30 秒を超えています。 |
+| `212` | フィルタリングされたクリエイティブ（動画の長さ） | [動画の長さ](bid-responses#bid-ext-objects)が 30 秒を超えています。 |
 | `1000` | Unity 検証ツール不合格 | 入札がリクエスト - レスポンス統合ガイドで指定されている Unity の OpenRTB 基準に従っていないため、検証の結果不合格になりました。 |
 | `1001` | 無効な JSON 形式 | 入札レスポンスの JSON 形式が不正です。 |
 | `1002` | 市場ルールによるブロック全般 | Unity オークションで何らかの市場ルールによるブロックが発生した場合の汎用エラーコードです。 |

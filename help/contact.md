@@ -41,9 +41,7 @@ AdOps チームは、ゲームのキャンペーンの実施と最適化に関�
 
 セールスチームは、ビジネスに関するさまざまな質問にお答えします。
 
-[料金、請求](https://unityads.unity3d.com/help/resources/revenue-and-payment)、[収益レポート](https://unityads.unity3d.com/help/resources/statistics)、[Developer Dashboard](https://unityads.unity3d.com/help/resources/dashboard-guide)、その他の技術的問題については、ads-support@unity3d.co.jp にお問い合わせください。
-
-お気軽にお問い合わせください。
+[料金、請求](revenue-and-payment)、[収益レポート](statistics)、[Developer Dashboard](dashboard-guide)、その他の技術的問題については、ads-support@unity3d.co.jp にお問い合わせください。
 
 [1]: https://dashboard.unityads.unity3d.com
 [2]: mailto:ads-support@unity3d.co.jp

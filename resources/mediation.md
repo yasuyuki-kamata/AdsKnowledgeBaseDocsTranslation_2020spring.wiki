@@ -18,7 +18,7 @@ Unity Ads は、信頼されているメディエーションパートナーの�
 Unity では、カスタマイズ可能な SDK アダプターを提供するオープンソースのメディエーションパートナーに組み込むことをおすすめします。これにより、メディエーターと広告ソース（Unity）の間のデータの不一致が最小になり、より良好な結果が得られます。
 
 #### メディエーションで Unity Ads を実行するためには Unity Ads SDK が必要ですか？
-はい。メディエーションパートナーが Unity のネットワークを呼び出せるように、Unity Monetization SDK をインストールする必要があります。インストール方法の詳細については、Unity 収益化の[スタートガイド](https://unityads.unity3d.com/help/monetization/getting-started)ドキュメントを参照してください。各プラットフォームの最新 SDK は、以下のリンクからダウンロードおよびインポートできます。
+はい。メディエーションパートナーが Unity のネットワークを呼び出せるように、Unity Monetization SDK をインストールする必要があります。インストール方法の詳細については、Unity 収益化の[スタートガイド](getting-started)ドキュメントを参照してください。各プラットフォームの最新 SDK は、以下のリンクからダウンロードおよびインポートできます。
 
 * [Unity（C#）](https://assetstore.unity.com/packages/add-ons/services/unity-ads-66123)
 * [iOS（Objective-C）](https://github.com/Unity-Technologies/unity-ads-ios)

@@ -12,7 +12,7 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 ここでは response オブジェクトとその属性について、詳しく解説します。必須の属性については「説明」欄でその旨を記載しますが、すべての属性を含めることを推奨します。
 
 ## response オブジェクト
-[入札リクエスト](https://unityads.unity3d.com/help/programmatic/bid-requests)に対する入札者のレスポンスに関する情報を示すオブジェクトクラスです。
+[入札リクエスト](bid-requests)に対する入札者のレスポンスに関する情報を示すオブジェクトクラスです。
 
 | **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
@@ -44,7 +44,7 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 | ```iurl``` | string | ```"iurl": "https://secure-datacenter.dsp.com/cr?id=12345678"``` | キャンペーンのコンテンツを代表する画像への URL です（広告の品質と安全性の確認用）。キャッシュバスティングは利用しません。 |
 | ```cid``` | string | ```"cid": "1234"``` | 入札者が生成するキャンペーン ID で、広告の品質チェックに役立てられます。iURL 画像は、このコンテンツのコレクションを代表するものになっている必要があります。 |
 | ```crid``` | string | ```"crid": "12345678"``` | パートナーが提供するクリエイティブ ID で、広告の品質チェックに役立てられます。 |
-| ```dealid``` | string | ```"dealid": "Unity-MM-0034"``` | A unique identifier for the direct deal (if applicable).<br><br>**Note**: This ID must match the [deal ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) sent in the bid request.
+| ```dealid``` | string | ```"dealid": "Unity-MM-0034"``` | A unique identifier for the direct deal (if applicable).<br><br>**Note**: This ID must match the [deal ID](bid-requests#deal-objects) sent in the bid request.
 | ```cat``` | string array | ```"cat": ["IAB3-12", "IAB21-2", "IAB10-9" "NEX3-102"]``` | IAB content categories that apply to the creative. For a complete list of supported values, see table **5.1 Content Categories** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).<br><br>**Note**: This attribute is **required** in the response. |
 | ```adm``` | string | 詳細な例については「[入札レスポンスの例](#example-bid-responses)」セクションの **VAST レスポンス**の例を参照してください。 | Means of conveying ad markup in case the bid wins (supersedes the win notice if markup is included in both).<br><br>**Note**: This attribute is **required** in the response. |
 | ```adomain``` | string array | Correct:<br><br><ul><li>```"adomain": ["yourgame.com"]```</li><li>```"adomain": ["studio.yourgame.com"]```</li></ul>Incorrect:<br><br><ul><li>```"adomain": ["yourgame.com/something"]```</li><li>```"adomain": ["www.yourgame.com"]```</li></ul> | Advertiser domain for blacklist checks. Creatives may not be rotated, and only one domain is allowed.<br><br>The format must be the root domain only, with no protocol (note that you may include subdomains if they are not "www"; see example).<br><br>**Note**: This attribute is **required** in the response. |
@@ -58,7 +58,7 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 
 | **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| ```appid``` | string | ```"appid": "1234567890123"``` | 宣伝対象のアプリのアプリストア ID です（該当する場合）。アプリストア ID の探し方の詳細については、Unity のダッシュボードに関するドキュメントの[ストア ID](https://unityads.unity3d.com/help/resources/dashboard-guide#store-ids) についての記述を参照してください。 |
+| ```appid``` | string | ```"appid": "1234567890123"``` | 宣伝対象のアプリのアプリストア ID です（該当する場合）。アプリストア ID の探し方の詳細については、Unity のダッシュボードに関するドキュメントの[ストア ID](dashboard-guide#store-ids) についての記述を参照してください。 |
 | ```appname``` | string | ```"appname": "Example Game"``` | 宣伝対象のアプリ名です（該当する場合）。 |
 | ```storeurl``` | string | ```"storeurl": "https://itunes.apple.com/us/app/trash-dash/id1198634425?mt=8"``` | App store URL of the app being advertised, if applicable.<br><br>**Note**: This attribute is a **unique Unified Auction requirement** for app advertisements. |
 | ```length``` | int | ```"length": 15``` | ビデオの長さです（該当する場合）。秒単位で示されます。 |
@@ -189,5 +189,3 @@ base64_URLEncode(blowfish_ecb_encrypt_pkcs5_padding(plaintext))
 擬似コードの例：
 
 ```blowfish_ecb_decrypt_pkcs5_padding(base64_URLDecode(encodedtext))```
-
-[トップに戻る](#overview)

@@ -23,12 +23,12 @@
 
 | **パラメーター** | **データ型** | **説明** |
 | ------------- | ------------- | --------------- |
-| `gameId` | NSString | [Unity ゲーム ID](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings) です。[Developer Dashboard](https://operate.dashboard.unity3d.com/) で確認できます。 |
+| `gameId` | NSString | [Unity ゲーム ID](dashboard-guide#project-settings) です。[Developer Dashboard](https://operate.dashboard.unity3d.com/) で確認できます。 |
 | `delegate` | `UnityAdsDelegate` | `UnityAdsDelegate` コールバックのデリゲートです（後述）。 |
 | `testMode` | BOOL | テストモードを有効にするには `YES` に、無効にするには `NO` に設定します。テストモードでは、ゲームはライブ広告を受信しません。 |
 
 ### isReady
-広告が指定した[プレースメント](https://unityads.unity3d.com/help/monetization/placements)に表示できる状態かどうかを返します。
+広告が指定した[プレースメント](placements)に表示できる状態かどうかを返します。
 
 ```
 + (BOOL)isReady:(NSString *)placementId;
@@ -204,7 +204,7 @@ typedef NS_ENUM(NSInteger, UnityAdsBannerPosition) {
 | **メソッド** | **説明** |
 | ------ | ----------- |
 | `+ (void)loadBanner` | デフォルトのプレースメント ID を持つバナー広告をロードします。 |
-| `+(void)loadBanner:(NSString *)placementId` | 特定の[プレースメント ID](https://unityads.unity3d.com/help/monetization/placements#placement-settings)（[Developer Dashboard](https://operate.dashboard.unity3d.com/) で確認できます）を持つバナー広告をロードします。 |
+| `+(void)loadBanner:(NSString *)placementId` | 特定の[プレースメント ID](placements#placement-settings)（[Developer Dashboard](https://operate.dashboard.unity3d.com/) で確認できます）を持つバナー広告をロードします。 |
 
 例を次に示します。
 
@@ -304,7 +304,7 @@ Unity Ads からのバナーコールバックの送信先として割り当て�
 
 
 ## UnityMonetization
-[Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios) を実装するには、この `UnityMonetization` 名前空間を使用します。
+Personalized Placementsを実装するには、この `UnityMonetization` 名前空間を使用します。
 
 ```
 #import <UnityAds/UnityMonetization.h>
@@ -431,7 +431,4 @@ Unity Ads からのバナーコールバックの送信先として割り当て�
 ```
 
 #### UMONPromoAdPlacementContent
-`UMONShowAdPlacementContent` クラスを拡張し、[IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) コンテンツに機能性を提供します。詳細については、「[**Native Promo**](https://unityads.unity3d.com/help/beta/native-promo)」のドキュメントを参照してください。
-
-
-[トップに戻る](#overview)
+`UMONShowAdPlacementContent` クラスを拡張し、[IAP Promo](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html) コンテンツに機能性を提供します。

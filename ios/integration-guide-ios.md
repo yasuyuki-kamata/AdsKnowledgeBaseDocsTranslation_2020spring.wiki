@@ -3,11 +3,11 @@
 ## 概要
 このガイドでは、Unity 製ゲームに Unity Ads を実装するための基本的な組み込み方法について説明します。
 
-* C# をご利用の Unity 開発者の方は、[こちらをクリックしてください](https://unityads.unity3d.com/help/unity/integration-guide-unity)。
-* Java をご利用の Android 開発者の方は、[こちらをクリックしてください](https://unityads.unity3d.com/help/android/integration-guide-android)。
-* iOS（Objective-C）の API リファレンスについては、[こちらをクリックしてください](https://unityads.unity3d.com/help/ios/api-ios)。
+* C# をご利用の Unity 開発者の方は、[こちらをクリックしてください](integration-guide-unity)。
+* Java をご利用の Android 開発者の方は、[こちらをクリックしてください](integration-guide-android)。
+* iOS（Objective-C）の API リファレンスについては、[こちらをクリックしてください](api-ios)。
 
-**注**：収益化戦略のために動画広告、インタースティシャル広告、バナー広告を実装することだけが目的の場合は、より簡単に統合できる [`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads) のご利用をお勧めします。ただし、[Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios) を実装する予定がある場合は、Unity Ads を[`UnityMonetization` API](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) と統合する必要があります。詳細については「[**Personalized Placements のための統合**](#integration-for-personalized-placements)」セクションを参照してください。
+**注**：収益化戦略のために動画広告、インタースティシャル広告、バナー広告を実装することだけが目的の場合は、より簡単に統合できる [`UnityAds` API](api-ios#unityads) のご利用をお勧めします。<!--ただし、[Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios) を実装する予定がある場合は、Unity Ads を[`UnityMonetization` API](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) と統合する必要があります。詳細については「[**Personalized Placements のための統合**](#integration-for-personalized-placements)」セクションを参照してください。-->
 
 #### このガイドの内容：
 * [基本的な広告の実装](#basic-ads-implementation)
@@ -28,7 +28,7 @@ Unity Developer（UDN）アカウントをまだお持ちでない場合は、[�
 Locate your Project’s Game ID by selecting your Project, then selecting **Monetization** > **Platforms** from the left navigation bar. Copy the **Apple App Store Game ID**, because you need it to activate the Unity Ads service in your game.
 
 ### プレースメントの作成
-[プレースメント](https://unityads.unity3d.com/help/monetization/placements)は、ゲーム内でトリガーされる、収益化コンテンツを表示するイベントです。プレースメントの管理は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで行います。その際、プロジェクトを選択し、左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択します。
+[プレースメント](placements)は、ゲーム内でトリガーされる、収益化コンテンツを表示するイベントです。プレースメントの管理は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで行います。その際、プロジェクトを選択し、左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択します。
 
 「**ADD PLACEMENT**」ボタンをクリックすると、プレースメントの作成プロンプトが表示されます。プレースメントに名前を付け、種類を選択します。
 
@@ -53,9 +53,9 @@ Unity Ads フレームワークは[こちら](https://github.com/Unity-Technolog
 ```
 
 ### Unity Ads SDK を初期化する
-SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
+SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
 
-`ViewController` 実装（`.m`）に広告コールバックを処理する [`UnityAdsDelegate` インターフェース](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate)を実装して、それを `initialize` メソッド内でパラメーターとして参照する必要があります。ゲームのランタイムライフサイクルの早い段階で（広告の表示が必要になる前に）、SDK を初期化してください。例を次に示します。
+`ViewController` 実装（`.m`）に広告コールバックを処理する [`UnityAdsDelegate` インターフェース](api-ios#unityadsdelegate)を実装して、それを `initialize` メソッド内でパラメーターとして参照する必要があります。ゲームのランタイムライフサイクルの早い段階で（広告の表示が必要になる前に）、SDK を初期化してください。例を次に示します。
 
 ```
 # import "ViewController.h"
@@ -88,10 +88,10 @@ withFinishState:(UnityAdsFinishState)state {
 @end
 ```
 
-**注**：さしあたり空の関数であっても、各コールバックメソッドをリスナーのインターフェースに実装する必要があります。空の関数については、以降のセクションで必要になった場合に適切なロジックを入力していきます。それぞれのリスナーコールバックメソッドの詳細については、[`UnityAdsDelegate` インターフェース API](https://unityads.unity3d.com/help/ios/api-ios#unityadsdelegate) に関するドキュメントを参照してください。
+**注**：さしあたり空の関数であっても、各コールバックメソッドをリスナーのインターフェースに実装する必要があります。空の関数については、以降のセクションで必要になった場合に適切なロジックを入力していきます。それぞれのリスナーコールバックメソッドの詳細については、[`UnityAdsDelegate` インターフェース API](api-ios#unityadsdelegate) に関するドキュメントを参照してください。
 
 ### インタースティシャルディスプレイ広告
-[`UnityAds` API](https://unityads.unity3d.com/help/ios/api-ios#unityads) を使用して全画面のインタースティシャル広告を表示するには、SDK を初期化して `show` 関数を使います。
+[`UnityAds` API](api-ios#unityads) を使用して全画面のインタースティシャル広告を表示するには、SDK を初期化して `show` 関数を使います。
 
 #### インタースティシャル広告の例
 ```
@@ -138,7 +138,7 @@ withFinishState:(UnityAdsFinishState)state {
 この例では、ゲーム内のどこからでも `showAd` を呼び出してインタースティシャル広告を表示できます。
 
 ### 動画リワード広告
-広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)に関するドキュメントを参照してください。
+広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](best-practices)に関するドキュメントを参照してください。
 
 ビデオ広告を最後まで視聴したプレイヤーに報酬を与えるには、`unityAdsDidFinish` コールバックメソッド用のロジックを追加して、ユーザーが広告の視聴を完了して報酬をもらう資格を得ているかをチェックします。
 
@@ -207,7 +207,7 @@ withFinishState:(UnityAdsFinishState)state {
 3.「**Add Placement**」をクリックし、作成プロンプトで「**Banner**」を選択します。
 
 ### スクリプトの実装
-`ViewController` の実装（`.m`）にコードを追加します。次のスクリプトサンプルは、バナー広告を表示するための実装例です。参照されているクラスの詳細については「[`UnityAdsBanner` API](https://unityads.unity3d.com/help/ios/api-ios#unityadsbanner)」セクションをご覧ください。
+`ViewController` の実装（`.m`）にコードを追加します。次のスクリプトサンプルは、バナー広告を表示するための実装例です。参照されているクラスの詳細については「[`UnityAdsBanner` API](api-ios#unityadsbanner)」セクションをご覧ください。
 
 ```
 @interface ViewController: UIViewController <UnityAdsBannerDelegate>
@@ -283,10 +283,10 @@ withFinishState:(UnityAdsFinishState)state {
 
 
 ## Personalized Placements のための統合
-Unity の収益化プラットフォームには、強力な収益ツールが用意されています。ゲームでアプリ内課金と広告を使用すると、Unity の機械学習データモデルでは、最適化された収益化戦略に向けてコンテンツタイプをシームレスに組み合わせることができます。Unity が収益の最適化のために行っている支援の詳細については、[**Personalized Placements**](https://unityads.unity3d.com/help/monetization/placements) に関するドキュメントを参照してください。
+Unity の収益化プラットフォームには、強力な収益ツールが用意されています。ゲームでアプリ内課金と広告を使用すると、Unity の機械学習データモデルでは、最適化された収益化戦略に向けてコンテンツタイプをシームレスに組み合わせることができます。Unity が収益の最適化のために行っている支援の詳細については、[**Personalized Placements**](placements) に関するドキュメントを参照してください。
 
 ### 収益化フレームワークのインポート
-Unity Ads フレームワークは[こちら](https://github.com/Unity-Technologies/unity-ads-ios/releases)からダウンロードしてください。[`UnityMonetization`](https://unityads.unity3d.com/help/ios/api-ios#unitymonetization) API には SDK 3.0 以降が必要です。
+Unity Ads フレームワークは[こちら](https://github.com/Unity-Technologies/unity-ads-ios/releases)からダウンロードしてください。[`UnityMonetization`](api-ios#unitymonetization) API には SDK 3.0 以降が必要です。
 
 1.このフレームワークを Unity プロジェクトフォルダー内にドラッグアンドドロップし、これをコピーします。
 2.**ViewController** ヘッダー（**.h**）で、次のように Unity Ads をインポートし、Unity Ads デリゲートを設定します。
@@ -300,9 +300,9 @@ Unity Ads フレームワークは[こちら](https://github.com/Unity-Technolog
 ```
 
 ### 初期化
-SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](https://unityads.unity3d.com/help/resources/dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
+SDK を初期化するには、該当するプラットフォーム用のプロジェクトのゲーム ID を参照する必要があります。この ID は、[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブで確認できます。そのためには、プロジェクトを選択し、左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択します（詳細については、「[ダッシュボードガイド](dashboard-guide#project-settings)」の「**Project Settings**」セクションを参照してください）。
 
-`ViewController` 実装（`.m`）で、[`setDelegate`](https://unityads.unity3d.com/help/ios/api-ios#setdelegate) メソッドを使用して収益化デリゲートを設定します。次に、[`initialize`](https://unityads.unity3d.com/help/ios/api-ios#initialize) メソッドを呼び出し、ゲームのランタイムライフサイクルの早い段階（広告の表示が必要になる前）に SDK を初期化します。例を次に示します。
+`ViewController` 実装（`.m`）で、[`setDelegate`](api-ios#setdelegate) メソッドを使用して収益化デリゲートを設定します。次に、[`initialize`](api-ios#initialize) メソッドを呼び出し、ゲームのランタイムライフサイクルの早い段階（広告の表示が必要になる前）に SDK を初期化します。例を次に示します。
 
 ```
 # import "ViewController.h"
@@ -319,7 +319,7 @@ SDK を初期化するには、該当するプラットフォーム用のプロ�
 ### 基本的な（非リワード型）広告の実装
 PlacementContent は、プレースメントで表示できる収益化コンテンツを表すオブジェクトです。詳細については、コンテンツタイプと Personalized Placements に関するドキュメントを参照してください。
 
-`UMONPlacementContent` は、プレースメントで表示できる収益化コンテンツを表すオブジェクトです（詳細については、[コンテンツタイプ](https://unityads.unity3d.com/help/monetization/content-types)と [Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) に関するドキュメントを参照してください）。表示の準備ができたときにコンテンツを取得するには [`UnityMonetizationDelegate`](https://unityads.unity3d.com/help/ios/api-ios##unitymonetizationdelegate) デリゲートの `placementContentReady` 関数を使用し、取得したコンテンツを表示するには show 関数を使用します。例を次に示します。
+`UMONPlacementContent` は、プレースメントで表示できる収益化コンテンツを表すオブジェクトです（詳細については、[コンテンツタイプ](content-types)と [Personalized Placements](monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-) に関するドキュメントを参照してください）。表示の準備ができたときにコンテンツを取得するには [`UnityMonetizationDelegate`](api-ios##unitymonetizationdelegate) デリゲートの `placementContentReady` 関数を使用し、取得したコンテンツを表示するには show 関数を使用します。例を次に示します。
 
 ```
 @interface ViewController : UIViewController <UnityMonetizationDelegate, UMONShowAdDelegate>
@@ -347,15 +347,15 @@ PlacementContent は、プレースメントで表示できる収益化コンテ
 ```
 
 ### リワード型広告の実装
-広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)に関するドキュメントを参照してください。
+広告を視聴したことに対してプレイヤーに報酬を与えると、ユーザーのエンゲージメントが向上し、結果として収益の増加につながります。たとえば、プレイヤーに与える報酬には、ゲーム内通貨、消耗品、追加のライフ、経験値の倍増などがあります。リワード型広告を効果的にデザインする方法の詳細については、[広告のベストプラクティス](best-practices)に関するドキュメントを参照してください。
 
 広告の視聴に対してプレイヤーに報酬を与えるには、基本的な実装のセクションで詳しく説明したのと同じ手順に従ってください。ただし、広告の表示には、広告を最後まで視聴したプレイヤーのためのカスタムロジックを含む報酬コールバックメソッドを使用します。
 
 #### プレースメントの選択
-リワード型広告は、[リワード型プレースメント](https://unityads.unity3d.com/help/monetization/placements#placement-types)を通じて表示する必要があります。また、Unity Ads 対応プロジェクトすべてには、デフォルトで `'rewardedVideo'` プレースメントがあります。このプレースメントを実装に使用することも、[自身で作成する](https://unityads.unity3d.com/help/monetization/placements#creating-new-placements)することもできます（ただし、プレースメントがリワード型として設定されていることを確認してください）。
+リワード型広告は、[リワード型プレースメント](placements#placement-types)を通じて表示する必要があります。また、Unity Ads 対応プロジェクトすべてには、デフォルトで `'rewardedVideo'` プレースメントがあります。このプレースメントを実装に使用することも、[自身で作成する](placements#creating-new-placements)することもできます（ただし、プレースメントがリワード型として設定されていることを確認してください）。
 
 #### スクリプトへのコールバックメソッドの追加
-`show` 関数は、広告の [`UnityAdsFinishState`](https://unityads.unity3d.com/help/ios/api-ios#unityadsfinishstate) を返すためのデリゲートを使用します。この結果は、プレイヤーが広告を最後まで視聴したかスキップしたかを示します。この情報を使用して、各シナリオの処理方法を示すカスタム関数を作成します。例を次に示します。
+`show` 関数は、広告の [`UnityAdsFinishState`](api-ios#unityadsfinishstate) を返すためのデリゲートを使用します。この結果は、プレイヤーが広告を最後まで視聴したかスキップしたかを示します。この情報を使用して、各シナリオの処理方法を示すカスタム関数を作成します。例を次に示します。
 
 ```
 @interface ViewController : UIViewController <UnityMonetizationDelegate, UMONShowAdDelegate>
@@ -454,9 +454,7 @@ PlacementContent は、プレースメントで表示できる収益化コンテ
 ## 収益の最適化
 Unity Ads の実装に成功しました。Unity Ads では、皆さんが容易に収益を最大化できるようにすることを目標としています。これを念頭に、以下の今後の手順を検討してください。
 
-* ゲームでアプリ内課金を使用する場合は、[Android 向けの課金組み込み](https://unityads.unity3d.com/help/ios/purchasing-integration-ios)を使用して IAP Promo を実装し、アプリ内販売を促進します。
-* 広告と IAP Promo の設定が完了したら、[Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) を使用して広告と IAP 戦略をスピードアップし、ゲーム全体の収益を増加させます。
-* 効果的な広告メカニクスの設計方法について洞察を得るには、[ベストプラクティス](https://unityads.unity3d.com/help/resources/best-practices)ガイドを確認してください。
-
-
-[トップに戻る](#overview)
+* ゲームでアプリ内課金を使用する場合は、[Android 向けの課金組み込み](monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-)を使用して IAP Promo を実装し、アプリ内販売を促進します。
+<!--
+* 広告と IAP Promo の設定が完了したら、[Personalized Placements](monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-) を使用して広告と IAP 戦略をスピードアップし、ゲーム全体の収益を増加させます。-->
+* 効果的な広告メカニクスの設計方法について洞察を得るには、[ベストプラクティス](best-practices)ガイドを確認してください。

@@ -1,7 +1,7 @@
 # 入札リクエスト
 
 ## 概要
-Unity が広告リクエストを受信すると、ユニファイドオークションからすべての入札候補者に入札リクエストが送信されます。入札リクエストには、ユーザーが使用を制限していない場合にパーソナライズ広告で使用されるデータも含まれます（[データプライバシー](https://unityads.unity3d.com/help/programmatic/data-privacy)に関するドキュメントを参照してください）。
+Unity が広告リクエストを受信すると、ユニファイドオークションからすべての入札候補者に入札リクエストが送信されます。入札リクエストには、ユーザーが使用を制限していない場合にパーソナライズ広告で使用されるデータも含まれます（[データプライバシー](data-privacy)に関するドキュメントを参照してください）。
 
 **注**：入札リクエストを受信するためには、```HTTPS``` プロトコルをサポートするエンドポイントを使用する必要があります。
 
@@ -54,7 +54,7 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 | ```id``` | string | ```"id": "1"``` | Unity は入札リクエスト 1 件あたり 1 つの ```impression``` オブジェクトをサポートしています。そのため、```id``` の値は常に ```1``` になります。 |
 | ```video``` | オブジェクト | 詳細については「[```video``` オブジェクト](#video-objects)」セクションを参照してください。 | The ```video``` object describes a video impression.<br><br>**Note**: This attribute is always passed for video ads only. |
 | ```banner``` | オブジェクト | 詳細については「[```banner``` オブジェクト](#banner-objects)」セクションを参照してください。 | The ```banner``` object describes a banner display impression.<br><br>**Note**: This attribute is only passed for banner and display ads. |
-| ```instl``` | int | ```"instl": 1``` | バナー広告リクエストの値は ```0``` です。その他のプレースメントはすべてインタースティシャルで、値は ```1``` になります。詳細については、「[プレースメント](https://unityads.unity3d.com/help/monetization/placements)」のドキュメントを参照してください。 |
+| ```instl``` | int | ```"instl": 1``` | バナー広告リクエストの値は ```0``` です。その他のプレースメントはすべてインタースティシャルで、値は ```1``` になります。詳細については、「[プレースメント](placements)」のドキュメントを参照してください。 |
 | ```secure``` | int | ```"secure": 1``` | Unity ではインプレッションにセキュアな ```HTTPS URL``` クリエイティブアセットとマークアップが必要です。値は常に ```1``` です。 |
 | ```tagid``` | string | ```"tagid": "15939-video"``` | Unity passes ```<appID>-<adType>``` as the identifier. |
 
@@ -99,12 +99,12 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 
 | **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| ```ifa``` | string | ```"ifa": "ab12c456-78de-90f1-ghi2-j3kl4567890m"``` | The Android Advertising ID (AID) or iOS Identifier for Advertisers (IFA/IDFA) sanctioned for advertiser use in the clear (not hashed).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy). |
+| ```ifa``` | string | ```"ifa": "ab12c456-78de-90f1-ghi2-j3kl4567890m"``` | The Android Advertising ID (AID) or iOS Identifier for Advertisers (IFA/IDFA) sanctioned for advertiser use in the clear (not hashed).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy). |
 | ```make``` | string | ```"make": "Apple"``` | デバイスのメーカーです。 |
 | ```model``` | string | ```"model": "iPhone7,2"``` | デバイスのモデルです。 |
 | ```ua``` | string | ```"ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.50 (KHTML, like Gecko) Mobile/14A345"``` | ウェブブラウザーのユーザーエージェント文字列です。 |
 | ```lmt``` | int | ```"lmt": 0``` | "Limit Ad Tracking" signal commercially endorsed (e.g., iOS or Android).<br><br><ul><li>```0``` indicates tracking is unrestricted.</li><li>```1``` indicates tracking must be limited per commercial guidelines. This attribute is always passed when set to ```1```. |
-| ```ip``` | string | ```"ip": "12.34.5.6"``` | Device IP address.<br><br>**Note**: This field is masked where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy). |
+| ```ip``` | string | ```"ip": "12.34.5.6"``` | Device IP address.<br><br>**Note**: This field is masked where required by [COPPA or GDPR compliance](data-privacy). |
 | ```language``` | string | ```"language": "en"``` | ブラウザーの言語です。[ISO-639-1-alpha-2](https://en.wikipedia.org/wiki/ISO_639-1) コードで表示されます。 |
 | ```connectiontype``` | int | ```"connectiontype": 1``` | Network connection type. For a complete list of supported values, see table **5.22 Connection Type** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).<br><br>**Note**: This attribute is supported but optional. |
 | ```geo``` | オブジェクト | 詳細については「[```geo``` オブジェクト](#geo-objects)」セクションを参照してください。 | デバイスの位置情報です（ユーザーの現在の位置と見なされます）。 |
@@ -118,12 +118,12 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 
 | **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| ```lat``` | float | ```"lat": 50.2981``` | Latitude from ```-90.0``` (south) to ```90.0``` (north).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy). |
-| ```lon``` | float | ```"lon": 57.1814``` | Longitude from ```-90.0``` (west) to ```90.0``` (east).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy). |
-| ```type``` | int | ```"type": 2``` | Source of location data. Unity derives location information from the device’s IP Address (```2```).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy). |
+| ```lat``` | float | ```"lat": 50.2981``` | Latitude from ```-90.0``` (south) to ```90.0``` (north).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy). |
+| ```lon``` | float | ```"lon": 57.1814``` | Longitude from ```-90.0``` (west) to ```90.0``` (east).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy). |
+| ```type``` | int | ```"type": 2``` | Source of location data. Unity derives location information from the device’s IP Address (```2```).<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy). |
 | ```country``` | string | ```"country": "USA"``` | 国や地域です。[ISO-3166-1-alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) コードで表記されます。 |
-| ```city``` | string | ```"city": "San Francisco"``` | City, using United Nations Code for Trade & Transport Locations. See **Appendix A** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf) for a link to the codes.<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy).|
-| ```utcoffset``` | int | ```"utcoffset": -480``` | Local time, expressed as the number of +/- minutes from UTC.<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](https://unityads.unity3d.com/help/programmatic/data-privacy).|
+| ```city``` | string | ```"city": "San Francisco"``` | City, using United Nations Code for Trade & Transport Locations. See **Appendix A** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf) for a link to the codes.<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy).|
+| ```utcoffset``` | int | ```"utcoffset": -480``` | Local time, expressed as the number of +/- minutes from UTC.<br><br>**Note**: This field is cleared where required by [COPPA or GDPR compliance](data-privacy).|
 
 ## 入札リクエストの例
 ### VAST の入札リクエスト
@@ -499,5 +499,3 @@ Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信
 |  | シェアウェア/フリーウェア | IAB19-30 |
 |  | キャンドル & 石けん製作 | IAB9-6 |
 |  | メール | IAB19-15 |
-
-[トップに戻る](#overview)

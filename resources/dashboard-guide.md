@@ -1,6 +1,6 @@
 # ダッシュボードガイド
 
-[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブには、Unity プロジェクト全体の収益化を管理するためのツールが用意されています。このダッシュボードから[プレースメント](https://unityads.unity3d.com/help/monetization/placements)、フィルター、テストデバイス、IAP プロモーション、収益レポートを設定して予想収益を最大化できます。
+[Developer Dashboard](https://operate.dashboard.unity3d.com/) の「**Operate**」タブには、Unity プロジェクト全体の収益化を管理するためのツールが用意されています。このダッシュボードから[プレースメント](placements)、フィルター、テストデバイス、IAP プロモーション、収益レポートを設定して予想収益を最大化できます。
 
 # 組織レベルの操作
 デフォルトでは、ダッシュボードへの入力は組織レベルで行います（詳細については、「[Unity Organizations](https://docs.unity3d.com/2018.1/Documentation/Manual/OrgsUnityOrganizations.html)」を参照してください）。「**Operate**」ランディングページ上の情報は、特定のプロジェクトではなく、組織全体に適用されます。
@@ -29,7 +29,7 @@
 
 ![組織の収益化データのエクスポート](https://github.com/Applifier/unity-ads/wiki/resources/ExportCSV.png)
 
-レポートの設定の詳細については、「[**収益化の統計**](https://unityads.unity3d.com/help/resources/statistics)」のドキュメントを参照してください。
+レポートの設定の詳細については、「[**収益化の統計**](statistics)」のドキュメントを参照してください。
 
 ### Test Devices
 左のナビゲーションバーから「**Ads Data Export**」 > 「**Test Devices**」を選択すると、iOS または Android デバイスを、デバイスを収益化せずに Unity Ads または IAP 組み込みのテスト用に登録できます。未公開のゲームで詐欺としてフラグが設定されないように組み込みをテストするために、これは重要です。
@@ -39,10 +39,10 @@
 最初の入力フィールドにデバイスの名前を入力し、2 番目の入力フィールドに IDFA（広告用の識別子）を入力します。デバイスの IDFA を特定する方法の詳細については、[モバイルデバイス識別子を見つける方法](http://blog.mparticle.com/how-to-find-your-mobile-device-identifiers/)に関するドキュメントを参照してください。
 
 ### API Access
-左のナビゲーションバーから「**Ads Data Export**」 > 「**API Access**」を選択すると、組織の API キーがあります。このキーは[収益化の統計 API](https://unityads.unity3d.com/help/resources/statistics#using-the-monetization-stats-api) を通じてレポートを生成するのに必要です。
+左のナビゲーションバーから「**Ads Data Export**」 > 「**API Access**」を選択すると、組織の API キーがあります。このキーは[収益化の統計 API](statistics#using-the-monetization-stats-api) を通じてレポートを生成するのに必要です。
 
 ## Invoicing
-左のナビゲーションバーの「**Invoicing**」を選択して、[自動支払](https://unityads.unity3d.com/help/resources/revenue-and-payment#automated-payouts)を設定します。詳細については、「[**収益と支払**](https://unityads.unity3d.com/help/resources/revenue-and-payment)」のドキュメントを参照してください。
+左のナビゲーションバーの「**Invoicing**」を選択して、[自動支払](revenue-and-payment#automated-payouts)を設定します。詳細については、「[**収益と支払**](revenue-and-payment)」のドキュメントを参照してください。
 
 # プロジェクトレベルの操作
 プロジェクトを選択すると、そのプロジェクトのダッシュボード設定が詳細に表示されます。
@@ -69,7 +69,7 @@
     * 「**Compare Platform**」：プラットフォームごとに広告収益をプロットします（「**Google Play Store**」、「**Apple App Store**」、「**Others**」）。
     * 「**Compare Country**」：国（**オーストラリア**、**カナダ**、**中国**、**ドイツ**、**フランス**、**英国**、**日本**、**韓国**、**ロシア**、**台湾**、**米国**、**その他**）ごとに広告収益をプロットします。
     * 「**Compare to previous period**」：現在の日付範囲の広告収入を、その前の同等の日付範囲の広告収入に比較してプロットします。
-    * 「**Compare Placements**」：[プレースメント](https://unityads.unity3d.com/help/monetization/placements)ごとの広告収益をプロットします。
+    * 「**Compare Placements**」：[プレースメント](placements)ごとの広告収益をプロットします。
     * 「**Compare All Projects**」：現在のプロジェクトの広告収益を、組織の他の Unity Ads 適用プロジェクトと比較できるようプロットします。
 4.データをスプライングラフまたは棒グラフとして表示するか、もしくは CSV ファイルとしてエクスポートするかを選択します。
 
@@ -97,12 +97,12 @@
 
 ## Monetization
 ### Placements
-左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択すると、プロジェクトのプレースメントの作成および管理を行うことができます。詳細については、「[**プレースメント**](https://unityads.unity3d.com/help/monetization/placements)」のドキュメントを参照してください。
+左のナビゲーションバーから「**Monetization**」 > 「**Placements**」を選択すると、プロジェクトのプレースメントの作成および管理を行うことができます。詳細については、「[**プレースメント**](placements)」のドキュメントを参照してください。
 
 ### 広告フィルター
 「**Monetization**」 > 「**Ad Filters**」を選択すると、特定のデモグラフィックを対象として特定のコンテンツを表示することで、広告戦略を調整することができます。
 
-**注**：広告フィルターは通常は効果的ですが、コンテンツカテゴリのブロックや年齢制限の適用によって、入札者プールが小さくなり、収益にマイナスの影響を及ぼす可能性があります。このバランスの詳細については、「[ベストプラクティスガイド](https://unityads.unity3d.com/help/resources/best-practices)」を参照してください。
+**注**：広告フィルターは通常は効果的ですが、コンテンツカテゴリのブロックや年齢制限の適用によって、入札者プールが小さくなり、収益にマイナスの影響を及ぼす可能性があります。このバランスの詳細については、「[ベストプラクティスガイド](best-practices)」を参照してください。
 
 ![広告コンテンツフィルター](https://github.com/Applifier/unity-ads/wiki/resources/ContentFilters.png)
 
@@ -112,7 +112,7 @@
 #### Age limits
 編集アイコンをクリックして、各プラットフォームでゲームに適用する年齢制限を指定します。この制限を超えた年齢のオーディエンスを対象とする広告は、インプレッションに対する入札が禁止されます。「**Save**」をクリックして設定を確定します。
 
-広告のフィルタリングに関してその他不明な点や独自のリクエストがある場合は、[Unity Ads サポートにご連絡](mailto:unityads-support@unity3d.com)ください。
+広告のフィルタリングに関してその他不明な点や独自のリクエストがある場合は、[Unity Ads サポートにご連絡](mailto:ads-support@unity3d.co.jp)ください。
 
 ### In-App Purchases
 左のナビゲーションバーから「**Monetization**」 > 「**In-App Purchases**」を選択すると、プロジェクトの IAP プロダクトカタログのインポートおよび管理を行うことができます。完全なガイドについては、[**プロダクトカタログ**](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoProducts.html)に関するドキュメントを参照してください。
@@ -123,6 +123,7 @@
 ## 最適化
 [Unity Analytics](https://docs.unity3d.com/2018.1/Documentation/Manual/UnityAnalytics.html) の独自の機能を使用して、ゲームを微調整しましょう。
 
+<!--
 ### Tutorial Manager（ベータ）
 Tutorial Manager は、ゲームのチュートリアルを個々のプレイヤーに適応させます。プレイヤーが経験豊富であっても初心者であっても、Unity はそのプレイヤーにぴったりの体験を提供します。これは、ゲームのリテンションの向上につながります。
 
@@ -132,6 +133,7 @@ Tutorial Manager の使用の詳細については、「**CONTACT US TO LEARN MO
 LiveTune を使用すると、コンテンツの複雑さが動的に調整されるため、どのデバイスでも最適な品質とフレームレートパフォーマンスを実現できます。LiveTune では、パフォーマンスと品質の設定をスケーラブルな層にグループ化すると、デバイスごとに最適な品質レベルが自動的に判断され、数千規模のデバイスでパフォーマンスと品質の最適化が可能になります。
 
 詳細については、[LiveTune](https://unitytech.github.io/livetune-plugin/)に関するベータドキュメントを参照してください。
+-->
 
 ### A/B テスト（ベータ）
 A/B テストを実施することでゲームを改良できます。データに基づいて最適な設定を選択します。より良い意思決定に必要な洞察を得ることができます。
@@ -153,7 +155,7 @@ A/B テストを実施することでゲームを改良できます。データ�
 左のナビゲーションバーから「**Settings**」 > 「**Project Settings**」を選択すると、プロジェクトの動作設定を表示および設定できます。
 
 #### Game IDs
-コード内で [Unity Ads](https://unityads.unity3d.com/help/unity/integration-guide-unity#initializing-the-sdk) SDK および [Unity IAP](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityIAPInitialization.html) SDK を初期化するには、各プラットフォームの__ゲーム ID__ が必要です。これらの ID は編集できません。
+コード内で [Unity Ads](integration-guide-unity#initializing-the-sdk) SDK および [Unity IAP](https://docs.unity3d.com/2019.1/Documentation/Manual/UnityIAPInitialization.html) SDK を初期化するには、各プラットフォームの__ゲーム ID__ が必要です。これらの ID は編集できません。
 
 ![プラットフォーム固有のゲーム ID の確認](https://github.com/Applifier/unity-ads/wiki/resources/GameID.png)
 

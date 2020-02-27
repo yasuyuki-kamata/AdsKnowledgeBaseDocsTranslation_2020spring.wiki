@@ -1,7 +1,4 @@
-/*  
-Title: Data privacy and consent  
-Sort: 1  
-*/
+# Data privacy and consent
 
 Unity Ads provides built-in solutions for acquiring user consent to data collection, as well as developer APIs for passing a flag should you wish to implement your own consent flow. Passing an affirmative consent flag (`consent == "true"`) to the SDK means that Unity and its partners can show personalized content for that user, while `consent == "false"` means that user cannot receive personalized content. 
 

@@ -1,7 +1,7 @@
 # 収益化のコンテンツタイプ
 
 ## 概要
-Unity の [Personalized Placements](https://unityads.unity3d.com/help/monetization/placements#personalized-placements) は、適切なタイミングでしかるべきプレイヤーに臨機応変に魅力的なコンテンツの組み合わせを提供することで収益を最も適合するようにいたします。ここでは、さまざまなコンテンツタイプを理解し、収益化戦略でこれらを活用する方法について学習しましょう。
+Unity の [Personalized Placements](placements#personalized-placements) は、適切なタイミングでしかるべきプレイヤーに臨機応変に魅力的なコンテンツの組み合わせを提供することで収益を最も適合するようにいたします。ここでは、さまざまなコンテンツタイプを理解し、収益化戦略でこれらを活用する方法について学習しましょう。
 
 ### 拡張現実（AR）広告
 AR 広告は、デジタルコンテンツを現実世界の中に直接組み込むことにより、完全没入型のインタラクティブ体験をプレイヤーに提供します。自身の物語を作り出すことにより、プレイヤーは主体性を持って、みずみずしく記憶に残るような体験をすることができます。
@@ -13,51 +13,53 @@ AR 広告をゲームに実装するには、下の[組み込みガイド](#ar-a
 ### バナー広告
 バナーは、依然としてモバイル広告費の中では軸となる広告収入源です。ゲームへのバナー広告の組み込みを検討しているすべてのパブリッシャーの方々に向けて Unity Ads は現在、バナープレースメントをサポートしております。
 
-* [バナー広告の実装（Unity 開発者向け）](https://unityads.unity3d.com/help/unity/integration-guide-unity#implementing-banner-ads)
-* [バナー広告の実装（ネイティブ iOS 開発者向け）](https://unityads.unity3d.com/help/ios/integration-guide-ios#implementing-banner-ads)
-* [バナー広告の実装（ネイティブ Android 開発者向け）](https://unityads.unity3d.com/help/android/integration-guide-android#implementing-banner-ads)
+* [バナー広告の実装（Unity 開発者向け）](integration-guide-unity#implementing-banner-ads)
+* [バナー広告の実装（ネイティブ iOS 開発者向け）](integration-guide-ios#implementing-banner-ads)
+* [バナー広告の実装（ネイティブ Android 開発者向け）](integration-guide-android#implementing-banner-ads)
 
 ![バナー広告の例](https://github.com/Applifier/unity-ads/wiki/monetization/BannerExample.png)
 
 ### ディスプレイ広告
 ディスプレイ広告は、基本的な全画面のインタースティシャル広告で、プレイヤーが広告を閉じるまで表示されたままになります。これらの広告は、ロード中やステージの変わり目など、ゲームプレイ中の自然なポーズ(中断)や休憩時に戦略的に最も効果的に実装されます。
 
-* [Unity Ads の実装（Unity 開発者向け）](https://unityads.unity3d.com/help/unity/integration-guide-unity)
-* [Unity Ads の実装（ネイティブ iOS 開発者向け）](https://unityads.unity3d.com/help/ios/integration-guide-ios)
-* [Unity Ads の実装（ネイティブ Android 開発者向け）](https://unityads.unity3d.com/help/android/integration-guide-android)
-* [広告実装のベストプラクティスについてお読みください](https://unityads.unity3d.com/help/resources/best-practices)
+* [Unity Ads の実装（Unity 開発者向け）](integration-guide-unity)
+* [Unity Ads の実装（ネイティブ iOS 開発者向け）](integration-guide-ios)
+* [Unity Ads の実装（ネイティブ Android 開発者向け）](integration-guide-android)
+* [広告実装のベストプラクティスについてお読みください](best-practices)
 
 ![ディスプレイ広告の例](https://github.com/Applifier/unity-ads/wiki/monetization/DisplayAd.png)
 
+<!--
 ### IAP Promo
 IAP Promo はゲームを通してアプリ内課金の機会を提供することができるように、プロモーションアセットを提示します。これは、ゲーム内のストアへのトラフィックを促進して、魅力あるオファーへ注視させることにより収益を生み出します。プレースメントを設定して Product Catalog を設定するだけで、Unity の機械学習データモデルでは、適切なオファーを適切なプレイヤーに適切なタイミングで配信するという手間のかかる作業を実行できます。
 
 * [Promo の概要](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromo.html)
 * [Promo の組み込み（Unity IAP 開発者向け）](https://docs.unity3d.com/2018.1/Documentation/Manual/IAPPromoIntegration.html)
-* [Promo の組み込み（カスタム IAP ソリューションを使用する Unity 開発者向け）](https://unityads.unity3d.com/help/unity/purchasing-integration-unity)
+* [Promo の組み込み（カスタム IAP ソリューションを使用する Unity 開発者向け）](https://unityads.unity3d.com/help/resources/monetization-faq#why-are-personalized-placements-and-iap-promo-being-deprecated-)
 * [Promo の組み込み（ネイティブ iOS 開発者向け）](https://unityads.unity3d.com/help/ios/purchasing-integration-ios)
 * [Promo の組み込み（ネイティブ Android 開発者向け）](https://unityads.unity3d.com/help/android/purchasing-integration-android)
 * [Promo のヒントとコツ](https://unityads.unity3d.com/help/resources/iapPromo)
 
 ![ゲーム内の IAP Promo 広告の例](https://github.com/Applifier/unity-ads/wiki/monetization/SeasonalPromo.png)
+-->
 
 ### プレイアブル広告
 プレイアブル広告は、プレイヤーがインタラクションを通じて広告コンテンツと触れ合えるようにする広告ユニットです。プレイアブル広告の実装には、リワード型プレースメントと非リワード型プレースメントの両方を使用できます。
 
-* [Unity Ads の実装（Unity 開発者向け）](https://unityads.unity3d.com/help/unity/integration-guide-unity)
-* [Unity Ads の実装（ネイティブ iOS 開発者向け）](https://unityads.unity3d.com/help/ios/integration-guide-ios)
-* [Unity Ads の実装（ネイティブ Android 開発者向け）](https://unityads.unity3d.com/help/android/integration-guide-android)
-* [プレースメントの概要](https://unityads.unity3d.com/help/monetization/placements)
+* [Unity Ads の実装（Unity 開発者向け）](integration-guide-unity)
+* [Unity Ads の実装（ネイティブ iOS 開発者向け）](integration-guide-ios)
+* [Unity Ads の実装（ネイティブ Android 開発者向け）](integration-guide-android)
+* [プレースメントの概要](placements)
 
 ![プレイアブル広告の例](https://github.com/Applifier/unity-ads/wiki/monetization/PlayableAd.png)
 
 ### 動画広告
 動画広告は最も一般的な形式の広告であり、Unity のベストプラクティスガイドで推奨されています。これは、プレイヤーが広告を最後まで視聴する対価としてインセンティブを受け取る、リワード型広告を実装する機会を作り出します。
 
-* [Unity Ads の実装（Unity 開発者向け）](https://unityads.unity3d.com/help/unity/integration-guide-unity#implementing-rewarded-ads)
-* [Unity Ads の実装（ネイティブ iOS 開発者向け）](https://unityads.unity3d.com/help/ios/integration-guide-ios#implementing-rewarded-ads)
-* [Unity Ads の実装（ネイティブ Android 開発者向け）](https://unityads.unity3d.com/help/android/integration-guide-android#implementing-rewarded-ads)
-* [動画リワード広告戦略を最適化する方法](https://unityads.unity3d.com/help/resources/best-practices)
+* [Unity Ads の実装（Unity 開発者向け）](integration-guide-unity#implementing-rewarded-ads)
+* [Unity Ads の実装（ネイティブ iOS 開発者向け）](integration-guide-ios#implementing-rewarded-ads)
+* [Unity Ads の実装（ネイティブ Android 開発者向け）](integration-guide-android#implementing-rewarded-ads)
+* [動画リワード広告戦略を最適化する方法](best-practices)
 
 [![動画広告の例を見る](https://github.com/Applifier/unity-ads/wiki/monetization/VideoAdCapture.png)](https://www.youtube.com/embed/6KUos_LjcbY?autoplay=1&disablekb=1&html5=1&iv_load_policy=3&modestbranding=1&showinfo=0)
 
@@ -154,7 +156,7 @@ allprojects {
 
 #### 実装
 ##### 専用プレースメントの実装
-AR コンテンツ専用のプレースメントを実装します。現在、ダッシュボードは、AR コンテンツの有効化をサポートしていません。その代わり、容易に識別できるプレースメント ID（Unity のおすすめは「arPlacement」）を使用して、他のコンテンツには使用しない[プレースメントを設定](https://unityads.unity3d.com/help/monetization/placements)します。最後のセットアップ手順で、そのプレースメントの [AR コンテンツを有効化するために Unity にしてください](#enabling-ar-content-through-unity)。
+AR コンテンツ専用のプレースメントを実装します。現在、ダッシュボードは、AR コンテンツの有効化をサポートしていません。その代わり、容易に識別できるプレースメント ID（Unity のおすすめは「arPlacement」）を使用して、他のコンテンツには使用しない[プレースメントを設定](placements)します。最後のセットアップ手順で、そのプレースメントの [AR コンテンツを有効化するために Unity にしてください](#enabling-ar-content-through-unity)。
 
 ##### プレースメントスクリプトの変更
 専用の AR プレースメントのスクリプトで、プレースメントのロジックを次のように設定します。
@@ -166,7 +168,7 @@ AR コンテンツ専用のプレースメントを実装します。現在、�
 以下のコード例を参照してください。
 
 **Unity 開発者（C#）**
-次の例では、[```Monetization``` API](https://unityads.unity3d.com/help/unity/integration-guide-unity#monetization)（推奨）を使用して ```PlacementContent``` オブジェクトを取得し、AR 広告を表示しています。
+次の例では、[```Monetization``` API](integration-guide-unity#monetization)（推奨）を使用して ```PlacementContent``` オブジェクトを取得し、AR 広告を表示しています。
 
 ```
 using UnityEngine;
@@ -218,7 +220,7 @@ if (Advertisement.IsReady ("arPlacement")) {
 ゲームをリビルドします。これで、ゲームは、[AR コンテンツを有効化](#enabling-ar-content-through-unity)すると受け取れるようになります。
 
 **iOS 開発者（Objective-C）**
-次の例では、[```UnityMonetization``` API](https://unityads.unity3d.com/help/ios/integration-guide-ios#unitymonetization)（推奨）を使用して ```UMONPlacementContent``` オブジェクトを取得し、AR 広告を表示しています。このコードは、[```UMONShowAdDelegate```](https://unityads.unity3d.com/help/ios/integration-guide-ios#umonshowaddelegate) デリゲートのデリゲートクラスとして実装してください。
+次の例では、[```UnityMonetization``` API](integration-guide-ios#unitymonetization)（推奨）を使用して ```UMONPlacementContent``` オブジェクトを取得し、AR 広告を表示しています。このコードは、[```UMONShowAdDelegate```](integration-guide-ios#umonshowaddelegate) デリゲートのデリゲートクラスとして実装してください。
 
 ```
 -(void) showAdIfReady: {
@@ -234,7 +236,7 @@ if (Advertisement.IsReady ("arPlacement")) {
 }
 ```
 
-また、次の例では、代わりに [```UnityAds```](https://unityads.unity3d.com/help/ios/legacy-integration-ios) API を使用して AR 広告を表示しています。
+また、次の例では、代わりに ```UnityAds``` API を使用して AR 広告を表示しています。
 
 ```
 if ([UnityAds isReady: @"arPlacement"]) {
@@ -249,7 +251,7 @@ if ([UnityAds isReady: @"arPlacement"]) {
 ゲームをリビルドします。これで、ゲームは、[AR コンテンツを有効化](#enabling-ar-content-through-unity)すると受け取れるようになります。
 
 **Android 開発者（Java）**
-次の例では、[```UnityMonetization``` API](https://unityads.unity3d.com/help/android/integration-guide-android#unitymonetization)（推奨）を使用して ```PlacementContent``` オブジェクトを取得し、AR 広告を表示しています。
+次の例では、[```UnityMonetization``` API](integration-guide-android#unitymonetization)を使用して ```PlacementContent``` オブジェクトを取得し、AR 広告を表示しています。
 
 ```
 protected void showAdIfReady() {
@@ -288,7 +290,7 @@ protected void showAdIfReady() {
 }
 ```
 
-また、次の例では、代わりに [```UnityAds```](https://unityads.unity3d.com/help/android/legacy-integration-android) API を使用して AR 広告を表示しています。
+また、次の例では、代わりに ```UnityAds``` API を使用して AR 広告を表示しています。
 
 ```
 String arPlacementId = "arPlacement";
@@ -343,7 +345,7 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 #### 実装
 まず、[Developer Dashboard](https://acquire.dashboard.unity3d.com/) の「**Acquire**」セクションにログインし、プロモーションしたいアプリのプロジェクトを所有している組織を選択します。
 
-**注**：クロスプロモーションの使用を希望するものの、ユーザー獲得および収益化に複数の組織を使用している場合は、[Ads サポートにお問い合わせください](mailto:ads-support@unity3d.com)。
+**注**：クロスプロモーションの使用を希望するものの、ユーザー獲得および収益化に複数の組織を使用している場合は、[Ads サポートにお問い合わせください](mailto:ads-support@unity3d.co.jp)。
 
 ##### キャンペーンの開始
 組織ごとに最大 2 つのキャンペーンを作成できます。
@@ -364,12 +366,12 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 
 ![クロスプロモーションキャンペーンを作成。](https://github.com/Applifier/unity-ads/wiki/monetization/AddPromotion.png)
 
-キャンペーンに名前を付け（命名規則のガイドラインについては、「[**キャンペーンの設定**](https://unityads.unity3d.com/help/advertising/getting-started#creating-campaigns)」ドキュメントの「**キャンペーンの作成**」セクションを参照）、「**CREATE**」をクリックしてキャンペーンを作成します。
+キャンペーンに名前を付け（命名規則のガイドラインについては、「[**キャンペーンの設定**](advertising-getting-started#creating-campaigns)」ドキュメントの「**キャンペーンの作成**」セクションを参照）、「**CREATE**」をクリックしてキャンペーンを作成します。
 
 ![新しいキャンペーンを作成。](https://github.com/Applifier/unity-ads/wiki/monetization/NewCampaign.png)
 
 ##### クロスプロモーションキャンペーンの設定
-クロスプロモーションキャンペーンの設定プロセスは、[通常の広告キャンペーンの設定](https://unityads.unity3d.com/help/advertising/configuring-campaigns)と同じです。ただし、クロスプロモーションは自身の広告で埋め合わせる広告スペースを使用するため、[入札](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)を入力したり、広告[予算](https://unityads.unity3d.com/help/advertising/configuring-campaigns#budgets)から広告費が差し引かれたりすることはありません。
+クロスプロモーションキャンペーンの設定プロセスは、[通常の広告キャンペーンの設定](configuring-campaigns)と同じです。ただし、クロスプロモーションは自身の広告で埋め合わせる広告スペースを使用するため、[入札](configuring-campaigns#bids)を入力したり、広告[予算](configuring-campaigns#budgets)から広告費が差し引かれたりすることはありません。
 
 クロスプロモーションを稼働させるには、次の 4 つの要素が必要です。
 
@@ -391,7 +393,7 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 ![ゲームのプロモーションを行うアプリを追加。](https://github.com/Applifier/unity-ads/wiki/monetization/AddProjects.png)
 
 **クリエイティブパックの追加**
-クリエイティブパックは、クロスプロモーションキャンペーンのコンテンツです。仕様やセットアップ手順を含む、クリエイティブパックの詳細については、「[**キャンペーンの設定**](https://unityads.unity3d.com/help/advertising/configuring-campaigns)」のドキュメントで詳しく説明されています。
+クリエイティブパックは、クロスプロモーションキャンペーンのコンテンツです。仕様やセットアップ手順を含む、クリエイティブパックの詳細については、「[**キャンペーンの設定**](configuring-campaigns)」のドキュメントで詳しく説明されています。
 
 **注**：ほとんどの広告キャンペーンは同じプールからのクリエイティブアセットを共有することになりますが、クロスプロモーションキャンペーンの場合は別のリソースからのクリエイティブアセットを利用することになります。つまり、ターゲットアプリの広告キャンペーンをすでに作成済みであったとしても、まだそのクリエイティブアセットをクロスプロモーションの設定インターフェースにアップロードする必要があります。
 
@@ -403,10 +405,10 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 
 ![キャンペーンに国を追加。](https://github.com/Applifier/unity-ads/wiki/monetization/AddCountries.png)
 
-国の詳細については、「[**キャンペーンの設定**](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)」ドキュメントの「**入札**」セクションを参照してください。ただし、クロスプロモーションをバックフィルとして配信する場合は自身の広告スペースに入札する必要がないため、クロスプロモーションでは現在、入札を使用していません。
+国の詳細については、「[**キャンペーンの設定**](configuring-campaigns#bids)」ドキュメントの「**入札**」セクションを参照してください。ただし、クロスプロモーションをバックフィルとして配信する場合は自身の広告スペースに入札する必要がないため、クロスプロモーションでは現在、入札を使用していません。
 
 **スケジュール**
-クロスプロモーションキャンペーンには有効な**開始日**が必要です。このフィールドの初期値は現在の日付です。**終了日**はオプションです。スケジュール設定の詳細については、[こちら](https://unityads.unity3d.com/help/advertising/configuring-campaigns#scheduling)をクリックしてください。
+クロスプロモーションキャンペーンには有効な**開始日**が必要です。このフィールドの初期値は現在の日付です。**終了日**はオプションです。スケジュール設定の詳細については、[こちら](configuring-campaigns#scheduling)をクリックしてください。
 
 **トラッキングリンク**
 これらの URL は、このキャンペーンを通じて広告に対するユーザーインタラクションをトラッキングすることで、キャンペーンのパフォーマンスを測定します。
@@ -419,10 +421,10 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 
 **注**：クロスプロモーションに複数の組織を使用する場合は、キャンペーンのインストールトラッキングで問題が発生しないように、必ず [Ads サポートまでご連絡ください](mailto:ads-support@unity3d.co.jp)。
 
-トラッキングリンクの詳細については、[こちら](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)をクリックしてください。
+トラッキングリンクの詳細については、[こちら](configuring-campaigns#tracking-links)をクリックしてください。
 
 **その他の設定**
 その他の設定はオプションですが、使用することをおすすめします。
 
-- 「**Campaign details**」の設定の詳細については、[こちら](https://unityads.unity3d.com/help/advertising/configuring-campaigns#campaign-details)をクリックしてください。
-- 「**Targeting**」の設定の詳細については、[こちら](https://unityads.unity3d.com/help/advertising/configuring-campaigns#targeting)をクリックしてください。
+- 「**Campaign details**」の設定の詳細については、[こちら](configuring-campaigns#campaign-details)をクリックしてください。
+- 「**Targeting**」の設定の詳細については、[こちら](configuring-campaigns#targeting)をクリックしてください。

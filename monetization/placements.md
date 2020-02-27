@@ -30,7 +30,7 @@ Developer Dashboard でプレースメントを管理する手順は次のとお
 * ```video```：__動画広告__および__プレイアブル広告__形式に使用できる非リワード型プレースメントです。これにより、ユーザーは 5 秒後に広告をスキップできます。
 * ```rewardedVideo```：__動画広告__および__プレイアブル広告__形式に使用できるリワード型プレースメントです。この場合、スキップはできません。
 
-Unity の「[ベストプラクティスガイド](https://unityads.unity3d.com/help/resources/best-practices)」では、広告プレースメントの効果的な実装例を紹介しています。
+Unity の「[ベストプラクティスガイド](best-practices)」では、広告プレースメントの効果的な実装例を紹介しています。
 
 プレースメントを設定するには、「**CREATE NEW PLACEMENT**」をクリックします。
 
@@ -51,7 +51,7 @@ Unity の「[ベストプラクティスガイド](https://unityads.unity3d.com/
 #### 2.Allow Skip
 編集アイコンをクリックして、このプレースメントの広告をスキップできるようになるまでの秒数を指定します。
 
-**ヒント**：プレースメントで[__リワード型広告__](https://unityads.unity3d.com/help/resources/best-practices#rewarded-ads)を実行するには、このオプションを「**No**」に設定すると、動画がスキップ不可になります。
+**ヒント**：プレースメントで[__リワード型広告__](best-practices#rewarded-ads)を実行するには、このオプションを「**No**」に設定すると、動画がスキップ不可になります。
 
 #### 3.Content Types
 「**Ads**」、「**IAP Promo**」、または両方を選択します。
@@ -75,8 +75,8 @@ __プレースメント ID__は、コード実装で参照する一意の識別�
 
 **注**：Developer Dashboard は、現在、プレースメントでのセルフサービス式の __AR 広告__または__クロスプロモーション広告__をサポートしていません。いずれかのコンテンツタイプを提供したい場合は、以下のドキュメントを参照してください。
 
-* [AR 広告の実装](https://unityads.unity3d.com/help/monetization/content-types#ar-ads-integration)
-* [クロスプロモーションガイド](https://unityads.unity3d.com/help/monetization/content-types#cross-promotion-guide)
+* [AR 広告の実装](content-types#ar-ads-integration)
+* [クロスプロモーションガイド](content-types#cross-promotion-guide)
 
 #### 7.音声のミュート（Muting）
 デフォルトでは、新しいプレースメントの広告はミュートされていません。このプレースメントの広告のオーディオをデフォルトでミュートしたい場合は、編集アイコンをクリックして「**Mute audio**」をオンにします。
@@ -90,10 +90,11 @@ __プレースメント ID__は、コード実装で参照する一意の識別�
 
 コードの組み込みの包括的な手順については、各開発プラットフォームのドキュメントを参照してください。
 
-* [Unity 開発者（C#）](https://unityads.unity3d.com/help/unity/integration-guide-unity)
-* [iOS 開発者（Objective-C）](https://unityads.unity3d.com/help/ios/integration-guide-ios)
-* [Android 開発者（Java）](https://unityads.unity3d.com/help/android/integration-guide-android)
+* [Unity 開発者（C#）](integration-guide-unity)
+* [iOS 開発者（Objective-C）](integration-guide-ios)
+* [Android 開発者（Java）](integration-guide-android)
 
+<!--
 ## Personalized Placements
 __Personalized Placements__ は、個々のプレイヤーの体験と顧客生涯価値を最適化するうえで役立つものです。各プレイヤーは最も有意義なエンゲージメントを受けて、プレイヤーのリテンションと収益を最大化します。リワード型または非リワード型の__プレースメント__に価値の高いゲーム内 __IAP__ プロモーションを追加することで、収益化のパフォーマンスを非常に大きくなります。Unity の機械学習アルゴリズムにより、予測されるプレイヤーの最大 __LTV__ に基づき、IAP オファーまたは動画広告のいずれかが表示されます。
 
@@ -101,6 +102,7 @@ __Personalized Placements__ は、個々のプレイヤーの体験と顧客生�
 
 効果的に Personalized Placements を実装するための包括的なガイドについては、以下のご利用の開発プラットフォームに合わせた個別の組み込みガイドをご参照ください。
 
-* [Unity 製ゲーム（C#）向けの Personalized Placements)](https://unityads.unity3d.com/help/unity/personalized-placements-unity)
-* [iOS 開発者（Objective-C）向けの Personalized Placements](https://unityads.unity3d.com/help/ios/personalized-placements-ios)
-* [Android 開発者（Java）向けの Personalized Placements](https://unityads.unity3d.com/help/android/personalized-placements-android)
+* [Unity 製ゲーム（C#）向けの Personalized Placements)](personalized-placements-unity)
+* [iOS 開発者（Objective-C）向けの Personalized Placements](personalized-placements-ios)
+* [Android 開発者（Java）向けの Personalized Placements](personalized-placements-android)
+-->
