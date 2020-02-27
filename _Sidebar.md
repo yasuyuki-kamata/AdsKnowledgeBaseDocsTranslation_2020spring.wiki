@@ -1,7 +1,7 @@
 Welcome to Unity Ads
 
 ### Monetization
-* [収益化スタートガイド](monetization-getting-started.md)
+* [収益化スタートガイド](monetization-getting-started)
 * Placements
 * コンテンツタイプ
 
