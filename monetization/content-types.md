@@ -417,7 +417,7 @@ AR コンテンツは Unity のサーバーから直接ロードされるため�
 
 **Click** アトリビューションは必須ですが、Unity では、より高いコンバージョン率をサポートするため、**Start** と **Click** のアトリビューションリンクを組み合わせて使用することをおすすめしています。
 
-**注**：クロスプロモーションに複数の組織を使用する場合は、キャンペーンのインストールトラッキングで問題が発生しないように、必ず [Ads サポートまでご連絡ください](mailto:unityads-support@unity3d.com)。
+**注**：クロスプロモーションに複数の組織を使用する場合は、キャンペーンのインストールトラッキングで問題が発生しないように、必ず [Ads サポートまでご連絡ください](mailto:ads-support@unity3d.co.jp)。
 
 トラッキングリンクの詳細については、[こちら](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)をクリックしてください。
 
