@@ -1,76 +1,70 @@
-/*
-Title: Bid responses
-Description: Specifications for Unified Auction exchange integration
-Sort: 4
-*/
+# 入札レスポンス
 
-## Overview
-Unity supports JavaScript Object Notation (JSON) formats for bid response data. The mime type for the standard JSON representation is "application/json" and specified in an ```HTTP``` header field as: 
+## 概要
+Unity は、JSON（JavaScript Object Notation）形式の入札レスポンスデータをサポートしています。標準的な JSON 表現の MIME タイプは "application/json" で、```HTTP``` ヘッダーフィールドで以下のように指定します。
 
-`ContentType: application/json`
+```ContentType: application/json```
 
-After your application receives the bid request to the Unity dedicated endpoint, your application must return a bid response or indicate a no-bid within a maximum of 200ms. 
+Unity 専用のエンドポイント宛の入札リクエストを受信したアプリケーションは、入札レスポンスを返さなければなりません。最大 200 ミリ秒以内に返さない場合は、入札しなかったものと見なされます。
 
-Unity sends Accept-Encoding gzip compression in the request, and highly recommends compressing the response. For more information, see section **2.4 Data Encoding** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).   
+Unity は Accept-Encoding を gzip 圧縮に設定してリクエストを送信します。レスポンスも圧縮することを強くお勧めします。詳細については、[OpenRTB の API ガイド](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)の「**2.4 データエンコーディング**」セクションを参照してください。
 
-Response objects and their attributes are detailed below. The description field denotes required attributes, however it is best practice to include all attributes.  
+ここでは response オブジェクトとその属性について、詳しく解説します。必須の属性については「説明」欄でその旨を記載しますが、すべての属性を含めることを推奨します。
 
-## response objects 
-An object class describing the bidder’s response to the [bid request](https://unityads.unity3d.com/help/programmatic/bid-requests). 
+## response オブジェクト
+[入札リクエスト](https://unityads.unity3d.com/help/programmatic/bid-requests)に対する入札者のレスポンスに関する情報を示すオブジェクトクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `id` | string | `"id":"7jrUifdKuw3HDIR9dbqDVJ"` | A Unity-generated ID passed with the bid request and returned with the bid response.<br><br>**Note**: This attribute is **required** in the response. |
-| `cur` | string | `"cur": "USD"` | The currency type, using [ISO currency codes](https://en.wikipedia.org/wiki/ISO_4217#Active_codes). Unity supports U.S. dollars (`"USD"`), as well as other currencies such as `"CNY"`. Make sure this field matches the currency field defined in the adsource configuration, and `exchange_rate` is not empty, or else Unity will ignore the bid response. If this field is ommitted, Unity will use `"USD"`. |
-| `bidid` | string | `"bidid": “CHYr9b0ODI8OGLpedtfCpuCH”` | Bidder-generated response ID to assist with logging and tracking. |
-| `nbr` | int | `"nbr": 6` | Reason for declining to bid. For a complete list of supported values, see table **5.24 No-Bid Reason Codes** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf). Also see section on [No-bid responses](#no-bid-responses) below. |
-| `seatbid` | object array | For more information, see section on [`seatbid` objects](#seatbid-objects). | Unity Auction allows multiple `seatbid` objects in a response, however it currently only uses one `seatbid` object array.<br><br>The seatbid object chosen contains a `bid.id` equal to the `impression.id`.<br><br>If multiple `seatbid` objects meet this criterion, Unity Auction selects one randomly.<br><br>**Note**: This attribute is **required** in the response. |
+| ```id``` | string | ```"id":"7jrUifdKuw3HDIR9dbqDVJ"``` | A Unity-generated ID passed with the bid request and returned with the bid response.<br><br>**Note**: This attribute is **required** in the response. |
+| ```cur``` | string | ```"cur": "USD"``` | Unity は米ドル（USD）形式の値のみサポートしています。その他の [ISO 通貨コード](https://en.wikipedia.org/wiki/ISO_4217#Active_codes)はすべて、Unity オークションでは無視されます。 |
+| ```bidid``` | string | ```"bidid": “CHYr9b0ODI8OGLpedtfCpuCH”``` | 入札者が生成するレスポンス ID で、ロギングと追跡に使われます。 |
+| ```nbr``` | int | ```"nbr": 6``` | 入札を辞退する理由です。サポートされている値の完全なリストについては、[OpenRTB の API ガイド](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)の「**5.24 入札辞退の理由コード**」にある表を参照してください。後述の「[入札辞退レスポンス](#no-bid-responses)」セクションも参照してください。 |
+| ```seatbid``` | オブジェクト配列 | 詳細については「[```seatbid``` オブジェクト](#seatbid-objects)」セクションを参照してください。 | Unity Auction allows multiple ```seatbid``` objects in a response, however it currently only uses one ```seatbid``` object array.<br><br>The seatbid object chosen contains a ```bid.id``` equal to the ```impression.id```.<br><br>If multiple ```seatbid``` objects meet this criterion, Unity Auction selects one randomly.<br><br>**Note**: This attribute is **required** in the response. |
 
-## seatbid objects 
-An object class containing a [`bid` object](#bid-objects) array that allows the partner to bid on behalf of multiple accounts. 
+## seatbid オブジェクト
+パートナーが複数のアカウントを代行して入札できるようにするための [```bid``` オブジェクト](#bid-objects)の配列を含むオブジェクトクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `bid` | object array | For more information, see section on [`bid` objects](#bid-objects). | One or more bids. When making multiple bids, include your highest offer to maximize chances of winning the auction (Unity then applies the second highest bid price to the winning bid).<br><br>**Note**: This attribute is **required** in the response. |
-| `seat` | string | `"seat": "1234"` | ID of the buyer seat (e.g., advertiser or agency on whose behalf you are making the bid).<br><br>**Note**: This attribute is **required** in the response. |
-| `group` | int | `"group": 0` | Indicates whether the impression must be won or lost as a group:<br><br><ul><li>`0` (default; impressions can be won individually)</li><li>`1` (impressions must be won or lost as a group)</li></ul> |
+| ```bid``` | オブジェクト配列 | 詳細については「[```bid``` オブジェクト](#bid-objects)」セクションを参照してください。 | One or more bids. When making multiple bids, include your highest offer to maximize chances of winning the auction (Unity then applies the second highest bid price to the winning bid).<br><br>**Note**: This attribute is **required** in the response. |
+| ```seat``` | string | ```"seat": "1234"``` | ID of the buyer seat (e.g., advertiser or agency on whose behalf you are making the bid).<br><br>**Note**: This attribute is **required** in the response. |
+| ```group``` | int | ```"group": 0``` | Indicates whether the impression must be won or lost as a group:<br><br><ul><li>```0``` (default; impressions can be won individually)</li><li>```1``` (impressions must be won or lost as a group)</li></ul> |
 
-## bid objects 
-An object class containing information about the buyer’s bid. 
+## bid オブジェクト
+購入者の入札に関する情報を含むオブジェクトクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `id` | string | `"bidid": "1234567890123456789"` | Bidder-generated bid ID to assist with logging and tracking.<br><br>**Note**: This attribute is **required** in the response. |
-| `impid` | string | `"impid": "1"` | ID of the impression associated with this bid. This value matches the impression ID provided in the bid request.<br><br>**Note**: This attribute is **required** in the response. |
-| `price` | float | `"price": 0.78` | Bid price in cost per thousand impressions ([CPM](https://en.wikipedia.org/wiki/Cost_per_mille)). Unity Auction ignores values equal to or less than zero, or encrypted values.<br><br>**Note**: This attribute is **required** in the response. |
-| `adid` | string | `"adid": "12345678"` | Bidder-generated ID of a pre-loaded ad to be served if the bid wins. |
-| `nurl` | string | For more examples, see section on [Example bid responses](#example-bid-responses). | The win notice URL that Unity pings when an ad displays. This attribute also serves as the billable impression counter.<br><br>**Note**: Unity pings the `nURL` at the time of delivery and replaces the bid price macro (`${AUCTION_PRICE}`) with the actual price that the bid cleared (the second-highest bid value).<br><br>**Note**: This attribute is a **unique Unified Auction requirement**. |
-| `iurl` | string | `"iurl": "https://secure-datacenter.dsp.com/cr?id=12345678"` | URL without cache-busting to an image that is representative of the content of the campaign (for ad quality and safety checks). |
-| `cid` | string | `"cid": "1234"` | Bidder-generated campaign ID, to assist with ad quality checks. The iURL image should be representative of this collection of content. |
-| `crid` | string | `"crid": "12345678"` | Creative ID provided by the partner, to assist with ad quality checks. |
-| `dealid` | string | `"dealid": "Unity-MM-0034"` | A unique identifier for the direct deal (if applicable).<br><br>**Note**: This ID must match the [deal ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) sent in the bid request.
-| `cat` | string array | `"cat": ["IAB3-12", "IAB21-2", "IAB10-9" "NEX3-102"]` | IAB content categories that apply to the creative. For a complete list of supported values, see table **5.1 Content Categories** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).<br><br>**Note**: This attribute is **required** in the response. |
-| `adm` | string | For more examples, see the **VAST response** example in the [Example bid responses](#example-bid-responses) section. | Means of conveying ad markup in case the bid wins (supersedes the win notice if markup is included in both).<br><br>**Note**: This attribute is **required** in the response. |
-| `adomain` | string array | Correct:<br><br><ul><li>`"adomain": ["yourgame.com"]`</li><li>`"adomain": ["studio.yourgame.com"]`</li></ul>Incorrect:<br><br><ul><li>`"adomain": ["yourgame.com/something"]`</li><li>`"adomain": ["www.yourgame.com"]`</li></ul> | Advertiser domain for blacklist checks. Creatives may not be rotated, and only one domain is allowed.<br><br>The format must be the root domain only, with no protocol (note that you may include subdomains if they are not "www"; see example).<br><br>**Note**: This attribute is **required** in the response. |
-| `bundle` | string | Google example:<br><br>`"bundle": "com.unityexample.game"`<br><br>Apple example:<br><br>`"1198634425"` | A platform-specific application identifier (store ID for the Apple App Store or Google Play) that is unique to the app and independent of the exchange.<br><br>**Note**: This attribute is a **unique Unified Auction requirement** for app advertisements. |
-| `attr` | int array | `"attr": [1, 13]` | An array of attributes describing the creative. For a complete list of supported values, see table **5.3 Creative Attributes** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf). |
-| `w` | int | `"h": 568` | Width of the creative in device independent pixels ([DIPS](https://en.wikipedia.org/wiki/Device-independent_pixel)).<br><br>**Note**: This field is **required for banner ads**, and recommended for all formats. |
-| `h` | int | `"w": 320` | Height of the creative in device independent pixels ([DIPS](https://en.wikipedia.org/wiki/Device-independent_pixel)).<br><br>**Note**: This field is **required for banner ads**, and recommended for all formats. |
-| `api` | int | `"api":7` | The API framework supported for this impression. A value of `7` signifies Open Measurement (OM) support. For more information, see documentation on [OM extensions](https://unityads.unity3d.com/help/programmatic/optimization#open-measurement-extensions). |
+| ```id``` | string | ```"bidid": "1234567890123456789"``` | Bidder-generated bid ID to assist with logging and tracking.<br><br>**Note**: This attribute is **required** in the response. |
+| ```impid``` | string | ```"impid": "1"``` | ID of the impression associated with this bid. This value matches the impression ID provided in the bid request.<br><br>**Note**: This attribute is **required** in the response. |
+| ```price``` | float | ```"price": 0.78``` | Bid price in cost per thousand impressions ([CPM](https://en.wikipedia.org/wiki/Cost_per_mille)). Unity Auction ignores values equal to or less than zero, or encrypted values.<br><br>**Note**: This attribute is **required** in the response. |
+| ```adid``` | string | ```"adid": "12345678"``` | Bidder-generated ID of a pre-loaded ad to be served if the bid wins.<br><br>**Note**: This attribute is **required** in the response. |
+| ```nurl``` | string | 詳細な例については「[入札レスポンスの例](#example-bid-responses)」セクションを参照してください。 | The win notice URL that Unity pings when an ad displays. This attribute also serves as the billable impression counter.<br><br>**Note**: Unity pings the ```nURL``` at the time of delivery and replaces the bid price macro (```${AUCTION_PRICE}```) with the actual price that the bid cleared (the second-highest bid value).<br><br>**Note**: This attribute is a **unique Unified Auction requirement**. |
+| ```iurl``` | string | ```"iurl": "https://secure-datacenter.dsp.com/cr?id=12345678"``` | キャンペーンのコンテンツを代表する画像への URL です（広告の品質と安全性の確認用）。キャッシュバスティングは利用しません。 |
+| ```cid``` | string | ```"cid": "1234"``` | 入札者が生成するキャンペーン ID で、広告の品質チェックに役立てられます。iURL 画像は、このコンテンツのコレクションを代表するものになっている必要があります。 |
+| ```crid``` | string | ```"crid": "12345678"``` | パートナーが提供するクリエイティブ ID で、広告の品質チェックに役立てられます。 |
+| ```dealid``` | string | ```"dealid": "Unity-MM-0034"``` | A unique identifier for the direct deal (if applicable).<br><br>**Note**: This ID must match the [deal ID](https://unityads.unity3d.com/help/programmatic/bid-requests#deal-objects) sent in the bid request.
+| ```cat``` | string array | ```"cat": ["IAB3-12", "IAB21-2", "IAB10-9" "NEX3-102"]``` | IAB content categories that apply to the creative. For a complete list of supported values, see table **5.1 Content Categories** in the [OpenRTB API guide](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).<br><br>**Note**: This attribute is **required** in the response. |
+| ```adm``` | string | 詳細な例については「[入札レスポンスの例](#example-bid-responses)」セクションの **VAST レスポンス**の例を参照してください。 | Means of conveying ad markup in case the bid wins (supersedes the win notice if markup is included in both).<br><br>**Note**: This attribute is **required** in the response. |
+| ```adomain``` | string array | Correct:<br><br><ul><li>```"adomain": ["yourgame.com"]```</li><li>```"adomain": ["studio.yourgame.com"]```</li></ul>Incorrect:<br><br><ul><li>```"adomain": ["yourgame.com/something"]```</li><li>```"adomain": ["www.yourgame.com"]```</li></ul> | Advertiser domain for blacklist checks. Creatives may not be rotated, and only one domain is allowed.<br><br>The format must be the root domain only, with no protocol (note that you may include subdomains if they are not "www"; see example).<br><br>**Note**: This attribute is **required** in the response. |
+| ```bundle``` | string | Google example:<br><br>```"bundle": "com.unityexample.game"```<br><br>Apple example:<br><br>```"1198634425"``` | A platform-specific application identifier (store ID for the Apple App Store or Google Play) that is unique to the app and independent of the exchange.<br><br>**Note**: This attribute is a **unique Unified Auction requirement** for app advertisements. |
+| ```attr``` | int 型の配列 | ```"attr": [1, 13]``` | クリエイティブの情報を示す属性の配列です。サポートされている値の完全なリストについては、[OpenRTB の API ガイド](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)の「**5.3 クリエイティブの属性**」にある表を参照してください。 |
+| ```w``` | int | ```"h": 568``` | クリエイティブの幅です。デバイス非依存ピクセル（[DIPS](https://en.wikipedia.org/wiki/Device-independent_pixel)）単位で示されます。 |
+| ```h``` | int | ```"w": 320``` | クリエイティブの高さです。デバイス非依存ピクセル（[DIPS](https://en.wikipedia.org/wiki/Device-independent_pixel)）単位で示されます。 |
 
-### bid.ext objects 
-An object subclass extending the `bid` object. 
+### bid.ext オブジェクト
+```bid``` オブジェクトを拡張するオブジェクトサブクラスです。
 
-| **Attribute** | **Type** | **Example** | **Description** |
+| **属性** | **型** | **例** | **説明** |
 |:---|:---|:---|:---| 
-| `appid` | string | `"appid": "1234567890123"` | App store ID for the app being advertised, if applicable. For more information on locating the App store ID, see Unity’s dashboard documentation on [Store IDs](https://unityads.unity3d.com/help/resources/dashboard-guide#store-ids). |
-| `appname` | string | `"appname": "Example Game"` | App name of the app being advertised, if applicable. |
-| `storeurl` | string | `"storeurl": "https://itunes.apple.com/us/app/trash-dash/id1198634425?mt=8"` | App store URL of the app being advertised, if applicable.<br><br>**Note**: This attribute is a **unique Unified Auction requirement** for app advertisements. |
-| `length` | int | `"length": 15` | Length of the video in seconds, if applicable. |
-| `crtype` | string | `"crtype": "VAST"` | The creative type of the ad asset. The following types are valid:<br><br><ul><li>`VAST`</li><li>`VAST 2.0`</li><li>`VAST 3.0`</li><li>`VAST 4.0`</li><li>`VAST VPAID`</li><li>`VAST url`</li><li>`VAST VPAID url`</li><li>`MRAID playable`</li><li>`MRAID url`</li><li>`MRAID 2.0`</li><li>`BANNER`</li><li>`HTML`</li><li>`JS`</li></ul>**Note**: This attribute is **required** in the response. |
+| ```appid``` | string | ```"appid": "1234567890123"``` | 宣伝対象のアプリのアプリストア ID です（該当する場合）。アプリストア ID の探し方の詳細については、Unity のダッシュボードに関するドキュメントの[ストア ID](https://unityads.unity3d.com/help/resources/dashboard-guide#store-ids) についての記述を参照してください。 |
+| ```appname``` | string | ```"appname": "Example Game"``` | 宣伝対象のアプリ名です（該当する場合）。 |
+| ```storeurl``` | string | ```"storeurl": "https://itunes.apple.com/us/app/trash-dash/id1198634425?mt=8"``` | App store URL of the app being advertised, if applicable.<br><br>**Note**: This attribute is a **unique Unified Auction requirement** for app advertisements. |
+| ```length``` | int | ```"length": 15``` | ビデオの長さです（該当する場合）。秒単位で示されます。 |
  
-## Example bid responses 
-### MRAID response 
+## 入札レスポンスの例
+### MRAID のレスポンス
 ```
 { 
     "id":"7jrUifdKuw3HDIR9dbqDVJ", 
@@ -96,8 +90,7 @@ An object subclass extending the `bid` object.
             "appsubcategory":["Adventure", "Action"] 
             "ext": { 
                 "unity": { 
-                    "mraidUrl": "",
-                    "crtype": "MRAID display" 
+                    "mraidUrl": "" 
                 } 
             } 
         }], 
@@ -105,10 +98,10 @@ An object subclass extending the `bid` object.
     }], 
     "bidid":"CHYr9b0ODI8OGLpedtfCpuCH", 
     "cur":"USD", 
-} 
+}
  ``` 
 
-### VAST response 
+### VAST のレスポンス
 ``` 
 { 
     "id": "7jrUifdKuw3HDIR9dbqDVJ", 
@@ -138,63 +131,63 @@ An object subclass extending the `bid` object.
  			    "appname": "Example Game", 
  			    "storeurl": "https://itunes.apple.com/us/app/trash-dash/id1198634425?mt=8", 
  			    "length": 15, 
- 			    "crtype": "VAST" 
+ 			    "creativetype": "VAST 2.0" 
  		    } 
  		}] 
  	}] 
  } 
  ``` 
 
-## No bid responses (NBRs) 
-Unified Auction supports multiple response types for a no-bid. It is important to use one of these responses to explicitly signal your wish to not bid on the impression, otherwise the response may be interpreted as a timeout error. 
+## 入札辞退レスポンス（NBR）
+ユニファイドオークションでは、複数のタイプの入札辞退レスポンスをサポートしています。いずれかのレスポンスを使用して、インプレッションを入札しない意志を明示的に示すことが重要です。これをしないと、レスポンスがタイムアウトエラーと見なされる可能性があります。
 
-| **Response** | **Example** |
+| **レスポンス** | **例** |
 |:---|:---| 
-| No content | ```HTTP 204 No Content``` |
-| Empty JSON object | ```{}``` |
-| Well-formed bid response (with or without a reason code) | ```{"id": “1234567890”, “seatbid”: {}, “nbr”: 2}``` |
-| Other| <ul><li>```200 OK```</li><li>```302 Redirect```</li></ul> |
+| コンテンツなし | ```HTTP 204 No Content``` |
+| 空の JSON オブジェクト | ```{}``` |
+| 整形式の入札レスポンス（理由コードありまたは理由コードなし） | ```{"id": “1234567890”, “seatbid”: {}, “nbr”: 2}``` |
+| その他| <ul><li>```200 OK```</li><li>```302 Redirect```</li></ul> |
 
-For more information, see the **No-Bid Signaling** best practices in section 7.1 of the [oRTB guidelines](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).  
+詳細については、[OpenRTB ガイドライン](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)のセクション 7.1 にある**入札拒否の意思表示**に関するベストプラクティスを参照してください。
 
-### NBR reason codes 
-| **Value** | **Description** |
+### NBR 理由コード
+| **値** | **説明** |
 |:---|:---| 
-| ```0``` | Unknown Error |
-| ```1``` | Technical Error |
-| ```2``` | Invalid Request |
-| ```3``` | Known Web Spider |
-| ```4``` | Suspected Non-Human Traffic |
-| ```5``` | Cloud, Data center, or Proxy IP |
-| ```6``` | Unsupported Device |
-| ```7``` | Blocked Publisher or Site |
-| ```8``` | Unmatched User |
+| ```0``` | 不明なエラー |
+| ```1``` | 技術的エラー |
+| ```2``` | 無効なリクエスト |
+| ```3``` | 既知のウェブスパイダー |
+| ```4``` | ノンヒューマントラフィックの疑い |
+| ```5``` | クラウド、データセンター、またはプロキシの IP |
+| ```6``` | 未サポートのデバイス |
+| ```7``` | ブロック対象のパブリッシャーまたはサイト |
+| ```8``` | ユーザーの不一致 |
 
-## Price obfuscation
-When sending the ```nURL```, Unity recommends implementing obfuscation for the ```${AUCTION_PRICE:BF}``` value in order to keep sensitive price information secure on the client side.  
+## 入札額の難読化
+```nURL``` を送信する際には、クライアント側でセンシティブな入札額情報のセキュリティを確保するため、```${AUCTION_PRICE:BF}``` の値を難読化するツールを導入することをお勧めします。
 
-### Methodology 
-To obfuscate data, Unity uses Blowfish in ECB mode, with PKCS5 padding (PKCS7 padding with 8 byte block sizes) applied to the input data. The data is then base64 URL-encoded so that the binary data is valid in URLs. Source code is available upon request for troubleshooting. 
+### 難読化の方法
+データを難読化するため、Unity は Blowfish を ECB モードで使用し、PKCS5 パディング（ブロックサイズ 8 バイトのPKCS7 パディング）を入力データに適用しています。これによりデータは base64 でエンコードされた URL になるので、バイナリデータを URL の形で利用できます。ソースコードは、トラブルシューティングのリクエストがあったときに利用できます。
 
-Example pseudocode: 
+擬似コードの例：
 
 ```
 base64_URLEncode(blowfish_ecb_encrypt_pkcs5_padding(plaintext))
 ``` 
 
-| **Parameter** | **Example value** |
+| **パラメーター** | **値の例** |
 |:---|:---| 
 | key | `"encryption key"` |
 | plaintext | `"10.20"` |
 | encrypted, base64 URL encoded | `"z5eznndAkpE="` |
 
-Note that Unity uses a different encryption key in live production. 
+注：実際の製品では、Unity は別の暗号化キーを使用します。
 
-### Decryption 
-To decrypt data, the input string is base64 URL-decoded. PKCS5 Padding is then removed from the encrypted data, then the blowfish ECB encryption is reversed. 
+### 暗号解読
+データを解読するには、入力文字列を base64 URL デコードします。その後 PKCS5 パディングが暗号化されたデータから削除され、Blowfish ECB 暗号化が解除されます。
 
-Example pseudocode: 
+擬似コードの例：
 
-```blowfish_ecb_decrypt_pkcs5_padding(base64_URLDecode(encodedtext))``` 
+```blowfish_ecb_decrypt_pkcs5_padding(base64_URLDecode(encodedtext))```
 
-[Back to top](#overview)
+[トップに戻る](#overview)
