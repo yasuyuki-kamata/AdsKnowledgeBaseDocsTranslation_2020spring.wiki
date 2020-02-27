@@ -1,75 +1,35 @@
-/*  
-Title: Optimizing Campaigns  
-Sort: 5  
-*/
+# キャンペーンの最適化
 
-When launching a user acquisition campaign, you want to be sure that you
-are utilizing all possible levers at your disposal in order to get the
-most performance out of your campaigns. Of course, raising your bids to
-competitive levels is the most obvious and one of the most effective
-ways of increasing volume. However, there are several other ways to
-optimize without touching your campaign spend. Here we will go over some
-of the best practices you can implement in order to achieve such
-results.
+ユーザー獲得キャンペーンを始めるなら、最大限の効果を引き出すために、打てる手はすべて打っておく必要があります。言うまでもなく、インストール数を増やすための対策として、非常に明快かつ実効性があるのは入札額を上げて競争力を高めることです。ただし、キャンペーンの予算に手を付けることなく最適化する方法も複数あります。ここでは、そうした結果を実現するため、実装できるベストプラクティスをいくつか紹介します。
 
-## Create a Strong Trailer
+## 心を動かすトレーラーの作成
 
-Having a trailer that resonates with your target audience is the key
-factor in boosting your conversion rate. This is especially important
-because conversion rate is one of the most important measures utilized
-by our algorithm to determine your ad ranking, and thus your visibility
-and performance on our network. 
+トレーラーをターゲットユーザーの心に響くような内容にすることは、コンバージョン率を上げるための重要な要素で、これは特に重大な意味を持ちます。なぜならコンバージョン率は、Unity Ads のアルゴリズムが広告のランク付けに使用する非常に重きを置く評価点だからです。ランク付けが高ければ、それだけネットワークでの露出とパフォーマンスも高まります。
 
-General characteristics of a strong video trailer include:
--   Meaningful, action-packed gameplay footage
--   Strong calls-to-action
--   References to game dynamics that make your game unique 
--   Localized in geo-specific languages (where applicable)
--   High production value
--   Voiceovers/speaking characters/sound effects
+効果の高い動画トレーラーの一般的な特徴として、以下のものが挙げられます。
+-   説得力があり、生き生きとしたゲームプレイ動画
+-   明確な CTA
+-   特徴的なゲームのダイナミクスへの言及
+-   地域の言語でのローカライズ（必要に応じて）
+-   ゲームとしての質の高さ
+-   ナレーション/会話するキャラクター/効果音
 
 
-### Rotate Your Trailers
+### トレーラーの入れ替え
 
-Users eventually experience ad fatigue when exposed to the same video
-trailer over and over again. This contributes to a decline in conversion
-rate and thus a decline in overall volume.  Combat this effect by
-rotating in a new trailer with fresh content approximately once a
-quarter, if resources permit.
+同じ動画トレーラーを何度も繰り返し見せられると、ユーザーは広告疲れを起こしてしまいます。これがコンバージョン率の低下を引き起こし、全体的なインストール数の減少につながります。広告への飽きを防ぐには、余裕があれば四半期にだいたい一度のペースで、新鮮なコンテンツを使用した新しいトレーラーと入れ替えることをおすすめします。
 
 
-### Fine-Tune Your Campaign Targeting
+### キャンペーンのターゲティングの細かい調整
 
-Segmenting your campaigns is a great way to add precision to your user
-acquisition efforts. Some factors to consider include:
+キャンペーンのターゲット層を絞り込むことは、ユーザー獲得への取り組みを、より効果的にするために非常に有効です。以下のような点を考慮してみてください。
 
--   Choose your geo targets carefully. You might already know what
-    countries perform best for you, and you can assign each a different
-    bid accordingly. If you are just starting out with user acquisition
-    and have not gathered enough data to ascertain what performs best,
-    we recommend first launching in the US, United Kingdom, Canada, and
-    Australia. As you gather data and want to explore more
-    opportunities, you might consider expanding to other
-    English-speaking countries, countries in Western Europe, and the
-    Nordic countries. Conduct periodic reviews of per-country
-    performance and adjust bids from time to time.
--   Break out your iOS campaigns to target different bids for iPad and
-    iPhone. iPad users generally tend to be higher quality users than
-    iPhone, so we recommend a higher bid there.
--   If you are targeting non-English speaking countries, it is best to
-    run localized versions of your trailer and static
-    thumbnails/endcards.
+-   どの地域をターゲットにするか慎重に検討してください。特にパフォーマンスの高い国をすでに把握している場合もあるでしょう。パフォーマンスに応じて、国ごとに異なる入札額を割り当てることができます。ユーザー獲得キャンペーンを始めたばかりで、パフォーマンスの良し悪しを判断するだけのデータがない状況なら、まず米国、英国、カナダ、オーストラリアで開始することをおすすめします。データが集まり、新しい市場を探る余裕が出てきたら、他の英語圏の国、西欧諸国、北欧諸国へのキャンペーン拡大を検討してもいいでしょう。定期的に国別のパフォーマンスの見直しを実施し、入札額を適宜調整してください。
+-   iOS キャンペーンを分割して、iPad と iPhone で入札額を変えます。iPad ユーザーは一般に iPhone ユーザーより質が高い傾向があるので、入札額を高めにすることをおすすめします。
+-   非英語圏の国をターゲットにする場合は、トレーラー、静的なサムネイル/エンドカードをそれぞれローカライズ版に差し替えることをおすすめします。
 
-### Remove Underperforming Publishers
+### パフォーマンスの低いパブリッシャーの除外
 
-You have the ability to track which publishers are delivering you the
-best and worst quality installs, and target accordingly. By adding a
-parameter to your tracking URL, we will pass you a 5-digit publisher ID.
-The macro for this parameter is “{source\_game\_id}”. Please consult
-your tracking service for the corresponding parameter name. 
+各パブリッシャーのインストール実績を追加し、それに応じてターゲットを調整することができます。トラッキング URL にパラメーターを追加すると、5 桁のパブリッシャー ID を取得できます。このパラメーターのマクロは「{source\_game\_id}」です。対応するパラメーター名についてはご利用のトラッキングサービスにお問い合わせください。
 
-Once this parameter is in place, wait until you have collected a
-statistically significant amount of internal data regarding publisher
-performance. Then, analyze the user quality data per publisher according
-to your key metrics (LTV, ARPU, etc). Send Client Services a list of the
-low quality publishers, and we can block these for you.
+このパラメーターを設定したら、パブリッシャーのパフォーマンスに関する内部データを、統計的に有意な量になるまで収集します。その後、パブリッシャー別のユーザー品質データを主要指標（LTV、ARPU など）に従って分析します。品質の低いパブリッシャーのリストをクライアントサービスにお送りいただければ、以後広告をブロックいたします。
