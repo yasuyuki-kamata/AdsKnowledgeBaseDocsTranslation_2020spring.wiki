@@ -14,5 +14,5 @@ Unity AdsはUnity, iOS, Androidの開発者のためのマネタイゼーショ�
 
 ---
 
-[4]: monetization/getting-started
-[5]: advertising/getting-started
+[4]: monetization-getting-started
+[5]: advertising-getting-started
