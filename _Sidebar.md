@@ -2,59 +2,59 @@ Welcome to Unity Ads
 
 ### Monetization
 * [収益化スタートガイド](monetization-getting-started)
-* Placements
-* コンテンツタイプ
+* [プレースメント](placements)
+* [収益化のコンテンツタイプ](content-types)
 
 ### Unity
-* Unity 向け組み込みガイド
-* Unity API リファレンス
+* [Unity 向け組み込みガイド](integration-guide-unity)
+* [Unity API リファレンス](api-unity)
 
 ### iOS
-* iOS(Objective-C) 向け組み込みガイド
-* iOS API リファレンス
+* [iOS(Objective-C)向け組み込みガイド](integration-guide-ios)
+* [iOS API リファレンス](api-ios)
 
 ### Android
-* Integration guide for Android (Java)
-* Android API リファレンス
+* [Android（Java）向け統合ガイド](integration-guide-android)
+* [Android API リファレンス](api-android)
 
 ### リソース
-* ダッシュボードガイド
-* Mediation guide
-* Monetization statistics
-* Server-to-server redeem callbacks
-* Revenue and payment
-* app-ads.txt support
-* Best practices guide
-* Monetization FAQs
+* [ダッシュボードガイド](dashboard-guide)
+* [メディエーションガイド](mediation)
+* [収益の統計](statistics)
+* [サーバー間のアイテム授受コールバック](s2s-redeem-callbacks)
+* [収益と支払い](revenue-and-payment)
+* [app-ads.txt サポート](app-ads-txt-support)
+* [ベストプラクティスガイド](best-practices)
+* [収益化に関する FAQ](monetization-faq)
 
 ### 広告出稿
-* 広告出稿スタートガイド
-* Configuring campaigns
-* Creative asset specs
-* Video advertisement best practices
-* Optimizing Campaigns
-* Audience Pinpointer
-* Server-to-Server (S2S) Install Tracking
-* Passing post-install events to Unity
-* Advertising Statistics API
-* Advertising FAQs
+* [広告出稿スタートガイド](advertising-getting-started)
+* [キャンペーンの設定](configuring-campaigns)
+* [クリエイティブアセットの仕様](campaign-design-guide)
+* [動画広告のベストプラクティス](video-ads-best-practices)
+* [キャンペーンの最適化](campaign-optimization)
+* [Audience Pinpointer](audience-pinpointer)
+* [サーバー間（S2S）のインストールトラッキング](s2s-install-tracking)
+* [インストール後のイベントを Unity に渡す](post-install-events)
+* [広告の統計 API](stats-api)
+* [広告出稿に関する FAQ](advertising)
 
 ### Programmatic
-* Introduction to Unified Auction
-* Bid requests
-* Bid responses
-* Data privacy
-* Optimization features
-* Supported creative formats
-* Frequently asked questions
-* Programmatic changelog
+* [ユニファイドオークション入門](exchange-partners)
+* [入札リクエスト](bid-requests)
+* [入札レスポンス](bid-responses)
+* [データプライバシー](data-privacy)
+* [最適化機能](programmatic-optimization)
+* [サポートされるクリエイティブフォーマット](creative-formats)
+* [よくある質問(ユニファイドオークション)](programmatic-faq)
+* [Programmatic changelog](changelog)
 
 ### リーガル
-* Data privacy and consent
-* Publisher Terms of Service
-* Advertiser Terms of Service
-* Privacy Policy
+* [Data privacy and consent](data-privacy-and-consent)
+* [Publisher Terms of Service](https://unity3d.com/legal/monetization-services-terms-of-service)
+* [Advertiser Terms of Service](https://unity3d.com/legal/ads-advertisers-terms-of-service)
+* [Privacy Policy](https://unity3d.com/legal/privacy-policy)
 
 ### ヘルプ
-* Resources
-* Contact Us
+* [リソース](resources)
+* [お問い合わせ](contact)
