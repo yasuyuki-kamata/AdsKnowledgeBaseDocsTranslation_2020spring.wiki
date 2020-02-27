@@ -12,17 +12,17 @@
 # Unity Developer Network アカウントの作成
 まず、Unity Developer Network（UDN）アカウントを作成します。すでにアカウントをお持ちの場合はこのステップを飛ばしてください。
 
-1.[ここ](http://id.unity.com)をクリックして Unity ID ログインページにアクセスし、アカウントの新規作成オプションを選択します。
-2.指示に従って、ユーザー ID とパスワードを作成します。
-3.メールでアカウントを確認します。
-4.アプリやキャンペーンを追加するには、Developer Dashboard の「[Acquire](https://acquire.dashboard.unity3d.com)」セクションに移動します。
+1. [ここ](http://id.unity.com)をクリックして Unity ID ログインページにアクセスし、アカウントの新規作成オプションを選択します。
+2. 指示に従って、ユーザー ID とパスワードを作成します。
+3. メールでアカウントを確認します。
+4. アプリやキャンペーンを追加するには、Developer Dashboard の「[Acquire](https://acquire.dashboard.unity3d.com)」セクションに移動します。
 
 # キャンペーンダッシュボードへのアプリの追加
 アカウントの作成と確認を終えれば、[Developer Dashboard](https://acquire.dashboard.unity3d.com) にアプリを追加できるようになります。
 
-1.「**Campaigns**」ページで、ダッシュボードの右上隅にある「**ADVERTISE APP**」を選択します。
-2.画面の指示に従って、アプリのストア URL を入力します。
-3.「**ADVERTISE THIS APP**」を選択して続行します。
+1. 「**Campaigns**」ページで、ダッシュボードの右上隅にある「**ADVERTISE APP**」を選択します。
+2. 画面の指示に従って、アプリのストア URL を入力します。
+3. 「**ADVERTISE THIS APP**」を選択して続行します。
 
 ![製品 URL によってアプリを特定。](https://github.com/Applifier/unity-ads/wiki/advertising/AdvertiseApp.png)
 <p align="center"><i>製品 URL によってアプリを特定。</i></p>
