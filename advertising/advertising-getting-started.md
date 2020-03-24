@@ -3,11 +3,11 @@
 このドキュメントにおいては、Unity によるセルフサービス式の広告[キャンペーンダッシュボード](https://acquire.dashboard.unity3d.com)を通じて、総合的に広告主のユーザー獲得をサポートいたします。このダッシュボードを使用すれば、自作のアプリに対して、効果の高い広告キャンペーンをすばやく簡単に作成することができます。
 
 ## クイックリンク
-* [Unity Developer Network アカウントの作成](#creating-a-unity-developer-network-account)
-* [キャンペーンダッシュボードへのアプリの追加](#adding-apps-to-the-campaigns-dashboard)
-* [キャンペーンの作成](#creating-campaigns)
-* [キャンペーンの設定  ](#configuring-campaigns)
-* [キャンペーンの最適化](#optimizing-campaigns)
+* [Unity Developer Network アカウントの作成](#unity-developer-network-アカウントの作成)
+* [キャンペーンダッシュボードへのアプリの追加](#キャンペーンダッシュボードへのアプリの追加)
+* [キャンペーンの作成](#キャンペーンの作成)
+* [キャンペーンの設定](#キャンペーンの設定)
+* [キャンペーンの最適化](#キャンペーンの最適化)
 
 # Unity Developer Network アカウントの作成
 まず、Unity Developer Network（UDN）アカウントを作成します。すでにアカウントをお持ちの場合はこのステップを飛ばしてください。
@@ -41,32 +41,32 @@
 ## キャンペーンのステータス
 新しいキャンペーンを作成すると、そのステータスが「Campaigns」ページの上部に表示されます。各キャンペーンをアクティブ化するには、以下に示す 3 つのコンポーネントが最低でも必要になります。
 
-* [クリエイティブパック](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)
-* [入札](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
-* [アトリビューションリンク](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)
+* [クリエイティブパック](./configuring-campaigns#クリエイティブパック)
+* [入札](./configuring-campaigns#入札)
+* [アトリビューションリンク](./configuring-campaigns#アトリビューションリンク)
 
 ![キャンペーンのステータス。](https://github.com/Applifier/unity-ads/wiki/advertising/CampaignStatus.png)
-<p align="center"><i>キャンペーンのステータス。</i></p>
+<p align="center"><i>キャンペーンのステータス</i></p>
 
-これらの設定の詳細については、「**[キャンペーンの設定](https://unityads.unity3d.com/help/advertising/configuring-campaigns)**」のドキュメントを参照してください。
+これらの設定の詳細については、「**[キャンペーンの設定](./configuring-campaigns)**」のドキュメントを参照してください。
 
 キャンペーンをアクティブ化するオプションは、これらの基準を満たすまで無効な状態のままになります。基準を満たした後、キャンペーンのステータスのセクションに戻り、「**GO LIVE WITH YOUR CAMPAIGN**」を選択してアクティブ化してください。
 
-**注**：キャンペーンは、承認され次第稼働になります（[キャンペーンのモデレーション](https://unityads.unity3d.com/help/advertising/advertising#has-the-campaign-approval-process-changed-)のドキュメントを参照）。キャンペーンが公開されたら、代わって「**PAUSE CAMPAIGN**」ボタンが表示されるようになります。キャンペーンが一時停止されると、ボタンは「**RESUME CAMPAIGN**」になります。
+**注**：キャンペーンは、承認され次第稼働になります（[キャンペーンのモデレーション](./advertising#キャンペーンの承認プロセスに変更はありますか)のドキュメントを参照）。キャンペーンが公開されたら、代わって「**PAUSE CAMPAIGN**」ボタンが表示されるようになります。キャンペーンが一時停止されると、ボタンは「**RESUME CAMPAIGN**」になります。
 
 キャンペーンの設定はすべて、ダッシュボードの「[Campaigns](https://acquire.dashboard.unity3d.com)」ページからいつでも変更可能です。関連付けられているキャンペーンとそれらの名前、残りの予算、ステータス（**有効**または**一時停止**）のリストを表示するには、アプリを検索します。設定を編集するにはキャンペーンの「**Campaign Name**」を選択します。
 
 # キャンペーンの設定
-次に、キャンペーンを好みに合わせて設定します。「**[キャンペーンの設定](https://unityads.unity3d.com/help/advertising/configuring-campaigns)**」のドキュメントでは、以下のトピックについて詳しく説明しています。
+次に、キャンペーンを好みに合わせて設定します。「**[キャンペーンの設定](./configuring-campaigns)**」のドキュメントでは、以下のトピックについて詳しく説明しています。
 
-* [クリエイティブパック](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)
-* [入札](https://unityads.unity3d.com/help/advertising/configuring-campaigns#bids)
-* [予算](https://unityads.unity3d.com/help/advertising/configuring-campaigns#budgets)
-* [スケジュール](https://unityads.unity3d.com/help/advertising/configuring-campaigns#scheduling)
-* [ユーザーターゲティング](https://unityads.unity3d.com/help/advertising/configuring-campaigns#targeting)
-* [アトリビューショントラッキングリンク](https://unityads.unity3d.com/help/advertising/configuring-campaigns#tracking-links)
+* [クリエイティブパック](./configuring-campaigns#クリエイティブパック)
+* [入札](./configuring-campaigns#入札)
+* [予算](./configuring-campaigns#予算)
+* [スケジュール](./configuring-campaigns#スケジュール)
+* [ターゲティング](./configuring-campaigns#ターゲティング)
+* [アトリビューショントラッキングリンク](./configuring-campaigns#トラッキングリンク)
 
 # キャンペーンの最適化
-最後に、キャンペーンのデザインを最大限に生かすために[ベストプラクティスをよく読む](https://unityads.unity3d.com/help/advertising/campaign-optimization)ことをおすすめします。
+最後に、キャンペーンのデザインを最大限に生かすために[ベストプラクティスをよく読む](./campaign-optimization)ことをおすすめします。
 
-[⇧ トップに戻る](#overview)
+[⇧ トップに戻る](#概要)
