@@ -1,6 +1,6 @@
 # クリエイティブアセットの仕様
 
-クリエイティブアセットの詳細については、「**キャンペーンの設定**」ガイドの「[**クリエイティブパック**](https://unityads.unity3d.com/help/advertising/configuring-campaigns#creative-packs)」を参照してください。
+クリエイティブアセットの詳細については、「**キャンペーンの設定**」ガイドの「[**クリエイティブパック**](./configuring-campaigns#クリエイティブパック)」を参照してください。
 
 Unity の[広告コンテンツのポリシー](https://unity3d.com/legal/advertising-content-policy)を確認してください。
 
