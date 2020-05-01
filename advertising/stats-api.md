@@ -1,25 +1,24 @@
 # 広告の統計 API
 
-# 概要
+## 概要
 **注**：以下のドキュメントは、現行の API バージョンに適用されます。ドメインおよび機能の側面は一般リリースで変更される可能性があります。
 
 統計 API は、広告主が CSV 形式でユーザー獲得統計データを取得するのに使用できる HTTP インターフェースです。
 
-# 認証
-Unity Ads 統計 API を使用するには API キートークンが必要です。API キートークンは、[ダッシュボード](https://acquire.dashboard.unity3d.com/)で左のナビゲーションバーから「**Settings**」を選択することで生成できます。
+## 認証
+Unity Ads 統計 API を使用するには API キートークンが必要です。API キートークンは、[ダッシュボード](https://acquire.dashboard.unity3d.com/)で左のナビゲーションバーの「**Settings**」画面から生成できます。
 
 **注**：この API キーは、特定のユーザー名に対して生成されます。そのユーザー名が組織から削除されると、その API キーは自動的に無効になります。これは、サードパーティー製やその他のビジネスインテリジェンスソリューションとの統合の一環として API キーを使用する場合に注意してください。
 
-キートークンの用途は 2 つあります。
+キートークンの用途は 2 つあります:
 
-1.GET リクエスト URL の ```apikey``` パラメーターにキートークンを配置する。例を次に示します。
+1. GET リクエスト URL の `apikey` パラメーターにキートークンを入れます。例を次に示します:
 
 ```
 https://stats.unityads.unity3d.com/organizations/:organization_id/reports/acquisitions?apikey=<token>
 ```
 
-2.GET リクエストの ```Authorization``` ヘッダーに、プレフィックス
-```Bearer``` を付けてキートークンを配置する。例を次に示します。
+2. GET リクエストの `Authorization` ヘッダーに、プレフィックス `Bearer` を付けてキートークンを入れます。例を次に示します:
 
 ```
 curl
@@ -27,87 +26,89 @@ https://stats.unityads.unity3d.com/organizations/:organization_id/reports/acquis
 ons -H "Authorization: Bearer <token>"
 ```
 
-# GET リクエスト
+## GET リクエスト
 以下の例の URL に対して GET リクエストを行います。
 
 ```
 https://stats.unityads.unity3d.com/organizations/:organizationId/reports/acquisitions?splitBy=campaignSet,country&fields=timestamp,campaignSet,country,clicks,installs,spend&apikey=<token>
 ```
 
-## パラメーター
+### パラメーター
 以下のパラメーターは、リクエストされたデータの期間と範囲を定義します。
 
-| パラメーター | 説明 | 例 | 
+| **パラメーター** | **説明** | **例** | 
 | :---      | :---        |:---     |
-| **Start** | データの開始時刻。必須 | ```start={ISO 8601 timestamp}``` |
-| **End** | データの修了時刻。必須 | ```end={ISO 8601 timestamp}``` |
-| **スケール** | データの時間単位（初期値は ```all```） | ```scale={all}```<br>```scale={hour}```<br>```scale={day}```<br>```scale={week}```<br>```scale={month}```<br>```scale={quarter}```<br>```scale={year}``` |
+| `start` | データを取得する期間の開始日時（必須） | `start={ISO 8601 timestamp}` |
+| `end` | データを取得する期間の終了日時（必須） | `end={ISO 8601 timestamp}` |
+| `scale` | データの時間単位（デフォルトは `all`） | <ul><li>`scale={all}`</li><li>`scale={hour}`</li><li>`scale={day}`</li><li>`scale={week}`</li><li>`scale={month}`</li><li>`scale={quarter}`</li><li>`scale={year}`</li></ul> |
 
-時刻の形式の例：```2017-06-01T00:00:00.000Z```
+時間の形式の例: `2017-06-01T00:00:00.000Z`
 
 ## フィルター
 リクエストに次のリストにあるフィルターを適用できます。
 
-| フィルター | 説明 | 例 |
+| **Filter** | **説明** | **例** |
 | :---   | :---        |:---     |
-| **キャンペーンセット** | フィルターするキャンペーンセット ID のカンマ区切りリスト | ```campaignSets=[:campaign_set_id]``` |
-| **キャンペーン** | フィルターするキャンペーン ID のカンマ区切りリスト | ```campaigns=[:campaign_id]``` |
-| **ターゲットゲーム** | フィルターするターゲットゲーム ID のカンマ区切りリスト | ```targets=[:target_id]``` |
-| **ソースゲーム** | フィルターするソースゲーム ID のカンマ区切りリスト | ```sources=[:source_id]``` |
-| **広告タイプ** | フィルターする広告タイプ ID のカンマ区切りリスト | ```adTypes=[(video)]```<br>```adTypes=[(playable)]```<br>```adTypes=[(graphic)]``` |
-| **国** | フィルターする国 ID のカンマ区切りリスト（例：US, FI, RU） | ```countries=[:country_code]``` |
-| **ストア** | フィルターするストアのカンマ区切りリスト | ```stores=[(apple)]```<br>```stores=[(google)]```<br>```stores=[(xiaomi)]``` |
-| **プラットフォーム** | フィルターするプラットフォームのカンマ区切りリスト | ```platforms=[(ios)]```<br>```platforms=[(android)]``` |
-| **OS バージョン** | フィルターするオペレーティングシステムバージョンのカンマ区切りリスト（例：```1.0.0```, ```2.1.0```） | ```osVersions=[:os_version]``` |
-| **クリエイティブパック** | フィルターするクリエイティブパックのカンマ区切りリスト | ```creativePack=[:creativePack_id]``` |
+| `campaignSets` | キャンペーンセットID（複数の場合はカンマ区切りのIDリスト） | `campaignSets=[:campaign_set_id]` |
+| `campaigns` | キャンペーンID（複数の場合はカンマ区切りのIDリスト） | `campaigns=[:campaign_id]` |
+| `targets` | ターゲットゲームID（複数の場合はカンマ区切りのIDリスト） | `targets=[:target_id]` |
+| `sources` | ソースゲームID（複数の場合はカンマ区切りのIDリスト。Unityが発行した識別子） | `sources=[:source_id]` |
+| `adTypes` | 広告タイプ（複数の場合はカンマ区切りのリスト） | `adTypes=[(video)]` |
+| `countries` | 国名コード（複数の場合はカンマ区切りのコードリスト、例: `US`, `FI`, `RU` ） | `countries=[:country_code]` |
+| `stores` | アプリストア（複数の場合はカンマ区切りのリスト） | `stores=[(apple)]` |
+| `platforms` | プラットフォーム（複数の場合はカンマ区切りのリスト） | `platforms=[(ios)]` |
+| `osVersions` | OSバージョン（複数の場合はカンマ区切りのリスト、例: `1.0.0`, `2.1.0`） | `osVersions=[:os_version]` |
+| `creativePacks` | クリエイティブパック（複数の場合はカンマ区切りのリスト） | `creativePack=[:creativePack_id]` |
+| `sourceAppId` | ソースアプリID（複数の場合はカンマ区切りのIDリスト。アプリストアのページから取得できる識別子） | `sourceAppIds=[:source_app_id]` |
+| `exchange` | アドエクスチェンジ（複数の場合はカンマ区切りのリスト） | `exchange=[unity]` |
 
 さらに、次のように、データの分割に使用するディメンションのカンマ区切りリストを指定できます。
 
 ```
-splitBy=[(campaignSet|creativePack|adType|campaign|target|source|store|country|
-platform|osVersion)]
+splitBy=[(campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store|country|
+platform|osVersion|exchange)]
 ```
 
 次のように記述すると、レポートに表示するカンマ区切りフィールドを指定できます。
 
 ```
-fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|store
+fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store
 |country|platform|osVersion|starts|views|clicks|installs|spend)] (default:all)
 ```
 
 **注**：fields パラメーターを省略すると、すべてのフィールドが出力されます。
 
-# 応答
+## レスポンス
 データは、以下の区切り文字を使用して CSV 形式で返されます。
 
-* カンマ（```,```）はフィールドを区切ります。
-* ピリオド（```.```）は小数点を示します。
-* 二重引用符（```" " ```）はテキストフィールドを示します。
+* カンマ（`,`）はフィールドを区切ります
+* ピリオド（`.`）は小数点を示します
+* 二重引用符（`" "`）はテキストフィールドを示します
 * 改行文字は、フィールド内で行を区切ります。
 
 ### データの分割
-```campaignSet``` データを分割すると、次の 2 つのフィールドが作成されます。
+`campaignSet` は、次の2つのフィールドに分割して出力されます:
 
-* ```campaign set id```
-* ```campaign set name```
+* `campaign set id`
+* `campaign set name`
 
-```campaign``` データを分割すると、次の 2 つのフィールドが作成されます。
+`campaign` は、次の2つのフィールドに分割して出力されます:
 
-* ```campaign id```
-* ```campaign name```
+* `campaign id`
+* `campaign name`
 
-```creativePack``` データを分割すると、次の 2 つのフィールドが作成されます。
+`creativePack` は、次の2つのフィールドに分割して出力されます:
 
-* ```creative pack id```
-* ```creative pack name```
+* `creative pack id`
+* `creative pack name`
 
-```target``` データを分割すると、次の 3 つのフィールドが作成されます。
+`target` は、次の3つのフィールドに分割して出力されます:
 
-* ```target id```
-* ```target store id```
-* ```target name```
+* `target id`
+* `target store id`
+* `target name`
 
-**注**：データの分割に使用するディメンションが多すぎると、API を照会した場合の応答時間に影響する場合があります。遅延やタイムアウトを避けるため、```source``` と ```country``` を使用して分割する際は、一度に 1 日分のデータを照会することをおすすめします。
+**注**: データの分割に使用するディメンションが多すぎると、APIのクエリ応答時間に影響する場合があります。遅延やタイムアウトを避けるため、 `source` 、 `sourceAppId` 、 `country` を使用して分割する際は、一度に1日分のデータを照会することをおすすめします。
 
 ### 応答の例
 ```

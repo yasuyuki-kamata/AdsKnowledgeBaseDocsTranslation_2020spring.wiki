@@ -1,12 +1,14 @@
 # サーバー間（S2S）のインストールトラッキング
 
-**注：**
-Unity Ads でキャンペーンを正常に実行するには、サードパーティまたは自社のアトリビューションサービスのプロバイダーが必要です。
+> **注**:
+>Unity Ads でキャンペーンを正常に実行するには、サードパーティまたは自社のアトリビューションサービスのプロバイダーが必要です。
+>
+>
 
 Unity Ads では、CPI キャンペーンの立ち上げを支援するため、開発者がサーバー間の統合を通じてインストールトラッキング情報を送信できるようにしています。そのため、宣伝対象のアプリケーションを更新して Unity Ads 専用のインストールトラッキングを組み込む必要がありません。このドキュメントでは、サードパーティのインストールトラッキングサービスまたは自前のアプリケーションサーバーを統合して、iOS と Android ゲームが新たにインストールされたら Unity Ads に通知する方法を説明します。
 
 ### ウィナーオンリートランスミッション（Winner-only Transmission）でのインストールトラッキング
-すでに、[Kochava][4]（推奨される Unity [アセットストアパートナー](https://assetstore.unity.com/packages/add-ons/services/analytics/kochava-attribution-analytics-130522)）、[AppsFlyer][10]、[Adjust][11]、[Tune 社の Mobile App Tracking][5] など、外部のモバイルインストールトラッキングサービスを利用している場合は Unity Ads のトラッキング URL で簡単に通知設定をすることができます。通知については、インストールトラッキングサービスのビュー（もしくはインストールトラッキングサービスのクリック）の通知を行うように、インストールコンバージョンについて Unity Ads へ通知するようにご利用のインストールトラッキングサービスで、Unity Ads ポストバック URLを設定すれば可能です。
+すでに、[Kochava][4]（推奨される Unity [アセットストアパートナー](https://assetstore.unity.com/packages/add-ons/services/analytics/kochava-attribution-analytics-130522)）、[AppsFlyer][10]、[Adjust][11]、[Branch][https://branch.io](旧名: Tune) など、外部のモバイルインストールトラッキングサービスを利用している場合は Unity Ads のトラッキング URL で簡単に通知設定をすることができます。通知については、インストールトラッキングサービスのビュー（もしくはインストールトラッキングサービスのクリック）の通知を行うように、インストールコンバージョンについて Unity Ads へ通知するようにご利用のインストールトラッキングサービスで、Unity Ads ポストバック URL を設定すれば可能です。
 
 ### トラッキング URL
 [Unity Ads 管理パネル][2]を使ってキャンペーン用のカスタムトラッキング URL を定義できます。この URL はキャンペーンのインプレッション（またはクリック）時にユーザーの識別情報をインストールトラッキングサービスにレポートします。サービスはこの情報を使用して、その後のインストールを適切な広告ネットワークに帰属させ、そのネットワークに当該ユーザーの詳細をコールバックします。
@@ -18,7 +20,7 @@ Unity Ads では、CPI キャンペーンの立ち上げを支援するため、
 |-----|-----------|
 |`{ifa}`（iOS の場合）|iOS の[広告識別子（IDFA）][6]。平文では、"33EB7AE0-2950-4A69-B290-88038EB4324D" のように、オリジナルの（大文字）形式で表されます。|
 |`{ifa}`（Android の場合）|[Google Advertising ID][7]。"b7cd3f27-8064-44b6-b9f6-a7657a5f399d4" のように、オリジナルの（小文字の）形式で表されます。これは将来、Android ID に置き換わり、Android における主要な識別手段となります。移行期間中は、両方の識別子を併用する必要があります。|
-|`{ifa_md5}`（iOS の場合）|iOS の[広告識別子（IDFA）][6]の md5 ハッシュ形式。"DE7A778EA2B8D2BCA909A860EC705090\ のように、大文字形式からハッシュされます。|
+|`{ifa_md5}`（iOS の場合）|iOS の[広告識別子（IDFA）][6]の md5 ハッシュ形式。"DE7A778EA2B8D2BCA909A860EC705090" のように、大文字形式からハッシュされます。|
 |`{ifa_md5}`（Android の場合）|[Google Advertising ID][7] の md5 ハッシュ形式。"53E2A8B25482634D1EE14245330AF063" のように、小文字形式からハッシュされます。|
 |`{android_id_md5}`|Android デバイスの MD5 ハッシュされた [Android ID][8]。これは、Google Advertising ID {ifa} が使用できない場合（Google Play サービスが Android デバイスにインストールされていない場合）にのみ使用してください。MD5 ハッシュされた状態でのみ渡すことができます。例：MD5 ("dc57ba135d7521d8") = "5e0572516f9657268ae0a7ef4f7a5bd1"|
 |`{ip}`|「123.123.123.123」という形式のユーザーの IP アドレス。これは情報提供の目的でのみ提供されるものです。インストールトラッキングにおけるユーザー識別には適していません。|
@@ -51,7 +53,7 @@ Unity Ads では、CPI キャンペーンの立ち上げを支援するため、
 > * HTTP リダイレクトが、HTML/Javascript ではなく <a href="https://www.w3.org/Protocols/HTTP/HTRESP.html" target="_blank">HTTP 3XX コード</a>を使用して行われていること
 > * URL が App Store または Google Play にリダイレクトしないこと
 > 
-> HTTPS をサポートしていないトラッキングプロバイダーを使用している場合は、adops-support@unity3d.com までご連絡ください。サポートいたします。
+> HTTPS をサポートしていないトラッキングプロバイダーを使用している場合は、ads-support@unity3d.co.jp までご連絡ください。サポートいたします。
 
 たとえば、次の AppsFlyer のトラッキング URL を見てみましょう。
 
@@ -111,24 +113,19 @@ Unity Ads のインストールトラッキングサーバーからの応答は 
 
 ### サードパーティのインストールトラッキングサービス向けインストラクション
 
-
 #### AppsFlyer
 [AppsFlyer][10] に関するドキュメント：
 - <a href="https://support.appsflyer.com" target="_blank">AppsFlyer ヘルプセンター</a>
-- <a href="https://support.appsflyer.com/hc/en-us/sections/201695093-AppsFlyer-Ad-Network-Integration" target="_blank">UnityAds（旧 Applifier）統合</a>
-
+- <a href="https://support.appsflyer.com/hc/en-us/articles/208005086-Unity-Ads-campaign-configuration" target="_blank">UnityAds (旧名 Applifier) インテグレーション</a>
 
 #### Adjust
 [Adjust][11] に関するドキュメント：
 - <a href="https://docs.adjust.com/en/tracker-generation/" target="_blank">Adjust トラッカーの生成</a>
 - <a href="https://docs.adjust.com/en/special-partners/unity-ads/" target="_blank">Unity Ads の組み込み</a>
 
-
-#### Tune（旧 HasOffers）提供の MobileAppTracking
-[MAT][5] に関するドキュメント：
-- <a href="https://help.tune.com/marketing-console/setting-up-an-integrated-advertising-partner/" target="_blank">統合広告パートナーの設定</a>
-- <a href="https://help.tune.com/marketing-console/attribution-analytics-getting-started-guide/" target="_blank">TUNE スターティングガイド</a>
-
+#### Branch (旧: Tune)
+[Branch](https://branch.io) ドキュメント:
+- [Unity インストールトラッキングガイド](https://docs.branch.io/deep-linked-ads/unity-mobile-tracking/)
 
 #### Kochava
 [Kochava][12] に関するドキュメント：
@@ -140,7 +137,6 @@ Unity Ads のインストールトラッキングサーバーからの応答は 
 [2]: https://unityads.unity3d.com/admin
 [3]: https://www.hasoffers.com/
 [4]: https://www.kochava.com/unity/
-[5]: https://www.tune.com/
 [6]: https://developer.apple.com/library/ios/#documentation/AdSupport/Reference/ASIdentifierManager_Ref/ASIdentifierManager.html
 [7]: https://developer.android.com/google/play-services/id.html
 [8]: https://developer.android.com/reference/android/provider/Settings.Secure.html#ANDROID_ID
