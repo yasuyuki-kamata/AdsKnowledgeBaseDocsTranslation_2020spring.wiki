@@ -13,12 +13,12 @@ Audience Pinpointer キャンペーンのイベントクエリには、必ず以
 | ユーザー ID | 以下のうち、いずれか一つ： <br><br> <ul><li>`ifa={iOS Identifier for advertising in iOS}`（iOS の場合は必須。IDFA も可）</li> <li>`aid={Google Play Advertising Identifier}`（Android の場合は必須）</li> <li>`android_id_md5={md5 hash of lowercase android id}`</li> <li>`gamer_id={Unity Ads gamer id}`（使用可能な場合）</li></ul> **注**：iOS と Android のどちらも大文字または小文字に関係なく広告 ID を使用できますが、iOS では大文字に、Android では小文字に変換されます。 |
 | 広告トラッキングの設定 | <code>tracking_enabled={1&#124;0}</code> または <code>tracking_limited={1&#124;0}</code> |
 | キャンペーンID |`campaign_id={Unity Ads campaign ID}`  |
-| ゲーム ID | `game_id={Unity Ads Game ID}`（必須。[広告ダッシュボード](https://acquire.dashboard.unity3d.com)のメインページでゲームのタイトルの下に掲載されます）<br><br> さらに、以下のいずれか：<br><br> <ul><li><code>platform={ios&#124;android}&store_id={itunes id&#124;googleplay id}</code></li> <li><code>platform={ios&#124;android}&bundle_id={bundle id}</code></li> <li><code>platform={ios&#124;android}&project_id={Unity Project ID}</code></li></ul> iOS での許容値：`ios`、`itunes`、`iOS`、`iTunes`。<br><br>Android での許容値：`android`、`google`、`Android`、`Google`、`gplay`、`GooglePlay`。 |
+| ゲーム ID | `game_id={Unity Ads ゲーム ID}`（必須。[広告ダッシュボード](https://acquire.dashboard.unity3d.com)のメインページでゲームのタイトルの下に掲載されます）<br><br> さらに、以下のいずれか：<br><br> <ul><li><code>platform={ios&amp;#124;android}&amp;store_id={itunes id&amp;#124;googleplay id}</code></li> <li><code>platform={ios&amp;#124;android}&amp;bundle_id={bundle id}</code></li> <li><code>platform={ios&amp;#124;android}&amp;project_id={Unity プロジェクト ID}</code></li></ul> iOS での許容値：`ios`, `itunes`、`iOS`、`iTunes`。<br><br>Android での許容値：`android`、`google`、`Android`、`Google`、`gplay`、`GooglePlay`。 |
 | 最初のインストールのタイムスタンプ | `install_ts={unix time in seconds or milliseconds}` |
 | イベント ID | ユーザーによってトリガーされたイベントを特定します。<br><br> `event={event name}`。この場合、イベント名は次のいずれかになります。<ul><li>`session`（ユーザーがゲームプレイセッションを開始したことを意味します。リテンション最適化キャンペーンの場合は**必須**）</li> <li>`purchase`（ユーザーが IAP を利用して何かを購入したことを意味します）および `value={amount}&currency={currency}`（収益最適化キャンペーンの場合、いずれも**必須**。金額は `1.23` のように小数点で指定します）</li></ul> |
 | 元のコンバージョンがアトリビュートされるか | このユーザーの元のコンバージョンがこのネットワークにアトリビュートされているかどうかを示します。<br><br> `was_conversion_attributed=1` |
 
-### オプションのイベントパラメーター
+### 任意のイベントパラメーター
 イベントクエリに以下のオプションコンポーネントを含めると、キャンペーンのパフォーマンスの改善に役立ちます。
 
 | **コンポーネント** | **パラメーター** |

@@ -1,4 +1,4 @@
-# 広告の統計 API
+# 広告出稿統計API
 
 ## 概要
 **注**：以下のドキュメントは、現行の API バージョンに適用されます。ドメインおよび機能の側面は一般リリースで変更される可能性があります。
@@ -52,31 +52,33 @@ https://stats.unityads.unity3d.com/organizations/:organizationId/reports/acquisi
 | `campaignSets` | キャンペーンセットID（複数の場合はカンマ区切りのIDリスト） | `campaignSets=[:campaign_set_id]` |
 | `campaigns` | キャンペーンID（複数の場合はカンマ区切りのIDリスト） | `campaigns=[:campaign_id]` |
 | `targets` | ターゲットゲームID（複数の場合はカンマ区切りのIDリスト） | `targets=[:target_id]` |
-| `sources` | ソースゲームID（複数の場合はカンマ区切りのIDリスト。Unityが発行した識別子） | `sources=[:source_id]` |
 | `adTypes` | 広告タイプ（複数の場合はカンマ区切りのリスト） | `adTypes=[(video)]` |
 | `countries` | 国名コード（複数の場合はカンマ区切りのコードリスト、例: `US`, `FI`, `RU` ） | `countries=[:country_code]` |
 | `stores` | アプリストア（複数の場合はカンマ区切りのリスト） | `stores=[(apple)]` |
 | `platforms` | プラットフォーム（複数の場合はカンマ区切りのリスト） | `platforms=[(ios)]` |
 | `osVersions` | OSバージョン（複数の場合はカンマ区切りのリスト、例: `1.0.0`, `2.1.0`） | `osVersions=[:os_version]` |
 | `creativePacks` | クリエイティブパック（複数の場合はカンマ区切りのリスト） | `creativePack=[:creativePack_id]` |
-| `sourceAppId` | ソースアプリID（複数の場合はカンマ区切りのIDリスト。アプリストアのページから取得できる識別子） | `sourceAppIds=[:source_app_id]` |
+| `sourceAppId` | フィルターする配信面アプリ ID のカンマ区切りリスト。この ID は、そのゲームのアプリストアページから派生される識別子です。移行前は、これは `source_id` または `source_game_id` と呼ばれていました。この識別子は、12 文字の大文字と小文字が区別される英数字の文字列です。注を参照してください。  | `sourceAppId=[:source_app_id]` |
 | `exchange` | アドエクスチェンジ（複数の場合はカンマ区切りのリスト） | `exchange=[unity]` |
+| `reachExtension` | フィルターする外部サプライ配信面アプリを示すカンマ区切りリスト。`unity` または `exchanges` のいずれかの値を設定できます。  | `reachExtension=[exchanges]`|
 
 さらに、次のように、データの分割に使用するディメンションのカンマ区切りリストを指定できます。
 
 ```
-splitBy=[(campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store|country|
+splitBy=[(campaignSet|creativePack|adType|campaign|target|sourceAppId|store|country|
 platform|osVersion|exchange)]
 ```
 
 次のように記述すると、レポートに表示するカンマ区切りフィールドを指定できます。
 
 ```
-fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|sourceAppId|store
+fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|sourceAppId|store
 |country|platform|osVersion|starts|views|clicks|installs|spend)] (default:all)
 ```
 
-**注**：fields パラメーターを省略すると、すべてのフィールドが出力されます。
+**注**: このフィールドパラメータを省略すると、すべてのフィールドが出力されます。
+
+**注**：識別子 `source_id` と `source_game_id` は非推奨になっています。これらは `SourceAppID`（`source_app_id`）に置き換えられました。非推奨になった source_game_id は整数でしたが、識別子 `SourceAppID`（source_app_id）は大文字と小文字が区別される 12 文字の英数字の文字列です。詳細については、[FAQ](./advertising#migration-to-source-app-id-faqs) を参照してください。
 
 ## レスポンス
 データは、以下の区切り文字を使用して CSV 形式で返されます。
@@ -108,7 +110,7 @@ fields=[(timestamp|campaignSet|creativePack|adType|campaign|target|source|source
 * `target store id`
 * `target name`
 
-**注**: データの分割に使用するディメンションが多すぎると、APIのクエリ応答時間に影響する場合があります。遅延やタイムアウトを避けるため、 `source` 、 `sourceAppId` 、 `country` を使用して分割する際は、一度に1日分のデータを照会することをおすすめします。
+**注**：データの分割に使用するディメンションが多すぎると、API を照会した場合の応答時間に影響する場合があります。遅延やタイムアウトを避けるため、`sourceAppId` と `country` を使用して分割する際は、一度に 1 日分のデータを照会することをおすすめします。
 
 ### 応答の例
 ```
@@ -129,3 +131,4 @@ Advertiser Stats API
 2013-03-01T00:00:00.000Z,50eeb7339e10c9d21c0225cb,"Campaign set
 # 6",BE,209,120,180
 ```
+
